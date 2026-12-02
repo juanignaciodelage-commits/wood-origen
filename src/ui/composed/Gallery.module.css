@@ -1,0 +1,5 @@
+.gallery { display: flex; flex-direction: column; gap: var(--space-3); }
+.viewport { position: relative; aspect-ratio: 16 / 11; border-radius: var(--radius-media); overflow: hidden; box-shadow: var(--shadow-md); }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--space-3); max-width: 100%; }
+.thumb { position: relative; aspect-ratio: 4 / 3; border: 2px solid transparent; border-radius: var(--radius-md); overflow: hidden; padding: 0; cursor: pointer; background: none; }
+.thumb[aria-pressed="true"] { border-color: var(--color-brand); }

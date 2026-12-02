@@ -1,0 +1,7 @@
+.price { display: inline-flex; flex-direction: column; gap: 2px; }
+.line { font-family: var(--font-heading); color: var(--color-brand); font-weight: var(--heading-weight); line-height: 1.1; }
+.prefix { font-family: var(--font-body); font-size: 0.7em; font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
+.sm .line { font-size: var(--font-size-md); }
+.md .line { font-size: var(--font-size-xl); }
+.lg .line { font-size: var(--font-size-3xl); }
+.note { font-size: var(--font-size-xs); color: var(--color-text-muted); }

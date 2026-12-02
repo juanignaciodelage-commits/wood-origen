@@ -1,0 +1,88 @@
+// Schema Prisma de Wood Origen.
+//
+// Diseño: el contenido editorial se guarda como registros versionados (draft/published en JSON),
+// idéntico al modelo de dominio (ContentRecord). Así añadir campos a una entidad NO requiere migración.
+// Cuando haga falta consultar/filtrar por columnas (slug, título, categoría…), añade columnas
+// denormalizadas y actualízalas en PrismaContentRepository.update().
+//
+// Proveedor: SQLite para desarrollo local sin servidor. Para producción cambia a "postgresql"
+// y ajusta DATABASE_URL (los campos Json funcionan en ambos).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ContentRecord {
+  id                String   @id
+  collection        String
+  revision          Int
+  status            String // draft | published | archived
+  draft             Json
+  published         Json?
+  publishedRevision Int?
+  publishedVersion  Int      @default(0)
+  publishedAt       DateTime?
+  slugHistory       Json // string[]
+  createdAt         DateTime
+  updatedAt         DateTime
+
+  @@index([collection, status])
+}
+
+model RequestRecord {
+  id             String   @id
+  sequence       Int      @unique
+  reference      String   @unique
+  type           String // quote | sample | contact
+  status         String   @default("new")
+  idempotencyKey String   @unique
+  contact        Json
+  message        String
+  productId      String?
+  variantId      String?
+  serviceId      String?
+  quantity       Json?
+  measures       Json
+  sourcePage     String
+  desiredDate    String?
+  context        Json
+  estimate       Json?
+  privacy        Json
+  internalNotes  String   @default("")
+  createdAt      DateTime
+  updatedAt      DateTime
+
+  @@index([status, createdAt])
+}
+
+model MediaAsset {
+  id           String   @id
+  filename     String   @unique
+  originalName String
+  mime         String
+  size         Int
+  alt          String   @default("")
+  createdAt    DateTime
+}
+
+model AuditEntry {
+  id         Int      @id @default(autoincrement())
+  at         DateTime
+  actor      String
+  action     String
+  collection String?
+  targetId   String?
+  detail     String?
+
+  @@index([at])
+}
+
+model Counter {
+  key   String @id
+  value Int
+}

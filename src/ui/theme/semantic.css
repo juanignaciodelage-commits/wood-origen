@@ -1,0 +1,50 @@
+/*
+ * CAPA 2 · TOKENS SEMÁNTICOS (el TEMA)
+ * Para cambiar la marca basta con editar este archivo o añadir un bloque
+ * [data-theme="..."] (ver themes.css). Los componentes solo usan estos nombres.
+ */
+:root,
+[data-theme="wood"] {
+  /* Superficies */
+  --color-bg: var(--p-cream-200);
+  --color-surface: var(--p-cream-50);
+  --color-surface-alt: var(--p-sand-100);
+  --color-surface-accent: var(--p-forest-50);
+  --color-surface-inverse: var(--p-forest-900);
+  --color-border: var(--p-sand-200);
+  --color-border-strong: var(--p-sand-300);
+
+  /* Texto */
+  --color-text: var(--p-bark-900);
+  --color-text-muted: var(--p-bark-500);
+  --color-text-inverse: var(--p-cream-50);
+  --color-text-on-brand: var(--p-white);
+
+  /* Marca */
+  --color-brand: var(--p-forest-600);
+  --color-brand-hover: var(--p-forest-700);
+  --color-brand-soft: var(--p-forest-100);
+  --color-accent: var(--p-wood-500);
+
+  /* Estados */
+  --color-danger: var(--p-red-600);
+  --color-danger-soft: var(--p-red-50);
+  --color-warning: var(--p-amber-600);
+  --color-warning-soft: var(--p-amber-50);
+  --color-success: var(--p-forest-600);
+  --color-success-soft: var(--p-forest-50);
+  --color-focus: var(--p-forest-500);
+
+  /* Tipografía */
+  --font-heading: var(--font-heading-loaded, "Newsreader"), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-body-loaded, "Inter"), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --heading-weight: var(--font-weight-semibold);
+  --heading-tracking: -0.01em;
+
+  /* Forma */
+  --radius-control: var(--radius-pill);
+  --radius-card: var(--radius-lg);
+  --radius-media: var(--radius-md);
+  --shadow-card: var(--shadow-sm);
+  --shadow-card-hover: var(--shadow-md);
+}

@@ -1,0 +1,633 @@
+# Wood Origen · Web pública + Panel de administración
+
+> Este documento es la **guía oficial del proyecto**. Está escrito para que lo entienda una persona **sin conocimientos de programación**, y al final de cada bloque técnico hay un apartado "En palabras simples".
+> **Se actualiza tras cada cambio** (ver [Reglas de trabajo con IA](#16-reglas-de-trabajo-con-ia-y-cómo-llevarlas-a-otro-ordenador)).
+
+---
+
+## Índice
+
+1. [¿Qué es este proyecto?](#1-qué-es-este-proyecto)
+2. [Puesta en marcha paso a paso](#2-puesta-en-marcha-paso-a-paso)
+3. [Mapa del proyecto (carpetas)](#3-mapa-del-proyecto-carpetas)
+4. [Cómo funciona por dentro](#4-cómo-funciona-por-dentro)
+5. [La web pública (lo que ve el cliente)](#5-la-web-pública-lo-que-ve-el-cliente)
+6. [El panel de administración](#6-el-panel-de-administración)
+7. [Cómo cambiar el aspecto (colores, tipografías, estilo)](#7-cómo-cambiar-el-aspecto-colores-tipografías-estilo)
+8. [Contenidos: qué se puede gestionar y qué campos tiene cada uno](#8-contenidos-qué-se-puede-gestionar-y-qué-campos-tiene-cada-uno)
+9. [Imágenes](#9-imágenes)
+10. [Solicitudes de clientes y estimaciones](#10-solicitudes-de-clientes-y-estimaciones)
+11. [Seguridad y privacidad](#11-seguridad-y-privacidad)
+12. [Datos de ejemplo (mock) y cómo quitarlos](#12-datos-de-ejemplo-mock-y-cómo-quitarlos)
+13. [Pasar a base de datos (Prisma)](#13-pasar-a-base-de-datos-prisma)
+14. [Variables de configuración (.env)](#14-variables-de-configuración-env)
+15. [Cómo añadir una función nueva (receta modular)](#15-cómo-añadir-una-función-nueva-receta-modular)
+16. [Reglas de trabajo con IA y cómo llevarlas a otro ordenador](#16-reglas-de-trabajo-con-ia-y-cómo-llevarlas-a-otro-ordenador)
+17. [Pruebas automáticas](#17-pruebas-automáticas)
+18. [Publicar la web en internet (despliegue)](#18-publicar-la-web-en-internet-despliegue)
+19. [Problemas frecuentes](#19-problemas-frecuentes)
+20. [Estado actual: qué está hecho y qué falta](#20-estado-actual-qué-está-hecho-y-qué-falta)
+21. [Mejoras propuestas (para que elijas)](#21-mejoras-propuestas-para-que-elijas)
+22. [Registro de cambios](#22-registro-de-cambios)
+23. [Glosario](#23-glosario)
+
+---
+
+## 1. ¿Qué es este proyecto?
+
+Es la web de **Wood Origen** (madera para exteriores e interiores) dividida en **dos mitades que comparten un mismo "cerebro"**:
+
+| Mitad | Para quién | Dirección | Qué hace |
+|---|---|---|---|
+| **Web pública** ("user") | Clientes | `/` | Muestra productos, servicios, proyectos y deja pedir presupuesto, muestras o contactar. |
+| **Panel de administración** ("admin") | Tú / tu equipo | `/admin` | Crea y edita todo el contenido, sube imágenes y recibe las solicitudes de los clientes. |
+| **Backend** (el cerebro) | Nadie lo ve | `/api/v1/...` | Guarda los datos, aplica las reglas y es el único que decide qué se publica. |
+
+**Idea clave:** lo que cambias en el admin **no aparece en la web hasta que pulsas "Publicar"**. Puedes preparar borradores con tranquilidad.
+
+**Tecnologías** (por si se lo pasas a otro programador): Next.js 16 (App Router) · React 19 · TypeScript · Zod (validación) · Prisma 6 (base de datos, opcional) · Vitest (tests). Sin Tailwind: el estilo va con variables CSS y *CSS Modules*.
+
+> **En palabras simples:** es una tienda-escaparate con una trastienda. En la trastienda (admin) preparas los productos y fotos; cuando das a "Publicar", el escaparate (web) se actualiza. Los clientes escriben desde el escaparate y sus mensajes te llegan a la trastienda.
+
+---
+
+## 2. Puesta en marcha paso a paso
+
+### Requisitos (una sola vez)
+1. Instalar **Node.js 22 o superior** (https://nodejs.org). Comprobar: abrir una terminal y escribir `node -v`.
+2. (Opcional) **Git**, para guardar el proyecto en GitHub y llevarlo a otro ordenador.
+
+### Arrancar
+Abre una terminal **dentro de la carpeta del proyecto** y ejecuta:
+
+```bash
+npm install                 # descarga todo lo necesario (solo la primera vez)
+copy .env.example .env.local   # (en Mac/Linux: cp .env.example .env.local) crea tu configuración
+npm run dev                 # enciende el proyecto en modo desarrollo
+```
+
+Luego abre en el navegador:
+
+- **Web pública:** http://localhost:3000
+- **Administración:** http://localhost:3000/admin
+  - Usuario de desarrollo: `admin@woodorigen.local`
+  - Contraseña de desarrollo: `admin1234`
+  - (Cámbialos en `.env.local` — ver [sección 14](#14-variables-de-configuración-env)).
+
+La primera vez, el proyecto **se llena solo con datos de ejemplo** (productos, servicios, preguntas…). No necesitas instalar ninguna base de datos.
+
+### Comandos disponibles
+
+| Comando | Para qué sirve |
+|---|---|
+| `npm run dev` | Modo desarrollo (se recarga solo al guardar cambios). |
+| `npm run build` | Prepara la versión final para publicar. |
+| `npm run start` | Arranca la versión final (después de `build`). |
+| `npm test` | Ejecuta las pruebas automáticas. |
+| `npm run typecheck` | Revisa errores de tipos en el código. |
+| `npm run db:push` / `db:migrate` / `db:seed` / `db:studio` / `db:generate` | Comandos de la base de datos Prisma (ver [sección 13](#13-pasar-a-base-de-datos-prisma)). |
+
+> **En palabras simples:** instala Node, ejecuta `npm install` una vez, y después cada día solo `npm run dev` y abre `localhost:3000`.
+
+---
+
+## 3. Mapa del proyecto (carpetas)
+
+```
+nacho-page/
+├─ README.md                 ← este documento
+├─ AGENTS.md                 ← reglas para IAs (Codex, Copilot…) — ver sección 16
+├─ .github/copilot-instructions.md  ← mismas reglas para GitHub Copilot
+├─ .env.example              ← plantilla de configuración (copiar a .env.local)
+├─ package.json              ← lista de dependencias y comandos
+├─ prisma/                   ← esquema de base de datos (Prisma) y seed
+├─ data/                     ← (se crea sola) datos y fotos subidas en modo "JSON"
+├─ docs/
+│  ├─ API.md                 ← contrato de la API (para programadores)
+│  └─ PRISMA.md              ← guía de migración a base de datos
+├─ tests/                    ← pruebas automáticas
+└─ src/
+   ├─ core/                  ← EL CEREBRO (backend, arquitectura hexagonal)
+   │  ├─ domain/             ← qué es un producto, un precio, una solicitud… y sus reglas
+   │  ├─ application/        ← lo que se puede hacer (publicar, subir imagen, pedir presupuesto…)
+   │  │  ├─ ports/           ← "enchufes": qué necesita el cerebro del exterior
+   │  │  ├─ public/          ← qué datos se muestran al público
+   │  │  ├─ admin/           ← operaciones del panel
+   │  │  └─ requests/        ← envío de solicitudes
+   │  └─ infrastructure/     ← los "aparatos" que se conectan a los enchufes
+   │     ├─ persistence/     ← guardar en archivos JSON
+   │     ├─ prisma/          ← guardar en base de datos
+   │     ├─ storage/         ← guardar las imágenes
+   │     ├─ security/        ← sesión del admin y límite de envíos
+   │     ├─ next/            ← avisar a la web de que se actualice
+   │     ├─ mock/            ← ⚠ DATOS DE EJEMPLO (fáciles de borrar)
+   │     └─ container.ts     ← aquí se "conecta" todo
+   ├─ app/                   ← las páginas y rutas (lo que Next.js sirve)
+   │  ├─ (site)/             ← web pública
+   │  ├─ admin/              ← panel de administración
+   │  ├─ api/v1/public/      ← API para la web
+   │  ├─ api/v1/admin/       ← API del panel (protegida)
+   │  └─ media/[id]/         ← entrega las imágenes subidas
+   ├─ ui/                    ← SISTEMA DE DISEÑO (piezas visuales reutilizables)
+   │  ├─ theme/              ← colores, tipografías, espaciados (los "tokens")
+   │  ├─ primitives/         ← piezas básicas: Botón, Tarjeta, Campo, Insignia…
+   │  └─ composed/           ← piezas compuestas: Sección, Hero, Acordeón, Tabla, Galería…
+   ├─ features/              ← funciones completas montadas con las piezas de ui/
+   │  ├─ site/               ← de la web pública (tarjetas, filtros, formularios…)
+   │  └─ admin/              ← del panel (editor, biblioteca de imágenes, bandeja…)
+   └─ lib/                   ← utilidades pequeñas (peticiones, helpers)
+```
+
+**Regla de oro de dependencias** (qué puede "mirar" a qué):
+
+```
+domain  ←  application  ←  infrastructure  ←  app / features
+(reglas)   (acciones)      (aparatos)          (pantallas)
+```
+Lo de la izquierda **nunca** conoce a lo de la derecha. Por eso se puede cambiar de "archivos JSON" a "base de datos" sin tocar las reglas ni las pantallas.
+
+> **En palabras simples:** `core` = el cerebro; `ui` = las piezas Lego visuales; `features` = construcciones hechas con esas piezas; `app` = las páginas finales.
+
+---
+
+## 4. Cómo funciona por dentro
+
+### 4.1 Arquitectura hexagonal (la idea del "enchufe")
+El cerebro (`core/application`) define **enchufes** llamados *puertos* (por ejemplo: "necesito guardar contenido", "necesito guardar una imagen"). Fuera hay **aparatos** (*adaptadores*) que encajan:
+
+| Enchufe (puerto) | Aparato actual | Aparato futuro posible |
+|---|---|---|
+| `ContentRepository` (guardar contenido) | Archivos JSON | Base de datos (Prisma, **ya hecho**) |
+| `RequestRepository` (guardar solicitudes) | Archivos JSON | Prisma (**ya hecho**) |
+| `MediaRepository` / `MediaStorage` (fotos) | JSON + carpeta del disco | Prisma + S3 / Cloudflare R2 |
+| `AuditLog` (historial) | JSON | Prisma |
+| `CacheInvalidator` (refrescar la web) | `revalidatePath` de Next | CDN, webhooks |
+| `RateLimiter` (anti-spam) | Memoria | Redis |
+| `RequestNotifier` (avisos) | Escribe en consola | Email, Slack, WhatsApp |
+| `AdminSessionService` (login) | Un usuario por `.env` | Usuarios en base de datos |
+
+Todo se enchufa en un único archivo: `src/core/infrastructure/container.ts`.
+
+### 4.2 Contenido con "borrador" y "publicado"
+Cada contenido (producto, servicio…) es un **registro** con dos copias:
+
+- **Borrador:** lo que editas en el admin.
+- **Publicado:** la copia que ve el público.
+
+Otros datos del registro: `revision` (sube cada vez que guardas), `publishedVersion` (sube cada vez que publicas), `status` (`draft` / `published` / `archived`) y `slugHistory` (direcciones antiguas).
+
+Flujo:
+1. **Guardar borrador** → solo cambia el borrador. La web no se entera.
+2. **Validar** → comprueba que todo está completo y que lo relacionado está publicado.
+3. **Publicar** → copia borrador → publicado y **refresca la web**. Si el refresco falla, la publicación se **deshace** (nunca queda a medias).
+4. **Retirar** (quita de la web, queda borrador), **Archivar** (lo esconde del todo) o **Restaurar**.
+
+**Protección contra pisarse:** si dos personas editan lo mismo, la segunda recibe un aviso ("fue modificado por otra persona") en vez de borrar los cambios de la primera.
+
+**Cambiar una dirección (slug):** si cambias `/productos/iroko` por `/productos/iroko-africano`, la dirección antigua **sigue funcionando** y redirige a la nueva. Si retiras un contenido, la web muestra "no disponible".
+
+**Dependencias:** no puedes publicar un producto cuya categoría no esté publicada, ni retirar una categoría que tenga productos publicados.
+
+### 4.3 La web solo ve una "proyección pública"
+El archivo `core/application/public/public-catalog.ts` convierte el contenido interno en datos públicos **campo por campo**, con una lista explícita de lo permitido. Datos como **costes de compra, márgenes, proveedor, notas privadas, cliente del proyecto** viven en un bloque `internal` y **nunca se envían** al navegador público. Hay un test que lo vigila.
+
+### 4.4 Cómo se pinta la web
+Las páginas públicas se generan **en cada visita** (`force-dynamic` en `(site)/layout.tsx`), así que lo que publicas aparece al instante. (Con base de datos se puede cambiar a "caché temporal" para ir más rápido — ver [sección 21](#21-mejoras-propuestas-para-que-elijas).)
+
+> **En palabras simples:** el admin edita una copia de trabajo; "Publicar" la convierte en la copia oficial. El cerebro solo enseña al público una selección de campos permitidos, jamás tus costes ni notas.
+
+---
+
+## 5. La web pública (lo que ve el cliente)
+
+| Dirección | Qué muestra |
+|---|---|
+| `/` | Portada: cabecera con imagen, puntos fuertes, categorías, productos destacados, servicios, proyectos, preguntas y llamada a contacto. |
+| `/productos` | Catálogo completo con **filtros reales**, orden y paginación. |
+| `/categorias/{slug}` | Productos de una categoría (p. ej. `/categorias/tarimas`). |
+| `/productos/{slug}` | Ficha: galería, selector de variante (color/largos), precio, pedir **muestra** o **presupuesto**, especificaciones, servicios y proyectos relacionados. |
+| `/servicios` · `/servicios/{slug}` | Servicios; la ficha incluye precio, **calculadora orientativa** (m² × precio), complementos y formulario. |
+| `/proyectos` · `/proyectos/{slug}` | Proyectos con ficha (datos, alcance) y botón "Quiero un proyecto similar". |
+| `/preguntas-frecuentes` | Acordeón agrupado por temas. |
+| `/contacto` | Formulario de contacto, datos de la empresa y zonas de servicio. |
+| `/p/{slug}` | Páginas de texto creadas en el admin (p. ej. `/p/sobre-nosotros`, `/p/politica-de-privacidad`). |
+| `/sitemap.xml` · `/robots.txt` | Para Google. El sitemap **solo** lista contenido publicado e indexable. |
+
+Detalles que conviene saber:
+- **Filtros:** salen de los **atributos reales de las variantes publicadas** (por ejemplo "Tono", "Mantenimiento", "Uso"). Si añades un atributo nuevo en una variante, aparece solo como filtro. Los filtros viven en la dirección (URL), así que se pueden compartir.
+- **Precios:** un precio "bajo consulta" se muestra como **"Consultar"**, nunca como 0 €. Los precios con `indicative` se presentan como orientativos.
+- **SEO:** cada página tiene título, descripción, canonical, indexable y Open Graph editables. Se incluye marcado de empresa (LocalBusiness) y de FAQ **solo con datos reales**; no se inventan ofertas, reseñas ni certificaciones.
+- **Imágenes pendientes:** si un contenido aún no tiene foto, se pinta un **placeholder con veta de madera** con el nombre.
+- Menú móvil sin JavaScript (desplegable nativo).
+
+---
+
+## 6. El panel de administración
+
+Entra en `/admin`. Sin sesión te lleva a `/admin/login`. La sesión dura 8 horas.
+
+| Menú | Dirección | Para qué |
+|---|---|---|
+| **Panel** | `/admin` | Resumen: cuántos contenidos hay publicados / en borrador / con cambios sin publicar, últimas solicitudes y actividad reciente. |
+| **Empresa y portada** | `/admin/company` | Nombre, contacto, zonas, menú principal, botón de cabecera, **hero de la portada** (título, imagen, botones, puntos fuertes) y pie de página. |
+| **Productos** | `/admin/products` | Productos con variantes, precios, imágenes, SEO y datos internos. |
+| **Categorías** | `/admin/categories` | Agrupan los productos. |
+| **Servicios** | `/admin/services` | Servicios, complementos y calculadora. |
+| **Proyectos** | `/admin/projects` | Casos / ejemplos. |
+| **Preguntas frecuentes** | `/admin/faqs` | Pregunta, respuesta, grupo, orden. |
+| **Páginas** | `/admin/pages` | Páginas de texto con secciones e imágenes. |
+| **Imágenes** | `/admin/media` | Biblioteca: subir (arrastrando o eligiendo), texto alternativo, borrar. |
+| **Solicitudes** | `/admin/requests` | Bandeja de lo que envían los clientes. |
+
+### Cómo editar un contenido (ejemplo con un producto)
+1. Menú **Productos** → clic en el producto (o **Nueva producto**).
+2. Cambia lo que quieras. Los campos con 🔒 son **internos** y no se publican.
+3. Botones de la barra superior:
+   - **Validar:** te dice qué falta para poder publicar.
+   - **Guardar borrador:** guarda sin que cambie la web.
+   - **Publicar / Publicar cambios:** guarda y publica. La web se actualiza ya.
+   - **Retirar:** quita de la web (vuelve a borrador).
+   - **Archivar:** lo oculta del todo (se puede **Restaurar**).
+4. Etiquetas de estado: *Borrador*, *Publicado*, *Cambios sin publicar*; verás `rev` (versión de edición) y `v` (versión publicada).
+
+### Piezas especiales del editor
+- **Slug:** botón **Generar** crea la dirección a partir del nombre.
+- **Imagen:** botón *Elegir imagen* (biblioteca) o *Subir nueva* directamente desde el campo.
+- **Listas** (variantes, especificaciones, complementos, secciones…): *Añadir*, mover ↑↓ y eliminar.
+- **Precio:** tipo (exacto / desde / rango / bajo consulta), importe, unidad, impuestos, condiciones y "orientativo".
+- **Relaciones:** casillas para vincular servicios, productos, etc. (solo aparecen los que existen).
+
+### Variantes de producto
+Cada variante tiene nombre, color, largos, atributos (alimentan los filtros), disponibilidad, precio, imagen y un interruptor **"Autorizada para publicación"**: así puedes publicar un producto pero **solo algunas variantes**.
+
+> **En palabras simples:** el admin es un formulario por cada cosa. Editas, validas, publicas. Lo que tiene candado 🔒 es solo para ti.
+
+---
+
+## 7. Cómo cambiar el aspecto (colores, tipografías, estilo)
+
+El diseño funciona por **"tokens"** (valores con nombre) en **3 capas**, todo en `src/ui/theme/`:
+
+| Capa | Archivo | Qué contiene | ¿Lo tocas? |
+|---|---|---|---|
+| 1. Primitivos | `primitives.css` | La paleta cruda (`--p-forest-600`), espaciados, radios, sombras, tamaños de letra. | Para añadir colores nuevos. |
+| 2. **Tema** | `semantic.css` | Roles: `--color-brand` (color de marca), `--color-surface` (fondo de tarjetas), `--font-heading`, `--radius-card`… | **Aquí cambias la marca.** |
+| 3. Componente | `components.css` | Ajustes por pieza: `--button-radius`, `--card-padding`, `--input-height`… | Para retoques finos. |
+
+Más archivos: `themes.css` (temas alternativos), `base.css` (reglas generales), `tokens.ts` (los mismos tokens para usarlos desde código).
+
+### Ejemplos rápidos
+- **Cambiar el verde de marca:** en `semantic.css`, `--color-brand: var(--p-forest-600);` → pon otro color (p. ej. `#1f6f8b`).
+- **Botones menos redondos:** en `components.css`, `--button-radius: var(--radius-md);`
+- **Otra fuente de títulos:** en `src/app/layout.tsx` cambia `Newsreader` por otra de Google Fonts.
+- **Tema alternativo completo:** en `themes.css` hay un tema `forest` (oscuro). Actívalo cambiando en `src/app/layout.tsx` `data-theme="wood"` por `data-theme="forest"`. Puedes crear el tuyo copiando ese bloque.
+- **El admin** usa su propio tema `admin` (gris sobrio y compacto), independiente de la web.
+
+### Piezas visuales (`src/ui/`)
+- **Primitives:** `Button`/`ButtonLink`, `Badge`, `Card` (+`.Media .Body .Title .Text .Footer`), `Field` (+`.Label .Input .Textarea .Select .Hint .Error`), `Checkbox`, `Media` (imagen con placeholder), `Notice`, `Container`, `Stack`, `Row`, `Grid`, `Heading`, `Text`, `Icon`.
+- **Composed:** `Section` (+`.Header .Title .Description .Actions`), `Hero` (+`.Eyebrow .Title .Text .Actions .Highlights`), `Accordion`, `Table`, `Breadcrumbs`, `Gallery` (+`.Viewport .Thumbs`).
+- **Composed components** = piezas que se montan como bloques: `<Card><Card.Media/><Card.Body>…</Card.Body></Card>`.
+
+> Nota técnica: `Field` y `Gallery` necesitan estado y son componentes de cliente (`"use client"`); se usan dentro de otros componentes de cliente (ver `features/site/MediaGallery.tsx`).
+
+**Regla:** ningún componente de `ui/` conoce el negocio (productos, precios…). Eso lo hace `features/`.
+
+> **En palabras simples:** cambias un color en un solo archivo y se actualiza en toda la web y los botones/tarjetas se ajustan solos.
+
+---
+
+## 8. Contenidos: qué se puede gestionar y qué campos tiene cada uno
+
+Definidos en `src/core/domain/content/entities.ts` (reglas) y `src/features/admin/field-config.ts` (formulario del admin).
+
+| Contenido | Campos principales |
+|---|---|
+| **Empresa** (único) | Nombre, eslogan, descripción, logo, email, teléfono, WhatsApp, dirección, horario, zonas de servicio, menú, botón de cabecera, hero (sobretítulo, título, subtítulo, imagen, 2 botones, 4 puntos fuertes con icono), nota del pie, SEO. |
+| **Categoría** | Nombre, slug, descripción, imagen, orden, SEO. |
+| **Producto** | Nombre, slug, categoría, frase corta, descripción, etiqueta, aplicaciones, especificaciones, imagen principal, galería, variantes, servicios relacionados, disponibilidad, modalidades (suministro / suministro+instalación / solo instalación), precio, destacado, admite presupuesto, SEO. 🔒 interno: código, proveedor, referencia, URL origen, coste de compra, margen, revisión interna, "seleccionado para web", notas. |
+| **Variante** | Nombre, color, largos, atributos, disponibilidad, precio, imagen, "autorizada". 🔒 coste y referencia. |
+| **Servicio** | Nombre, slug, resumen, descripción, imágenes, precio, "qué incluye", "qué comprobar", complementos, **estimador** (activar, etiqueta, mín/máx, importe mínimo, aviso), productos relacionados, orden, SEO. 🔒 coste por unidad y notas. |
+| **Proyecto** | Nombre, slug, resumen, descripción, "conceptual", destacado, imágenes, ficha (pares dato/valor), alcance, servicios y productos relacionados, SEO. 🔒 cliente y notas. |
+| **Pregunta frecuente** | Pregunta, respuesta, grupo, orden, destacada en portada. |
+| **Página** | Título, slug, introducción, secciones (encabezado, texto, imagen), SEO. |
+
+### Estados que NO se mezclan
+Para no confundirte, el sistema separa cosas que parecen iguales:
+- **Publicación:** borrador / publicado / archivado (lo que ve el público).
+- **Revisión interna** del producto (pendiente / aprobado / rechazado): **no** significa publicado.
+- **Seleccionado para web:** **no** significa publicado.
+- **Autorizada** (variante): permite que esa variante salga cuando el producto se publique.
+- **Admite presupuesto:** si es falso, no se aceptan solicitudes de ese producto.
+
+### Precios (reglas)
+- Tipos: **exacto**, **desde**, **rango** (mín–máx), **bajo consulta**.
+- Los importes se guardan como **texto decimal** (`"39.50"`) para no tener errores de redondeo.
+- "Bajo consulta" no admite importe; "rango" exige mínimo y máximo coherentes.
+- Se puede indicar si lleva **IVA**, tipo de IVA, condiciones y si es **orientativo**.
+- El proyecto **nunca** convierte un coste de proveedor en precio público: son campos distintos.
+
+---
+
+## 9. Imágenes
+
+- **Subir:** en `/admin/media` (arrastrar o elegir, varias a la vez) o desde cualquier campo de imagen del editor ("Subir nueva").
+- **Límites:** máximo **5 MB**; formatos **JPG, PNG, WebP, AVIF**. Se comprueba el **contenido real** del archivo (no solo la extensión), así que un archivo peligroso renombrado a `.png` se rechaza.
+- **Texto alternativo (alt):** edítalo en la biblioteca; mejora accesibilidad y SEO.
+- **Dónde se guardan:** carpeta `data/uploads/` (o `UPLOADS_DIR`). Se entregan en `/media/{id}`.
+- **Borrar:** si la imagen está en uso en algún contenido, el sistema **no te deja** borrarla.
+- **Cómo las usa la web:** el contenido guarda el **ID** de la imagen; la web resuelve la dirección y el texto alternativo. Si una imagen se pierde, la web usa el placeholder.
+- Las imágenes del sistema de ejemplo **no existen**: hasta que subas fotos verás placeholders.
+
+Para producción sin disco persistente (muchos hostings en la nube), se puede guardar en **S3/R2**: solo hay que implementar 3 funciones (`put`, `read`, `remove`) del puerto `MediaStorage`.
+
+---
+
+## 10. Solicitudes de clientes y estimaciones
+
+### Tipos
+- **Presupuesto** (`/api/v1/public/quote-requests`) — desde fichas de producto o servicio.
+- **Muestra** (`/sample-requests`) — exige producto **y** variante.
+- **Contacto** (`/contact-requests`) — formulario general (mensaje obligatorio).
+
+### Qué envía el navegador y qué decide el backend
+El navegador envía: datos de contacto, mensaje, **IDs** (producto/variante/servicio), cantidad con unidad, página de origen, aceptación de privacidad y una **clave única** de envío. **Nunca** envía precios ni totales.
+
+El backend:
+1. Valida los datos y que los IDs existan **y estén publicados**.
+2. Calcula la estimación con el **precio público vigente**.
+3. Guarda la solicitud **una sola vez** (si el cliente pulsa dos veces o hay reintento, devuelve la misma referencia `WO-2026-0001`).
+4. Anota en la solicitud el contexto (nombre del producto, versión publicada) y la aceptación de privacidad (fecha y versión de la política).
+5. Después de guardar, avisa (ahora escribe en la consola). Un fallo del aviso **no** pierde la solicitud.
+
+Una solicitud **no** es un pedido ni un presupuesto contractual (el mensaje de confirmación lo dice).
+
+### Calculadora orientativa
+`cantidad × precio unitario público`, con **importe mínimo** si está configurado (ej.: 25 m² × 39 € = 975 €; 5 m² → mínimo 290 €). Si el servicio no tiene precio con importe → "Requiere presupuesto". Cálculo en céntimos enteros (sin errores decimales).
+
+### Antispam
+- **Honeypot:** campo oculto que solo rellenan los bots (se descartan en silencio).
+- **Límite:** 5 solicitudes cada 10 minutos por visitante.
+
+### Gestión en el admin (`/admin/requests`)
+Lista con filtros por estado, datos de contacto, lo que pidió, estimación, página de origen, privacidad, **estado** (Nueva / En curso / Respondida / Cerrada / Spam) y **notas internas** (se guardan al salir del campo).
+
+---
+
+## 11. Seguridad y privacidad
+
+- **Login del admin:** email + contraseña desde `.env`; sesión firmada (HMAC) en una cookie `httpOnly`, `sameSite=lax`, `secure` en producción. Comparaciones a tiempo constante.
+- **Producción sin configurar:** si falta `SESSION_SECRET` o `ADMIN_PASSWORD`, el admin queda **deshabilitado** (no hay contraseña por defecto en producción).
+- **CSRF:** las operaciones que modifican datos comprueban el origen de la petición.
+- **Páginas del admin** con `noindex` y bloqueadas en `robots.txt`.
+- **Datos internos** nunca salen al público (proyección explícita + test).
+- **Imágenes:** validación por firma, tamaño, cabeceras `nosniff` y CSP restrictivo al servirlas.
+- **Errores estables:** la API responde siempre `{ "error": { "code", "message" } }` sin detalles internos.
+- **Historial:** cada acción importante (publicar, retirar, subir…) queda en el registro de actividad del Panel.
+- **No hay** (todavía): roles múltiples, autenticación en dos pasos, límite de intentos de login. Ver [mejoras](#21-mejoras-propuestas-para-que-elijas).
+
+---
+
+## 12. Datos de ejemplo (mock) y cómo quitarlos
+
+Todos los datos de demostración están **aislados** en `src/core/infrastructure/mock/seed.ts`. Incluye: empresa, 6 categorías, 13 productos (6 tarimas, 3 pérgolas y 4 más), 3 servicios, 3 proyectos, 5 preguntas y 2 páginas. Precios **simulados**; IDs fijos (`prd_iroko`, `srv_restauracion`, `cat_tarimas`…).
+
+Se cargan **solo si el almacén está vacío**.
+
+**Para no cargarlos sin borrar código:** `USE_MOCK_DATA=false` en `.env.local`.
+
+**Para eliminarlos del todo:**
+1. Borra la carpeta `src/core/infrastructure/mock/` y el archivo `prisma/seed.ts`.
+2. En `src/core/infrastructure/container.ts`: quita el `import { seedMockContent }` y el bloque marcado `// MOCK`.
+3. En `tests/helpers.ts`: sustituye `seedMockContent` por tus datos de prueba (los tests usan los IDs del mock).
+
+**Para volver a empezar de cero** (modo JSON): para el servidor y borra la carpeta `data/`.
+
+> **En palabras simples:** los datos de ejemplo están en un único cajón. Se pueden apagar con un interruptor o tirar el cajón entero.
+
+---
+
+## 13. Pasar a base de datos (Prisma)
+
+Ya está **preparado y probado**: `prisma/schema.prisma` + adaptadores en `src/core/infrastructure/prisma/`. Los mismos tests pasan con JSON y con Prisma.
+
+**Probar en local (SQLite, sin servidor):**
+```
+# .env.local
+DATA_PROVIDER=prisma
+DATABASE_URL="file:./dev.db"
+```
+```bash
+npm run db:push    # crea las tablas
+npm run dev
+```
+
+**Producción (PostgreSQL):** cambia `provider = "sqlite"` a `"postgresql"` en `prisma/schema.prisma`, pon tu `DATABASE_URL`, ejecuta `npm run db:migrate` y usa `USE_MOCK_DATA=false`.
+
+**Tablas:** `ContentRecord` (todo el contenido editorial en JSON versionado), `RequestRecord`, `MediaAsset`, `AuditEntry`, `Counter`. Guía completa: [`docs/PRISMA.md`](docs/PRISMA.md).
+
+**Probar los tests contra Prisma:**
+```
+TEST_DB=prisma DATABASE_URL=file:./test.db npm test
+```
+(En PowerShell: `$env:TEST_DB="prisma"; $env:DATABASE_URL="file:./test.db"; npm test`).
+
+---
+
+## 14. Variables de configuración (.env)
+
+Se definen en `.env.local` (copia de `.env.example`). **Nunca** subas `.env.local` a Git (ya está ignorado).
+
+| Variable | Ejemplo | Qué hace |
+|---|---|---|
+| `ADMIN_EMAIL` | `admin@woodorigen.local` | Usuario del admin. |
+| `ADMIN_PASSWORD` | `cambia-esta-clave` | Contraseña del admin. **Obligatoria en producción.** |
+| `SESSION_SECRET` | (texto largo aleatorio, ≥32) | Firma las sesiones. **Obligatoria en producción.** |
+| `SITE_URL` | `https://woodorigen.com` | Dirección pública (sitemap, canonical, Open Graph). |
+| `DATA_PROVIDER` | `json` o `prisma` | Dónde se guardan los datos. |
+| `DATA_DIR` | `./data` | Carpeta del modo JSON. |
+| `UPLOADS_DIR` | `./data/uploads` | Carpeta de las imágenes subidas. |
+| `DATABASE_URL` | `file:./dev.db` | Conexión a base de datos (solo con `prisma`). |
+| `USE_MOCK_DATA` | `true` / `false` | Cargar o no los datos de ejemplo. |
+
+---
+
+## 15. Cómo añadir una función nueva (receta modular)
+
+Principios: **modular**, **composed components**, y **cada capa en su sitio**. Receta general:
+
+1. **Define la regla en el dominio** (`core/domain`): qué datos tiene y qué es válido (schema Zod).
+2. **Si necesita guardar o consultar algo nuevo**, añade un **puerto** en `core/application/ports/index.ts`, y un adaptador en `infrastructure/persistence` **y** `infrastructure/prisma` (y la tabla en `schema.prisma`).
+3. **Escribe el caso de uso** en `core/application/...` (qué se puede hacer).
+4. **Enchúfalo** en `container.ts`.
+5. **Expón una ruta** en `src/app/api/v1/...` (usa `respond`, `publicGet`, `requireAdmin` de `src/lib/http.ts`).
+6. **Pantalla pública:** crea la carpeta de la feature en `src/features/site/` y **compón** con piezas de `src/ui/` (no inventes estilos sueltos: usa tokens).
+7. **Pantalla de admin:** si es contenido editable, añádelo a `COLLECTIONS` (`domain/content/collections.ts`) y a `COLLECTION_UI` (`features/admin/field-config.ts`): el listado, el editor, publicar/retirar/archivar y el historial salen **gratis**. Añade el enlace en `AdminShell.tsx`.
+8. **Si el público lo ve**, añade su proyección en `application/public/public-catalog.ts` con **lista explícita de campos** y revisa que los datos internos queden fuera.
+9. **Pruebas** en `tests/` y **actualiza este README** (secciones afectadas + [Registro de cambios](#22-registro-de-cambios)).
+
+**Cómo añadir un campo a un producto (ejemplo corto):**
+1. `entities.ts` → añade el campo al schema del producto (con valor por defecto).
+2. `field-config.ts` → añade una línea con su control en el formulario.
+3. `public-catalog.ts` → si debe verse en la web, añádelo al DTO (`dto.ts`) y a la proyección.
+4. Muéstralo en la ficha (`app/(site)/productos/[slug]/page.tsx`).
+
+**Cómo añadir un componente visual nuevo:** créalo en `ui/primitives` (si es simple) o `ui/composed` (si agrupa piezas), con su `.module.css` leyendo **solo** variables de `ui/theme`. Si necesita estado, márcalo `"use client"` y no lo uses con notación de punto desde un componente de servidor.
+
+**Cómo añadir un tema:** bloque `[data-theme="nombre"]` en `themes.css` con solo los tokens que cambian.
+
+---
+
+## 16. Reglas de trabajo con IA y cómo llevarlas a otro ordenador
+
+El proyecto incluye **archivos de instrucciones** que las IAs leen automáticamente al abrir un chat o agente:
+
+| Archivo | Lo lee |
+|---|---|
+| `AGENTS.md` | OpenAI **Codex**, agentes de Copilot y la mayoría de agentes modernos. |
+| `.github/copilot-instructions.md` | **GitHub Copilot Chat** en VS Code. |
+
+Ambos contienen **las mismas reglas** (resumen):
+1. Mantener este **README.md actualizado tras cada cambio**.
+2. Seguir **estructura modular y composed components** al crear features.
+3. **Explicar como a un no-programador**.
+4. **Interpretar** las peticiones aunque estén escritas sin terminología técnica.
+5. Cuidar la **integridad total del sistema** y **proponer mejoras** para que tú elijas, explicadas con claridad.
+
+**Para llevarlo a otro ordenador:** sube el proyecto a Git (estos archivos van incluidos) y, en el otro equipo, `git clone` + `npm install`. Cualquier chat/agente que abras allí aplicará las reglas solo. Si una herramienta no las detecta, di al inicio: *"lee AGENTS.md y sigue sus reglas"*.
+
+> Si cambias las reglas, edita **los dos archivos** para que no se desincronicen.
+
+### Guardar en Git (primera vez)
+```bash
+git init
+git add .
+git commit -m "Proyecto inicial Wood Origen"
+git remote add origin <URL-de-tu-repo>
+git push -u origin main
+```
+`data/`, `.env.local`, `node_modules/` y bases de datos locales **no se suben** (están en `.gitignore`).
+
+---
+
+## 17. Pruebas automáticas
+
+`npm test` ejecuta `tests/core.test.ts` (11 pruebas). Comprueban:
+- **Privacidad:** ninguna respuesta pública contiene datos internos.
+- Solo salen **variantes autorizadas** y los **filtros** son reales.
+- Editar un borrador **no cambia** lo público hasta publicar; cambiar un **coste interno** no altera el **precio público**.
+- **Conflicto de ediciones**, **redirección** de slugs antiguos y contenido retirado.
+- No se publica con **relaciones sin publicar**; no se retira una categoría en uso.
+- **Precios** inválidos rechazados.
+- **Solicitudes**: estimación 25 m² × 39 € = 975 €, sin duplicar por reintento, IDs inexistentes rechazados, honeypot, límite de envíos.
+- **Imágenes**: se valida la firma real y el tamaño.
+
+También se ha verificado a mano el flujo completo en el navegador (login, crear, publicar, subir imagen, enviar solicitud).
+
+---
+
+## 18. Publicar la web en internet (despliegue)
+
+Opciones habituales: **Vercel**, un servidor propio (Node 22) o un contenedor.
+
+Pasos mínimos:
+1. Configura las variables de la [sección 14](#14-variables-de-configuración-env) en el hosting (**obligatorio**: `SESSION_SECRET`, `ADMIN_PASSWORD`, `SITE_URL`).
+2. **Usa base de datos** (`DATA_PROVIDER=prisma`, PostgreSQL) — el modo JSON es solo para desarrollo/una máquina.
+3. **Imágenes:** usa un almacenamiento persistente (S3/R2) o un disco persistente; el modo disco local no sirve en hostings "sin servidor" (Vercel).
+4. `npm run build` y `npm run start`.
+5. `USE_MOCK_DATA=false` y crea el contenido real desde el admin (empieza por **Empresa y portada**).
+
+⚠ Con el modo JSON: un solo proceso, sin escrituras simultáneas desde varias máquinas.
+
+---
+
+## 19. Problemas frecuentes
+
+| Síntoma | Causa y solución |
+|---|---|
+| `npm` no se reconoce | Falta instalar Node.js o reabrir la terminal. |
+| El puerto 3000 está ocupado | Cierra el otro programa o ejecuta `npm run dev -- -p 3001`. |
+| No puedo entrar al admin en producción | Falta `ADMIN_PASSWORD` o `SESSION_SECRET` (por seguridad el admin se desactiva). |
+| Publiqué y no veo el cambio | Comprueba que pulsaste **Publicar** (no solo "Guardar borrador") y que no hay mensajes en rojo (relaciones sin publicar). Recarga con Ctrl+F5. |
+| "El registro fue modificado por otra persona" | Alguien (o tú en otra pestaña) guardó antes. Recarga la página y reaplica tus cambios. |
+| No se puede borrar una imagen | Está en uso; quítala de los contenidos que la usan primero. |
+| No se puede retirar una categoría | Tiene productos publicados; retira o mueve los productos antes. |
+| Quiero empezar de cero | Para el servidor y borra la carpeta `data/` (modo JSON) o vacía la base de datos. |
+| Error de Prisma al arrancar con `prisma` | Ejecuta `npm run db:generate` y `npm run db:push`; revisa `DATABASE_URL`. |
+| Muchas peticiones → "Demasiadas solicitudes" | Límite antispam (5 cada 10 min). Se reinicia al reiniciar el servidor. |
+
+---
+
+## 20. Estado actual: qué está hecho y qué falta
+
+### ✅ Funciona de verdad
+- Web pública completa (portada, catálogo, fichas, servicios con calculadora, proyectos, FAQ, contacto, páginas).
+- Filtros reales, orden, paginación, SEO básico, sitemap, robots, datos estructurados de empresa y FAQ.
+- Admin completo: borrador → validar → publicar → retirar → archivar → restaurar, control de ediciones simultáneas, historial.
+- Biblioteca de imágenes con subida segura.
+- Solicitudes con idempotencia, antispam, estimación en backend y bandeja de gestión.
+- Sistema de diseño por tokens con 3 temas (wood, forest, admin).
+- Adaptadores JSON y Prisma intercambiables; datos mock aislados; 11 pruebas.
+
+### ⏳ Pendiente (no implementado)
+- Varios usuarios admin con **roles y permisos** (hoy hay un solo usuario por `.env`).
+- **Configuraciones guardadas** (`SavedConfiguration`, `POST /configurations`) y configurador por pasos.
+- **Adjuntos** (fotos) en solicitudes.
+- **Webhooks** (`content.published`, etc.) y **previsualización de borradores**.
+- **Proveedores y ofertas** (`Supplier`, `SupplierOffer`), importaciones/exportaciones.
+- **Varios idiomas**.
+- Avisos por **email**; almacenamiento en **S3**; límite de envíos **distribuido** (Redis).
+- Papelera de imágenes y recorte/optimización automática.
+
+---
+
+## 21. Mejoras propuestas (para que elijas)
+
+Ordenadas por impacto. Dime los números que quieras y los hago.
+
+1. **Avisos por email al recibir una solicitud** *(impacto alto, esfuerzo bajo).* Hoy solo ves las solicitudes entrando al panel. Con esto te llega un correo al instante. Necesito saber qué servicio de correo usarás.
+2. **Varios usuarios con permisos** *(alto / medio).* Que tu equipo tenga su propio acceso y puedas decidir quién publica y quién solo edita borradores. Más seguro que compartir una contraseña.
+3. **Pasar a base de datos real** *(alto / bajo).* Ya está preparado; es obligatorio antes de publicar en internet. Es solo configurar y activar.
+4. **Optimización automática de imágenes** *(medio / medio).* Que las fotos pesadas se reduzcan solas y la web cargue más rápido (importante para Google).
+5. **Vista previa de borradores** *(medio / medio).* Ver cómo queda un cambio en la web real antes de publicarlo, solo tú con sesión iniciada.
+6. **Adjuntar fotos en las solicitudes** *(medio / medio).* Como en tu diseño ("Enviar fotos por WhatsApp / adjuntar antes de visita"), pero guardadas de forma privada.
+7. **Configurador guardable** *(medio / alto).* El cliente elige medidas y opciones, guarda su configuración y la enlaza a su presupuesto.
+8. **Versión en varios idiomas** *(medio / alto).* Catalán/Inglés sin duplicar productos.
+9. **Protección extra del login** *(medio / bajo).* Límite de intentos fallidos y verificación en dos pasos.
+10. **Caché inteligente de la web** *(medio / bajo, tras tener base de datos).* La web carga más rápido y sigue actualizándose al publicar.
+11. **Importar productos desde Excel/CSV** *(medio / medio).* Subir un catálogo de proveedor de golpe como borradores.
+12. **Panel de estadísticas** *(bajo / medio).* Qué productos generan más solicitudes.
+
+---
+
+## 22. Registro de cambios
+
+> Añade una línea nueva aquí **en cada cambio** (lo más reciente arriba).
+
+| Fecha | Cambio |
+|---|---|
+| 2026-12-02 | README ampliado y detallado; creados `AGENTS.md` y `.github/copilot-instructions.md` con las reglas de trabajo para IAs. |
+| 2026-12-02 | Versión inicial: web pública, admin/CMS, API v1, sistema de diseño por tokens, imágenes, solicitudes, adaptadores JSON y Prisma, datos mock aislados, 11 pruebas. |
+
+---
+
+## 23. Glosario
+
+| Término | Significado |
+|---|---|
+| **Admin / CMS** | Panel para gestionar el contenido sin tocar código. |
+| **API** | "Ventanilla" por la que la web y el panel piden y envían datos al backend. |
+| **Backend** | La parte que guarda datos y aplica reglas; no se ve. |
+| **Borrador / Publicado** | Copia de trabajo / copia que ve el público. |
+| **Slug** | La parte de la dirección que identifica un contenido (`iroko` en `/productos/iroko`). |
+| **Variante** | Versión de un producto (color, largos…). |
+| **Token (de diseño)** | Valor con nombre (p. ej. `--color-brand`) que controla el aspecto. |
+| **Composed components** | Componentes que se montan como bloques (`Card` + `Card.Body`…). |
+| **Hexagonal** | Arquitectura con "enchufes" (puertos) y "aparatos" (adaptadores) intercambiables. |
+| **Puerto / Adaptador** | El enchufe que define el cerebro / el aparato que encaja. |
+| **Mock** | Datos de ejemplo, falsos, para probar. |
+| **Prisma** | Herramienta para hablar con una base de datos. |
+| **Seed** | Carga inicial de datos. |
+| **Idempotencia** | Enviar dos veces lo mismo no crea dos registros. |
+| **Honeypot** | Campo trampa invisible para detectar robots. |
+| **SEO** | Optimización para aparecer en buscadores. |
+| **Despliegue** | Publicar el proyecto en internet. |

@@ -1,0 +1,35 @@
+/*
+ * CAPA 3 · TOKENS DE COMPONENTE
+ * Permiten ajustar la UI de un componente concreto sin tocar su CSS.
+ * Cada componente lee --<componente>-* con un valor por defecto derivado del tema.
+ */
+:root,
+[data-theme] {
+  /* Button */
+  --button-radius: var(--radius-control);
+  --button-font-weight: var(--font-weight-semibold);
+  --button-height-md: 44px;
+  --button-height-sm: 34px;
+  --button-height-lg: 52px;
+  --button-padding-x: 1.4rem;
+
+  /* Card */
+  --card-bg: var(--color-surface);
+  --card-border: 1px solid var(--color-border);
+  --card-radius: var(--radius-card);
+  --card-shadow: var(--shadow-card);
+  --card-padding: var(--space-4);
+
+  /* Input */
+  --input-bg: var(--p-white);
+  --input-border: 1px solid var(--color-border-strong);
+  --input-radius: var(--radius-md);
+  --input-height: 44px;
+
+  /* Badge */
+  --badge-radius: var(--radius-sm);
+
+  /* Header */
+  --header-bg: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  --header-border: 1px solid var(--color-border);
+}

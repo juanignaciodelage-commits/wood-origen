@@ -1,0 +1,10 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+# Datos de desarrollo del adaptador JSON (contenido, solicitudes y subidas)
+/data
+/prisma/*.db
+/prisma/*.db-journal

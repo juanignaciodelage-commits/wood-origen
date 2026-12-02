@@ -1,0 +1,41 @@
+/*
+ * Temas alternativos. Se activan con el atributo data-theme en cualquier contenedor:
+ *   <html data-theme="forest">   ·   <div data-theme="admin">
+ * Solo se redefinen los tokens semánticos que cambian.
+ */
+
+/* Variante oscura de la web pública (ejemplo de cómo añadir otra marca) */
+[data-theme="forest"] {
+  --color-bg: #1d2412;
+  --color-surface: #263018;
+  --color-surface-alt: #2f3b1e;
+  --color-surface-accent: #34421f;
+  --color-border: #3d4c27;
+  --color-border-strong: #50633a;
+  --color-text: #f3efe2;
+  --color-text-muted: #c4c9b2;
+  --color-brand: #9bbb5a;
+  --color-brand-hover: #b0cf6f;
+  --color-text-on-brand: #1d2412;
+  --color-brand-soft: #3d4c27;
+  --input-bg: #1d2412;
+}
+
+/* Panel de administración: neutro, denso y sobrio */
+[data-theme="admin"] {
+  --color-bg: var(--p-slate-50);
+  --color-surface: var(--p-white);
+  --color-surface-alt: var(--p-slate-100);
+  --color-surface-accent: var(--p-forest-50);
+  --color-border: var(--p-slate-200);
+  --color-border-strong: #bcc3cf;
+  --color-text: var(--p-slate-900);
+  --color-text-muted: var(--p-slate-600);
+  --font-heading: var(--font-body-loaded, "Inter"), system-ui, sans-serif;
+  --heading-weight: var(--font-weight-semibold);
+  --radius-control: var(--radius-md);
+  --radius-card: var(--radius-md);
+  --button-height-md: 38px;
+  --input-height: 38px;
+  --card-padding: var(--space-5);
+}

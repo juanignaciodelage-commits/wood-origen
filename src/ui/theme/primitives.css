@@ -1,0 +1,77 @@
+/*
+ * CAPA 1 · TOKENS PRIMITIVOS
+ * Valores crudos (paleta, escalas). No se usan directamente en componentes:
+ * los componentes consumen la capa semántica (semantic.css) y la de componentes (components.css).
+ */
+:root {
+  /* Paleta */
+  --p-cream-50: #fdfcf7;
+  --p-cream-100: #faf8f1;
+  --p-cream-200: #f6f3e8;
+  --p-sand-100: #efe9db;
+  --p-sand-200: #e4dccb;
+  --p-sand-300: #cfc4ad;
+  --p-forest-50: #eef2e3;
+  --p-forest-100: #dfe8cc;
+  --p-forest-500: #5a7430;
+  --p-forest-600: #4a6228;
+  --p-forest-700: #3b501f;
+  --p-forest-900: #2a3516;
+  --p-wood-500: #b27a3a;
+  --p-wood-700: #7a4a22;
+  --p-bark-900: #2a1f14;
+  --p-bark-700: #4a3d30;
+  --p-bark-500: #6f6355;
+  --p-red-600: #b3261e;
+  --p-red-50: #fbeceb;
+  --p-amber-600: #9a6a00;
+  --p-amber-50: #fff4d6;
+  --p-white: #ffffff;
+  --p-slate-50: #f4f5f7;
+  --p-slate-100: #e8eaee;
+  --p-slate-200: #d5d9e0;
+  --p-slate-600: #5a6372;
+  --p-slate-900: #1b2230;
+
+  /* Espaciado (base 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  /* Radios */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgb(42 31 20 / 6%);
+  --shadow-md: 0 4px 16px rgb(42 31 20 / 8%);
+  --shadow-lg: 0 14px 40px rgb(42 31 20 / 14%);
+
+  /* Tipografía */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2.25rem;
+  --font-size-4xl: clamp(2.25rem, 5vw, 3.75rem);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-tight: 1.15;
+  --line-height-base: 1.55;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-narrow: 860px;
+  --header-height: 72px;
+}

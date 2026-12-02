@@ -1,0 +1,19 @@
+.form { width: 100%; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+@media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+
+/* Panel de compra / estimador */
+.panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.priceBox { background: var(--color-surface-accent); border-radius: var(--radius-md); padding: var(--space-4); display: flex; flex-direction: column; gap: 4px; }
+.priceNote { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.result { background: var(--color-surface-alt); border-radius: var(--radius-md); padding: var(--space-4); font-family: var(--font-heading); font-size: var(--font-size-lg); }
+.resultNote { display: block; margin-top: 4px; font-family: var(--font-body); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.addons { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+.addons td { padding: 6px 0; border-top: 1px solid var(--color-border); }
+.addons td:last-child { text-align: right; font-weight: var(--font-weight-semibold); color: var(--color-brand); }
+.variants { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.variant { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-pill); background: var(--color-surface); font: inherit; font-size: var(--font-size-sm); cursor: pointer; }
+.variant[aria-pressed="true"] { border-color: var(--color-brand); background: var(--color-brand-soft); }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 20%); }
+.tabs { display: flex; gap: var(--space-2); }
+.sub { font-size: var(--font-size-sm); color: var(--color-text-muted); }
