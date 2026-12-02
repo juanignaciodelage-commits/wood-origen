@@ -14,7 +14,7 @@ export type FieldDef =
   | { type: "media"; name: string; label: string }
   | { type: "mediaList"; name: string; label: string }
   | { type: "stringList"; name: string; label: string; hint?: string }
-  | { type: "relation"; name: string; label: string; collection: CollectionKey }
+  | { type: "relation"; name: string; label: string; collection: CollectionKey; required?: boolean }
   | { type: "relations"; name: string; label: string; collection: CollectionKey }
   | { type: "contractModes"; name: string; label: string }
   | { type: "price"; name: string; label: string }
@@ -52,6 +52,18 @@ export const COLLECTION_UI: Record<CollectionKey, CollectionUi> = {
       { type: "slug", name: "slug", label: "Slug (URL)", from: "name" },
       { type: "textarea", name: "description", label: "Descripción", rows: 3 },
       { type: "media", name: "imageId", label: "Imagen" },
+      { type: "number", name: "order", label: "Orden" },
+      ...seoFields,
+    ],
+  },
+  families: {
+    singular: "familia",
+    blank: () => ({ slug: "", name: "", description: "", categoryId: "", order: 0, seo: blankSeo() }),
+    fields: [
+      { type: "text", name: "name", label: "Nombre", required: true },
+      { type: "slug", name: "slug", label: "Slug (URL)", from: "name" },
+      { type: "relation", name: "categoryId", label: "Categoría padre", collection: "categories", required: true },
+      { type: "textarea", name: "description", label: "Descripción", rows: 3 },
       { type: "number", name: "order", label: "Orden" },
       ...seoFields,
     ],

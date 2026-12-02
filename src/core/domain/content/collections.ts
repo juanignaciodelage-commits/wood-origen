@@ -2,6 +2,7 @@ import type { ZodType } from "zod";
 import {
   categorySchema,
   companySchema,
+  familySchema,
   faqSchema,
   pageSchema,
   productSchema,
@@ -9,6 +10,7 @@ import {
   serviceSchema,
   type CategoryData,
   type CompanyData,
+  type FamilyData,
   type FaqData,
   type PageData,
   type ProductData,
@@ -16,7 +18,7 @@ import {
   type ServiceData,
 } from "./entities";
 
-export const COLLECTION_KEYS = ["categories", "products", "services", "projects", "faqs", "pages", "company"] as const;
+export const COLLECTION_KEYS = ["categories", "families", "products", "services", "projects", "faqs", "pages", "company"] as const;
 export type CollectionKey = (typeof COLLECTION_KEYS)[number];
 
 export type PublicationStatus = "draft" | "published" | "archived";
@@ -75,6 +77,20 @@ const categories: CollectionDefinition<CategoryData> = {
   slugOf: (d) => d.slug,
   titleOf: (d) => d.name,
   relations: () => [],
+  mediaIds: (d) => compact(d.imageId, d.seo.ogImageId),
+  publishIssues: (d) => (d.description ? [] : ["La descripción es obligatoria para publicar"]),
+};
+
+const families: CollectionDefinition<FamilyData> = {
+  key: "families",
+  label: "Familias",
+  idPrefix: "fam",
+  schema: familySchema as ZodType<FamilyData>,
+  slugOf: (d) => d.slug,
+  titleOf: (d) => d.name,
+  relations: (d) => [
+    { collection: "categories", ids: [d.categoryId], label: "Categoría", required: true },
+  ],
   mediaIds: (d) => compact(d.imageId, d.seo.ogImageId),
   publishIssues: (d) => (d.description ? [] : ["La descripción es obligatoria para publicar"]),
 };
@@ -176,6 +192,7 @@ const company: CollectionDefinition<CompanyData> = {
 
 export const COLLECTIONS = {
   categories,
+  families,
   products,
   services,
   projects,

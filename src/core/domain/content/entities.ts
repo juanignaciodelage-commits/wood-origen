@@ -43,6 +43,18 @@ export const categorySchema = z.object({
 });
 export type CategoryData = z.infer<typeof categorySchema>;
 
+/* ───────────── Family (Familia de Productos) ───────────── */
+export const familySchema = z.object({
+  slug: slugSchema,
+  name: z.string().min(1).max(100),
+  description: z.string().max(400).default(""),
+  categoryId: z.string().min(1, "Categoría obligatoria"),
+  imageId: nullableId,
+  order: z.number().int().default(0),
+  seo: seoSchema,
+});
+export type FamilyData = z.infer<typeof familySchema>;
+
 /* ───────────── CommercialProduct ───────────── */
 export const variantSchema = z.object({
   id: z.string().min(1),
