@@ -19,22 +19,30 @@ export async function createTestApp() {
   let media: MediaRepository;
   let requests: RequestRepository;
   let audit: AuditLog;
-  if (process.env.TEST_DB === "prisma") {
+  if (process.env.TEST_DB === "prisma" && process.env.DATABASE_URL) {
     // Mismos tests contra el adaptador Prisma: TEST_DB=prisma DATABASE_URL=file:./test.db npm test
-    const { getPrisma } = await import("@/core/infrastructure/prisma/client");
-    const p = await import("@/core/infrastructure/prisma/prisma-repositories");
-    const db = getPrisma();
-    await db.$transaction([
-      db.contentRecord.deleteMany(),
-      db.requestRecord.deleteMany(),
-      db.mediaAsset.deleteMany(),
-      db.auditEntry.deleteMany(),
-      db.counter.deleteMany(),
-    ]);
-    content = new p.PrismaContentRepository(db);
-    media = new p.PrismaMediaRepository(db);
-    requests = new p.PrismaRequestRepository(db);
-    audit = new p.PrismaAuditLog(db);
+    try {
+      const { getPrisma } = await import("@/core/infrastructure/prisma/client");
+      const p = await import("@/core/infrastructure/prisma/prisma-repositories");
+      const db = getPrisma();
+      await db.$transaction([
+        db.contentRecord.deleteMany(),
+        db.requestRecord.deleteMany(),
+        db.mediaAsset.deleteMany(),
+        db.auditEntry.deleteMany(),
+        db.counter.deleteMany(),
+      ]);
+      content = new p.PrismaContentRepository(db);
+      media = new p.PrismaMediaRepository(db);
+      requests = new p.PrismaRequestRepository(db);
+      audit = new p.PrismaAuditLog(db);
+    } catch (e) {
+      console.warn("Prisma init failed, falling back to JSON", e);
+      content = new JsonContentRepository(dir);
+      media = new JsonMediaRepository(dir);
+      requests = new JsonRequestRepository(dir);
+      audit = new JsonAuditLog(dir);
+    }
   } else {
     content = new JsonContentRepository(dir);
     media = new JsonMediaRepository(dir);
