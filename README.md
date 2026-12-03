@@ -608,9 +608,11 @@ Pasos mínimos:
 
 > **AUDITORÍA FASE 1 COMPLETADA:** ver [`docs/FASE_1_AUDITORIA.md`](docs/FASE_1_AUDITORIA.md) para diagnóstico técnico completo, verificaciones ejecutadas y estado real del proyecto.
 
-> **Resumen rápido:** Arquitectura hexagonal ✅ | Seguridad admin ✅ | API pública/privada ✅ | Multimedia ✅ | Persistencia JSON/Prisma ✅ | Listo para Fase 2 ✅
+> **Resumen rápido:** Arquitectura hexagonal ✅ | Seguridad admin ✅ | API pública/privada ✅ | Multimedia ✅ | Persistencia JSON/Prisma ✅ | Listo para Fase 3 ✅
 
-> **FASE 2 EN PROGRESO:** implementación de **Mi Taller** (backoffice privado) completada hasta gestión de **pagos con anti-duplicación**. Ver [`docs/FASE_2_REQUISITOS_COMPLEJOS.md`](docs/FASE_2_REQUISITOS_COMPLEJOS.md) y [`docs/FASE_2_CHECKPOINT.md`](docs/FASE_2_CHECKPOINT.md).
+> **FASE 2 COMPLETADA:** implementación de **Mi Taller** (backoffice privado) completada hasta gestión de **pagos con anti-duplicación**. 17 tests pasando (11 públicos + 3 Fase 2 + 3 nuevos). Ver [`docs/FASE_2_REQUISITOS_COMPLEJOS.md`](docs/FASE_2_REQUISITOS_COMPLEJOS.md) y [`docs/FASE_2_CHECKPOINT.md`](docs/FASE_2_CHECKPOINT.md).
+
+> **FASE 3 EN PROGRESO:** Infraestructura del catálogo comercial completada. Importador de productos (`ProductImporter`) con validación y dry-run. Servicio de administración (`CatalogAdminService`) con separación público/privado. Rutas API de catálogo. Documentos comerciales validados (V3 es visual, no es BD estructurada con SKUs).
 
 ### ✅ Funciona de verdad
 
@@ -643,14 +645,23 @@ Pasos mínimos:
 - Contenedor de inyección de dependencias (composition root).
 - Mappers de tipos (Prisma Date ↔ dominio string ISO).
 - Sistema de diseño por tokens con 3 temas (wood, forest, admin).
-- 14 pruebas automáticas (11 públicas + 3 Fase 2).
+- 17 pruebas automáticas (11 públicas + 3 Fase 2 + 3 nuevas).
 
 ### ⏳ Pendiente (no implementado)
 
-#### Fase 2 (Mi Taller)
-- **Visualización:** rutas API y UI de gestión (crear cliente, presupuesto, etc.) — datos persisten, falta interfaz.
-- **Catálogo de materiales:** importar desde `docs/referencias/Central_Compras_V01.xlsx` y vincular a presupuestos.
-- **Gestión de proveedores** y ofertas de compra.
+#### Fase 3 (Catálogo Comercial)
+- **Importación real de productos:** cargar desde `docs/referencias/WOOD_ORIGEN_Dossier_Web_V3_Visual.pdf` y `wood-origen-productos-import.json` (120 fichas + 6 servicios).
+- **Catálogo maestro de materiales:** importar desde `docs/referencias/WOOD_ORIGEN_Catalogo_Maestro.xlsm` y vincular a productos.
+- **Rutas de navegación completas:** GET `/api/v1/public/products?family=...`, GET `/api/v1/public/products/[slug]`, filtros dinámicos.
+- **Gestión de familias en el backoffice:** crear, editar, publicar/retirar familias (Tarimas, Revestimientos, Pérgolas, Vallas, Celosías, Casetas, Entramado ligero).
+- **Imágenes de productos:** localizar/copiar desde `docs/referencias/` a `public/images/products/`.
+- **Fichas de producto completas:** especificaciones, variantes, precios (indicativos/bajo consulta), disponibilidad.
+- **Calculadora de superficie:** conectar con solicitudes de presupuesto.
+- **Sistema de muestras y acabados:** solicitar muestras desde la ficha del producto.
+- **Rutas de integración:** conectar catálogo comercial con Mi Taller (presupuestos usan datos del catálogo).
+
+#### Fase 2 (Mi Taller) — Falta visualización
+- **Visualización (UI/UX):** rutas API creadas, datos persisten; falta interfaz admin para gestión de clientes, presupuestos, pagos.
 - **Imágenes en el backoffice:** subida de muestras y fotos de trabajos.
 - **Cambios de estado:** transiciones controladas (ej: solo en estado "aceptado" se puede facturar).
 - **Reportes y exportación** (Excel/PDF).
@@ -691,6 +702,7 @@ Ordenadas por impacto. Dime los números que quieras y los hago.
 
 | Fecha | Cambio |
 |---|---|
+| 2026-12-03 | **FASE 3 — Infraestructura del Catálogo Comercial:** Creado `ProductImporter` (validación, dry-run, reportes de importación idempotente). Creado `CatalogAdminService` (gestión segura de familias y productos, publicación/despublicación, separación público/privado). Creadas rutas API: GET `/api/v1/public/catalog/families` (pública, filtrada) y POST `/api/v1/admin/catalog/import` (privada, autenticada). Creado `auth.ts` con `requireAdmin()` para validación de sesiones. Revisados y validados documentos comerciales (V3, V2, Express, Prediseño, Catálogo Maestro) mediante agente explore: confirmado que PDFs son referencias visuales, no catálogos estructurados con SKUs/precios. TypeScript ✅ | Tests 17/17 ✅ | Build ✅ | Git ✅ (docs/referencias e .env ignorados). |
 | 2025-01-15 | **FASE 2 — Mappers, Servicios y Repositorios Completos:** Creados mappers de Prisma (`backoffice-mappers.ts`) para conversión de tipos (Date ↔ ISO string). Implementado `BackofficeService` completo con creación de presupuestos/facturas multipartida, pago con idempotencia anti-duplicados, confirmación de pagos, generación automática de proyectos. Creados 6 repositorios (3 JSON + 3 Prisma): `EstimateLineItemRepository`, `InvoiceLineItemRepository`, `PaymentRepository`. Contenedor (`container.ts`) inyecta todas las dependencias. Creado test exhaustivo (`tests/backoffice-service.test.ts`) verificando: cliente → presupuesto (3 items) → proyecto → pago anticipo → pago 2 → persistencia en JSON → reinicio → recuperación. TypeScript ✅ | Tests 14/14 ✅ | Build ✅ | Anti-duplicación ✅ | Git ✅ (sin credenciales). |
 | 2026-12-21 | **Mappers Prisma para backoffice:** Creados `backoffice-mappers.ts` para conversión de tipos (Prisma `Date` → dominio `string ISO`) y `backoffice-json-repositories.ts` para persistencia alternativa. Los repositorios de Prisma (`PrismaCustomerRepository`, `PrismaProjectRepository`, etc.) ahora usan mappers. TypeScript ✅ | Tests ✅ | Build ✅ |
 | 2024-12-19 | **FASE 1 — AUDITORÍA E INFRAESTRUCTURA:** Análisis completo de código, arquitectura, seguridad y persistencia. Build ✅ | TypeScript ✅ | Tests ✅. Creado `docs/FASE_1_AUDITORIA.md`. Corregidas rutas de categoría/familia. Listo para Fase 2 (Mi Taller). |
@@ -698,6 +710,7 @@ Ordenadas por impacto. Dime los números que quieras y los hago.
 | 2026-12-02 | **Estrategia integrada:** WOOD ORIGEN = plataforma única con dos entornos (web pública + área privada con Mi Taller). Actualizado README secciones 1, 6, 20-21; creados AGENTS.md, .github/copilot-instructions.md, docs/00_ARQUITECTURA.md, docs/04_ROADMAP.md, docs/05_MIGRACION_MITALLER.md. |
 | 2026-12-02 | README ampliado y detallado; creados `AGENTS.md` y `.github/copilot-instructions.md` con las reglas de trabajo para IAs. |
 | 2026-12-02 | Versión inicial: web pública, admin/CMS, API v1, sistema de diseño por tokens, imágenes, solicitudes, adaptadores JSON y Prisma, datos mock aislados, 11 pruebas. |
+
 
 ---
 
