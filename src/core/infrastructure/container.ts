@@ -26,6 +26,7 @@ import type {
 import { ContentAdminService } from "../application/admin/content-admin-service";
 import { MediaAdminService } from "../application/admin/media-admin-service";
 import { DashboardService, RequestsAdminService } from "../application/admin/requests-admin-service";
+import { CatalogAdminService } from "../application/catalog/catalog-admin-service";
 import { PublicContentService } from "../application/public/public-content-service";
 import { SubmitRequestService } from "../application/requests/submit-request-service";
 import { BackofficeService } from "../application/backoffice/backoffice-service";
@@ -137,11 +138,13 @@ async function build() {
 
   const publicContent = new PublicContentService(content, media);
   const backoffice = new BackofficeService(customer, project, invoice, invoiceLineItem, expense, estimate, estimateLineItem, payment, audit, systemClock, randomIds);
+  const catalogAdmin = new CatalogAdminService(content);
 
   return {
     session,
     publicContent,
     backoffice,
+    catalogAdmin,
     contentAdmin: new ContentAdminService(content, media, audit, cache, systemClock, randomIds),
     mediaAdmin: new MediaAdminService(media, storage, content, audit, systemClock, randomIds),
     requestsAdmin: new RequestsAdminService(requests, audit, systemClock),
