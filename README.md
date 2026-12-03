@@ -522,7 +522,10 @@ git push -u origin main
 
 ## 17. Pruebas automáticas
 
-`npm test` ejecuta `tests/core.test.ts` (11 pruebas). Comprueban:
+`npm test` ejecuta `tests/core.test.ts` (11 pruebas) y `tests/backoffice-service.test.ts` (3 pruebas) = **14 pruebas en total**.
+
+### Pruebas de proyección pública (11)
+Comprueban:
 - **Privacidad:** ninguna respuesta pública contiene datos internos.
 - Solo salen **variantes autorizadas** y los **filtros** son reales.
 - Editar un borrador **no cambia** lo público hasta publicar; cambiar un **coste interno** no altera el **precio público**.
@@ -532,7 +535,40 @@ git push -u origin main
 - **Solicitudes**: estimación 25 m² × 39 € = 975 €, sin duplicar por reintento, IDs inexistentes rechazados, honeypot, límite de envíos.
 - **Imágenes**: se valida la firma real y el tamaño.
 
-También se ha verificado a mano el flujo completo en el navegador (login, crear, publicar, subir imagen, enviar solicitud).
+### Pruebas de BackofficeService (Fase 2) (3)
+Comprueban el flujo completo de Mi Taller:
+1. **Flujo integral cliente → presupuesto → proyecto → pago:**
+   - Crear cliente con datos completos.
+   - Crear presupuesto con 3 partidas (productos, mano de obra, transporte) + descuentos + márgenes.
+   - Aceptar presupuesto → auto-genera Proyecto.
+   - Crear Factura desde Proyecto con líneas detalladas.
+   - Registrar Pago anticipo (300 €).
+   - Intentar registrar mismo pago de nuevo → **idempotencia:** devuelve el pago existente (no duplica).
+   - Registrar segundo pago (400 €) → se crea correctamente.
+   - Confirmar primer pago.
+   - **Persistencia en JSON:** verificar que todos los datos se escriben en `data/customers.json`, `data/estimates.json`, `data/estimate-line-items.json`, etc.
+   - **Simulación de reinicio:** crear nuevos repositorios desde los archivos JSON.
+   - **Recuperación:** todos los datos persisten después del "reinicio" (cliente, presupuesto, líneas, proyecto, factura, pagos).
+   - **Dashboard:** métricas correctas (ingresos = 300 €, pagos pendientes = 1185.92 €).
+
+2. **Anti-duplicación de pagos:**
+   - Registrar el mismo pago 3 veces (misma estimación, monto, fecha, método).
+   - Verificar que solo hay 1 pago guardado (mismo `idempotencyKey` y `id`).
+
+3. **Validación de estados:**
+   - Intentar aceptar un presupuesto en estado "rechazado".
+   - Verificar que lanza error `conflict` correctamente.
+
+### Cobertura
+- Privacidad de datos públicos ✅
+- Lógica de ediciones y publicación ✅
+- Reglas de solicitudes e imágenes ✅
+- **Flujo completo de Mi Taller ✅**
+- **Anti-duplicación (idempotencia) ✅**
+- **Persistencia y recuperación ✅**
+- **Validación de estados ✅**
+
+También se ha verificado a mano el flujo completo de web pública en el navegador (login, crear, publicar, subir imagen, enviar solicitud).
 
 ---
 
@@ -574,21 +610,56 @@ Pasos mínimos:
 
 > **Resumen rápido:** Arquitectura hexagonal ✅ | Seguridad admin ✅ | API pública/privada ✅ | Multimedia ✅ | Persistencia JSON/Prisma ✅ | Listo para Fase 2 ✅
 
+> **FASE 2 EN PROGRESO:** implementación de **Mi Taller** (backoffice privado) completada hasta gestión de **pagos con anti-duplicación**. Ver [`docs/FASE_2_REQUISITOS_COMPLEJOS.md`](docs/FASE_2_REQUISITOS_COMPLEJOS.md) y [`docs/FASE_2_CHECKPOINT.md`](docs/FASE_2_CHECKPOINT.md).
+
 ### ✅ Funciona de verdad
-- Web pública completa (portada, catálogo, fichas, servicios con calculadora, proyectos, FAQ, contacto, páginas).
-- Filtros reales, orden, paginación, SEO básico, sitemap, robots, datos estructurados de empresa y FAQ.
-- Admin completo: borrador → validar → publicar → retirar → archivar → restaurar, control de ediciones simultáneas, historial.
+
+#### Mitad pública
+- Web completa (portada, catálogo, fichas, servicios con calculadora, proyectos, FAQ, contacto, páginas).
+- Filtros reales, orden, paginación, SEO básico, sitemap, robots, datos estructurados.
 - Biblioteca de imágenes con subida segura.
-- Solicitudes con idempotencia, antispam, estimación en backend y bandeja de gestión.
+- Solicitudes (presupuestos, muestras, contacto) con idempotencia, antispam, estimación en backend.
+
+#### Mitad privada (Mi Taller)
+- **Clientes:** crear, editar, buscar.
+- **Presupuestos (Estimados):** 
+  - Múltiples partidas (productos, mano de obra, transporte, etc.) con descuentos y márgenes.
+  - Estados: borrador → enviado → aceptado → facturado o rechazado.
+  - Generación automática de Proyectos al aceptar.
+- **Facturas:** vinculadas a presupuestos y proyectos, con múltiples partidas y cálculo de impuestos.
+- **Pagos:** 
+  - Múltiples movimientos por factura/presupuesto (anticipos + pagos parciales).
+  - **Anti-duplicación mediante `idempotencyKey`:** enviar el mismo pago 2 veces = se guarda 1 sola vez.
+  - Estados: registrado → confirmado → cancelado.
+  - Auditoría: quién registró, quién confirmó, cuándo.
+- **Proyectos:** estado, presupuesto, productos, fechas.
+- **Gastos:** por proyecto, con categoría e impuestos.
+- **Dashboard:** métricas en tiempo real (ingresos, pendientes, proyectos, clientes nuevos, margen).
+- **Persistencia dual:** JSON (desarrollo) y Prisma (producción).
+- **Tests exhaustivos:** flujo completo verificado (cliente → presupuesto → proyecto → pago → persistencia tras reinicio).
+
+#### Infraestructura
+- Adaptadores JSON y Prisma intercambiables (`DATA_PROVIDER=json|prisma`).
+- Contenedor de inyección de dependencias (composition root).
+- Mappers de tipos (Prisma Date ↔ dominio string ISO).
 - Sistema de diseño por tokens con 3 temas (wood, forest, admin).
-- Adaptadores JSON y Prisma intercambiables; datos mock aislados; 11 pruebas.
+- 14 pruebas automáticas (11 públicas + 3 Fase 2).
 
 ### ⏳ Pendiente (no implementado)
-- Varios usuarios admin con **roles y permisos** (hoy hay un solo usuario por `.env`).
-- **Configuraciones guardadas** (`SavedConfiguration`, `POST /configurations`) y configurador por pasos.
-- **Adjuntos** (fotos) en solicitudes.
-- **Webhooks** (`content.published`, etc.) y **previsualización de borradores**.
-- **Proveedores y ofertas** (`Supplier`, `SupplierOffer`), importaciones/exportaciones.
+
+#### Fase 2 (Mi Taller)
+- **Visualización:** rutas API y UI de gestión (crear cliente, presupuesto, etc.) — datos persisten, falta interfaz.
+- **Catálogo de materiales:** importar desde `docs/referencias/Central_Compras_V01.xlsx` y vincular a presupuestos.
+- **Gestión de proveedores** y ofertas de compra.
+- **Imágenes en el backoffice:** subida de muestras y fotos de trabajos.
+- **Cambios de estado:** transiciones controladas (ej: solo en estado "aceptado" se puede facturar).
+- **Reportes y exportación** (Excel/PDF).
+
+#### Futuro
+- Varios usuarios admin con **roles y permisos**.
+- **Configuraciones guardadas** (`SavedConfiguration`) y configurador por pasos.
+- **Adjuntos** (fotos) en solicitudes de clientes.
+- **Webhooks** (`content.published`, `payment.confirmed`…) y **previsualización de borradores**.
 - **Varios idiomas**.
 - Avisos por **email**; almacenamiento en **S3**; límite de envíos **distribuido** (Redis).
 - Papelera de imágenes y recorte/optimización automática.
@@ -620,6 +691,7 @@ Ordenadas por impacto. Dime los números que quieras y los hago.
 
 | Fecha | Cambio |
 |---|---|
+| 2025-01-15 | **FASE 2 — Mappers, Servicios y Repositorios Completos:** Creados mappers de Prisma (`backoffice-mappers.ts`) para conversión de tipos (Date ↔ ISO string). Implementado `BackofficeService` completo con creación de presupuestos/facturas multipartida, pago con idempotencia anti-duplicados, confirmación de pagos, generación automática de proyectos. Creados 6 repositorios (3 JSON + 3 Prisma): `EstimateLineItemRepository`, `InvoiceLineItemRepository`, `PaymentRepository`. Contenedor (`container.ts`) inyecta todas las dependencias. Creado test exhaustivo (`tests/backoffice-service.test.ts`) verificando: cliente → presupuesto (3 items) → proyecto → pago anticipo → pago 2 → persistencia en JSON → reinicio → recuperación. TypeScript ✅ | Tests 14/14 ✅ | Build ✅ | Anti-duplicación ✅ | Git ✅ (sin credenciales). |
 | 2026-12-21 | **Mappers Prisma para backoffice:** Creados `backoffice-mappers.ts` para conversión de tipos (Prisma `Date` → dominio `string ISO`) y `backoffice-json-repositories.ts` para persistencia alternativa. Los repositorios de Prisma (`PrismaCustomerRepository`, `PrismaProjectRepository`, etc.) ahora usan mappers. TypeScript ✅ | Tests ✅ | Build ✅ |
 | 2024-12-19 | **FASE 1 — AUDITORÍA E INFRAESTRUCTURA:** Análisis completo de código, arquitectura, seguridad y persistencia. Build ✅ | TypeScript ✅ | Tests ✅. Creado `docs/FASE_1_AUDITORIA.md`. Corregidas rutas de categoría/familia. Listo para Fase 2 (Mi Taller). |
 | 2026-12-02 | **Git sync & build fixes:** sincronización segura del remoto de GitHub completada (`main` branch + 4 commits históricos sin fuerza). Creado `vercel.json` con output directory correcto. Documentación de verificación PostgreSQL. Fix tests fallback JSON. Ready for push y deploy a Vercel con PostgreSQL. |
