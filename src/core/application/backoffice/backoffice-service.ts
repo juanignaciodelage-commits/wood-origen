@@ -233,7 +233,7 @@ export class BackofficeService {
     }
 
     const now = this.clock.now().toISOString();
-    const updated = await this.estimates.update(id, {
+    let updated = await this.estimates.update(id, {
       status: "accepted",
       acceptedAt: now,
     });
@@ -259,7 +259,7 @@ export class BackofficeService {
       } as any);
 
       // Vincular presupuesto a proyecto
-      await this.estimates.update(id, { projectId: project.id });
+      updated = await this.estimates.update(id, { projectId: project.id });
     }
 
     await this.audit.append({
