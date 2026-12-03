@@ -45,6 +45,24 @@ Desde diciembre de 2026, `docs/referencias/` contiene los documentos empresarial
 - Mantén documentación empresarial **privada**: nunca expongas estos documentos en GitHub públicamente ni en la web de cliente.
 - **Informa expresamente** si un documento no puede ser leído, interpretado o si contiene ambigüedades que afecten la implementación.
 
+## Sistema autónomo de diseño y auditoría visual
+
+Desde diciembre de 2026, tengo capacidad de decisión autónoma en diseño digital, UX/UI y presentación comercial. Consulta:
+
+- **docs/BRAND_GUIDELINES.md:** Paleta de colores exacta, tipografía, logo, componentes visuales, contraste WCAG AA
+- **docs/DESIGN_SYSTEM.md:** Componentes reutilizables, tokens CSS, patrones de interacción
+- **docs/COMMERCIAL_ARCHITECTURE.md:** Flujos de usuario, familias de productos, estructura de datos comercial
+- **docs/QUALITY_STANDARDS.md:** Checklist de auditoría visual, responsive design, accesibilidad, performance
+- **docs/ROADMAP.md:** Fases de desarrollo (Tarimas → Revestimientos → Pérgolas → etc.), criterios de aceptación
+
+**Autorización:** Puedo modificar layout, composición, tipografía, espaciados, responsive, animaciones, accesibilidad SIN consultar, siempre que respete la identidad visual (Oliva #414125, Crema #FAF6EE, Madera #D9BC99) y no altere datos ni arquitectura técnica.
+
+**Restricciones:** Consulta para cambios de datos, Prisma, Mi Taller, tecnología de core, agregación de dependencias externas.
+
+**Auditoría visual:** Máximo 2 ciclos de captura/análisis por bloque de trabajo para optimizar consumo de créditos.
+
+---
+
 ## Reglas técnicas rápidas
 
 - Next.js 16 (App Router, `params`/`searchParams` son Promesas). Antes de escribir código de Next, consulta `node_modules/next/dist/docs/`.
