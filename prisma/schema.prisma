@@ -86,3 +86,121 @@ model Counter {
   key   String @id
   value Int
 }
+
+/* ════════════════════════════════════════════════════════════════
+   BACKOFFICE (Mi Taller) — Tablas de gestión interna
+   ════════════════════════════════════════════════════════════════ */
+
+model Customer {
+  id           String   @id
+  name         String
+  email        String?
+  phone        String?
+  address      String?
+  city         String?
+  postalCode   String?
+  country      String?
+  taxId        String?  // NIF/CIF
+  notes        String   @default("")
+  createdAt    DateTime
+  updatedAt    DateTime
+
+  projects     Project[]
+  invoices     Invoice[]
+  estimates    Estimate[]
+
+  @@index([email])
+  @@index([name])
+}
+
+model Project {
+  id                String   @id
+  customerId        String
+  customer          Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  title             String
+  description       String   @default("")
+  startDate         DateTime
+  endDate           DateTime?
+  status            String   @default("in_progress") // in_progress | completed | on_hold | cancelled
+  budget            String?  // decimal string (como en dominio)
+  productIds        Json     @default("[]") // array: relación con productos públicos
+  estimatedQuantity String?  // decimal string
+  notes             String   @default("")
+  internalNotes     String   @default("")
+  createdAt         DateTime
+  updatedAt         DateTime
+
+  invoices  Invoice[]
+  expenses  Expense[]
+
+  @@index([customerId])
+  @@index([status])
+}
+
+model Invoice {
+  id              String   @id
+  customerId      String
+  customer        Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  projectId       String?
+  project         Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  invoiceNumber   String   @unique
+  amount          String   // decimal string
+  taxRate         String   @default("21") // decimal string as percent
+  status          String   @default("pending") // draft | pending | paid | overdue | cancelled
+  dueDate         DateTime
+  paidDate        DateTime?
+  paidAmount      String?  // decimal string
+  paymentMethod   String?
+  notes           String   @default("")
+  internalNotes   String   @default("")
+  createdAt       DateTime
+  updatedAt       DateTime
+
+  @@index([customerId])
+  @@index([status])
+  @@index([dueDate])
+}
+
+model Expense {
+  id            String   @id
+  projectId     String?
+  project       Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  supplier      String
+  concept       String
+  amount        String   // decimal string
+  taxRate       String   @default("21") // decimal string as percent
+  date          DateTime
+  category      String   @default("materials") // materials | labor | tools | transport | other
+  invoice       Boolean  @default(false)
+  notes         String   @default("")
+  internalNotes String   @default("")
+  createdAt     DateTime
+  updatedAt     DateTime
+
+  @@index([projectId])
+  @@index([date])
+}
+
+model Estimate {
+  id              String   @id
+  customerId      String
+  customer        Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  productId       String?
+  variantId       String?
+  quantity        String?  // decimal string
+  unitPrice       String?  // decimal string
+  totalPrice      String?  // decimal string
+  taxRate         String   @default("21") // decimal string as percent
+  status          String   @default("draft") // draft | sent | accepted | rejected | expired
+  validUntil      DateTime?
+  source          String   @default("manual") // web_product | manual | request
+  sourcePage      String?
+  customNotes     String   @default("")
+  internalNotes   String   @default("")
+  projectId       String?  // Si se acepta y genera proyecto
+  createdAt       DateTime
+  updatedAt       DateTime
+
+  @@index([customerId])
+  @@index([status])
+}
