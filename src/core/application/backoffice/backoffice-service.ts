@@ -179,7 +179,7 @@ export class BackofficeService {
     const id = this.ids.next("est");
     const now = this.clock.now().toISOString();
 
-    const estimate = await this.estimates.create({
+    await this.estimates.create({
       ...data,
       id,
       createdAt: now,
@@ -207,6 +207,9 @@ export class BackofficeService {
       targetId: id,
     });
 
+    // Retornar el presupuesto completo con lineItems incluidos
+    const estimate = await this.estimates.get(id);
+    if (!estimate) throw new AppError("not_found", "Presupuesto no encontrado después de crearlo");
     return estimate;
   }
 
@@ -441,6 +444,15 @@ export class BackofficeService {
       targetId: id,
     });
 
+    return payment;
+  }
+
+  /**
+   * Obtener pago por ID.
+   */
+  async getPayment(id: string): Promise<Payment> {
+    const payment = await this.payments.get(id);
+    if (!payment) throw new AppError("not_found", `Pago ${id} no encontrado`);
     return payment;
   }
 

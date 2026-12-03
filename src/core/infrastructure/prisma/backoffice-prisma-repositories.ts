@@ -143,13 +143,16 @@ export class PrismaInvoiceRepository implements InvoiceRepository {
   constructor(private db: PrismaClient) {}
 
   async list() {
-    const invoices = await this.db.invoice.findMany();
+    const invoices = await this.db.invoice.findMany({
+      include: { lineItems: { orderBy: { sequence: "asc" } } },
+    });
     return invoices.map(mapPrismaInvoice);
   }
 
   async listByCustomer(customerId: string) {
     const invoices = await this.db.invoice.findMany({
       where: { customerId },
+      include: { lineItems: { orderBy: { sequence: "asc" } } },
     });
     return invoices.map(mapPrismaInvoice);
   }
@@ -157,6 +160,7 @@ export class PrismaInvoiceRepository implements InvoiceRepository {
   async listByProject(projectId: string) {
     const invoices = await this.db.invoice.findMany({
       where: { projectId },
+      include: { lineItems: { orderBy: { sequence: "asc" } } },
     });
     return invoices.map(mapPrismaInvoice);
   }
@@ -164,12 +168,16 @@ export class PrismaInvoiceRepository implements InvoiceRepository {
   async listByStatus(status: Invoice["status"]) {
     const invoices = await this.db.invoice.findMany({
       where: { status },
+      include: { lineItems: { orderBy: { sequence: "asc" } } },
     });
     return invoices.map(mapPrismaInvoice);
   }
 
   async get(id: string) {
-    const invoice = await this.db.invoice.findUnique({ where: { id } });
+    const invoice = await this.db.invoice.findUnique({
+      where: { id },
+      include: { lineItems: { orderBy: { sequence: "asc" } } },
+    });
     return invoice ? mapPrismaInvoice(invoice) : null;
   }
 
@@ -257,13 +265,16 @@ export class PrismaEstimateRepository implements EstimateRepository {
   constructor(private db: PrismaClient) {}
 
   async list() {
-    const estimates = await this.db.estimate.findMany();
+    const estimates = await this.db.estimate.findMany({
+      include: { lineItems: { orderBy: { sequence: "asc" } } },
+    });
     return estimates.map(mapPrismaEstimate);
   }
 
   async listByCustomer(customerId: string) {
     const estimates = await this.db.estimate.findMany({
       where: { customerId },
+      include: { lineItems: { orderBy: { sequence: "asc" } } },
     });
     return estimates.map(mapPrismaEstimate);
   }
@@ -271,12 +282,16 @@ export class PrismaEstimateRepository implements EstimateRepository {
   async listByStatus(status: Estimate["status"]) {
     const estimates = await this.db.estimate.findMany({
       where: { status },
+      include: { lineItems: { orderBy: { sequence: "asc" } } },
     });
     return estimates.map(mapPrismaEstimate);
   }
 
   async get(id: string) {
-    const estimate = await this.db.estimate.findUnique({ where: { id } });
+    const estimate = await this.db.estimate.findUnique({
+      where: { id },
+      include: { lineItems: { orderBy: { sequence: "asc" } } },
+    });
     return estimate ? mapPrismaEstimate(estimate) : null;
   }
 

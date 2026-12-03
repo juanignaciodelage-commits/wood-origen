@@ -1,5 +1,9 @@
 import path from "node:path";
 import { randomBytes } from "node:crypto";
+// Cargar .env y .env.local
+if (typeof window === "undefined") {
+  require("dotenv").config();
+}
 import type {
   AuditLog,
   Clock,
