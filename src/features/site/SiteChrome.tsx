@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { PublicCompany } from "@/core/application/public/dto";
+import type { PublicCompany, PublicCategory } from "@/core/application/public/dto";
 import { ButtonLink, Container, Icon } from "@/ui/primitives";
+import { getCatalog } from "@/lib/public";
 import styles from "./SiteChrome.module.css";
 
 function Brand({ company }: { company: PublicCompany }) {
@@ -19,12 +20,78 @@ function Brand({ company }: { company: PublicCompany }) {
   );
 }
 
-export function SiteHeader({ company }: { company: PublicCompany }) {
+function MegaMenu({ categories }: { categories: PublicCategory[] }) {
+  const solutions = categories.slice(0, 4);
+  const wood = categories.slice(4, 7);
+  
+  return (
+    <nav className={styles.megamenu} aria-label="Soluciones">
+      <div className={styles.megagrid}>
+        <div>
+          <h4 className={styles.megahead}>Soluciones en madera</h4>
+          <ul className={styles.megalist}>
+            {solutions.map((c) => (
+              <li key={c.id}>
+                <Link href={`/categorias/${c.slug}`}>{c.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 className={styles.megahead}>Especialidades</h4>
+          <ul className={styles.megalist}>
+            {wood.map((c) => (
+              <li key={c.id}>
+                <Link href={`/categorias/${c.slug}`}>{c.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 className={styles.megahead}>Servicios</h4>
+          <ul className={styles.megalist}>
+            <li>
+              <Link href="/servicios">Todos los servicios</Link>
+            </li>
+            <li>
+              <Link href="/mantenimiento">Mantenimiento</Link>
+            </li>
+            <li>
+              <Link href="/contacto">Asesoramiento</Link>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 className={styles.megahead}>Información</h4>
+          <ul className={styles.megalist}>
+            <li>
+              <Link href="/proyectos">Trabajos realizados</Link>
+            </li>
+            <li>
+              <Link href="/preguntas-frecuentes">Preguntas frecuentes</Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export async function SiteHeader({ company }: { company: PublicCompany }) {
+  const catalog = await getCatalog();
+  const categories = catalog.listCategories();
+
   return (
     <header className={styles.header}>
       <Container>
         <div className={styles.bar}>
           <Brand company={company} />
+          <details className={styles.megadetails}>
+            <summary className={styles.megabtn}>
+              Soluciones <span className={styles.megaarrow}>▾</span>
+            </summary>
+            <MegaMenu categories={categories} />
+          </details>
           <nav className={styles.nav} aria-label="Principal">
             {company.navigation.map((l) => (
               <Link key={l.href} href={l.href} className={styles.link}>
@@ -40,6 +107,16 @@ export function SiteHeader({ company }: { company: PublicCompany }) {
               <Icon name="menu" size={26} />
             </summary>
             <div className={styles.panel}>
+              <details className={styles.mobilemega}>
+                <summary className={styles.mobilemegabtn}>Soluciones</summary>
+                <div className={styles.mobilemegalist}>
+                  {categories.map((c) => (
+                    <Link key={c.id} href={`/categorias/${c.slug}`} className={styles.link}>
+                      {c.name}
+                    </Link>
+                  ))}
+                </div>
+              </details>
               {company.navigation.map((l) => (
                 <Link key={l.href} href={l.href} className={styles.link}>
                   {l.label}
