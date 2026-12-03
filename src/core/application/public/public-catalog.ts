@@ -2,6 +2,7 @@ import type { ContentRecord, CollectionKey } from "../../domain/content/collecti
 import type {
   CategoryData,
   CompanyData,
+  FamilyData,
   FaqData,
   PageData,
   ProductData,
@@ -18,6 +19,7 @@ import type {
   PublicCategory,
   PublicCategoryRef,
   PublicCompany,
+  PublicFamily,
   PublicFaq,
   PublicImage,
   PublicPage,
@@ -302,6 +304,45 @@ export class PublicCatalog {
     return { item: this.category(r.item), matchedBy: r.matchedBy };
   }
 
+  /* ───────── familias ───────── */
+
+  private visibleFamilies(): Pub<FamilyData>[] {
+    return this.pub.families as Pub<FamilyData>[];
+  }
+
+  listFamilies(): PublicFamily[] {
+    return this.visibleFamilies()
+      .slice()
+      .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, "es"))
+      .map((f) => this.family(f));
+  }
+
+  listFamiliesByCategory(categoryId: string): PublicFamily[] {
+    return this.visibleFamilies()
+      .filter((f) => f.data.categoryId === categoryId)
+      .slice()
+      .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, "es"))
+      .map((f) => this.family(f));
+  }
+
+  private family(f: Pub<FamilyData>): PublicFamily {
+    return {
+      id: f.id,
+      slug: f.data.slug,
+      name: f.data.name,
+      description: f.data.description,
+      categoryId: f.data.categoryId,
+      image: this.image(f.data.imageId, f.data.name),
+      order: f.data.order,
+      seo: this.seo(f.data.seo, f.data.name, f.data.description),
+    };
+  }
+
+  getFamily(idOrSlug: string): Resolved<PublicFamily> {
+    const r = this.resolve<FamilyData>("families", idOrSlug);
+    return { item: this.family(r.item), matchedBy: r.matchedBy };
+  }
+
   /* ───────── servicios ───────── */
 
   listServices(): PublicServiceRef[] {
@@ -533,6 +574,22 @@ export class PublicCatalog {
       context.publishedVersions[service.id] = service.version;
     }
     return context;
+  }
+
+  /** Para APIs: retorna todos los productos visibles con sus datos brutos */
+  allProducts(): (Pub<ProductData> & { familyId?: string | null })[] {
+    return this.visibleProducts().map((p) => ({
+      ...p,
+      familyId: p.data.familyId,
+    }));
+  }
+
+  /** Para APIs: retorna todas las familias visibles con sus datos brutos */
+  allFamilies(): (Pub<FamilyData> & { categoryId: string })[] {
+    return this.visibleFamilies().map((f) => ({
+      ...f,
+      categoryId: f.data.categoryId,
+    }));
   }
 }
 

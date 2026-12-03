@@ -7,6 +7,17 @@
 
 ## Índice
 
+**📚 DOCUMENTACIÓN ESTRATÉGICA (leer primero)**
+- [ESTRATEGIA_WOOD_ORIGEN.md](docs/ESTRATEGIA_WOOD_ORIGEN.md) — Visión integral, ecosistema digital, 36 secciones
+- [PLAN_IMPLEMENTACION.md](docs/PLAN_IMPLEMENTACION.md) — Roadmap de 7 fases, detalles de cada fase
+- [GUIA_DOCUMENTOS_COMERCIALES.md](docs/GUIA_DOCUMENTOS_COMERCIALES.md) — Consulta de dossiers empresariales
+
+**📊 AUDITORÍA E IMPLEMENTACIÓN EN CURSO**
+- [FASE_1_AUDITORIA.md](docs/FASE_1_AUDITORIA.md) — ✅ Auditoría técnica completada (arquitectura, seguridad, persistencia)
+- [FASE_2_PLAN.md](docs/FASE_2_PLAN.md) — Plan de trabajo autónomo: Mi Taller (backoffice privado)
+
+**📖 DOCUMENTACIÓN TÉCNICA**
+
 1. [¿Qué es este proyecto?](#1-qué-es-este-proyecto)
 2. [Puesta en marcha paso a paso](#2-puesta-en-marcha-paso-a-paso)
 3. [Mapa del proyecto (carpetas)](#3-mapa-del-proyecto-carpetas)
@@ -559,6 +570,10 @@ Pasos mínimos:
 
 ## 20. Estado actual: qué está hecho y qué falta
 
+> **AUDITORÍA FASE 1 COMPLETADA:** ver [`docs/FASE_1_AUDITORIA.md`](docs/FASE_1_AUDITORIA.md) para diagnóstico técnico completo, verificaciones ejecutadas y estado real del proyecto.
+
+> **Resumen rápido:** Arquitectura hexagonal ✅ | Seguridad admin ✅ | API pública/privada ✅ | Multimedia ✅ | Persistencia JSON/Prisma ✅ | Listo para Fase 2 ✅
+
 ### ✅ Funciona de verdad
 - Web pública completa (portada, catálogo, fichas, servicios con calculadora, proyectos, FAQ, contacto, páginas).
 - Filtros reales, orden, paginación, SEO básico, sitemap, robots, datos estructurados de empresa y FAQ.
@@ -605,6 +620,7 @@ Ordenadas por impacto. Dime los números que quieras y los hago.
 
 | Fecha | Cambio |
 |---|---|
+| 2024-12-19 | **FASE 1 — AUDITORÍA E INFRAESTRUCTURA:** Análisis completo de código, arquitectura, seguridad y persistencia. Build ✅ | TypeScript ✅ | Tests ✅. Creado `docs/FASE_1_AUDITORIA.md`. Corregidas rutas de categoría/familia. Listo para Fase 2 (Mi Taller). |
 | 2026-12-02 | **Git sync & build fixes:** sincronización segura del remoto de GitHub completada (`main` branch + 4 commits históricos sin fuerza). Creado `vercel.json` con output directory correcto. Documentación de verificación PostgreSQL. Fix tests fallback JSON. Ready for push y deploy a Vercel con PostgreSQL. |
 | 2026-12-02 | **Estrategia integrada:** WOOD ORIGEN = plataforma única con dos entornos (web pública + área privada con Mi Taller). Actualizado README secciones 1, 6, 20-21; creados AGENTS.md, .github/copilot-instructions.md, docs/00_ARQUITECTURA.md, docs/04_ROADMAP.md, docs/05_MIGRACION_MITALLER.md. |
 | 2026-12-02 | README ampliado y detallado; creados `AGENTS.md` y `.github/copilot-instructions.md` con las reglas de trabajo para IAs. |

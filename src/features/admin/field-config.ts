@@ -71,7 +71,7 @@ export const COLLECTION_UI: Record<CollectionKey, CollectionUi> = {
   products: {
     singular: "producto",
     blank: () => ({
-      slug: "", name: "", tagline: "", description: "", categoryId: "", badge: "", applications: [], specs: [], heroImageId: null, galleryIds: [],
+      slug: "", name: "", tagline: "", description: "", categoryId: "", familyId: null, badge: "", applications: [], specs: [], heroImageId: null, galleryIds: [],
       variants: [], serviceIds: [], availability: "on_request", contractModes: ["supply"], price: blankPrice(), featured: false, enabledForQuoting: true,
       seo: blankSeo(),
       internal: { internalCode: "", supplierName: "", supplierRef: "", supplierUrl: "", purchaseCost: null, marginPct: null, privateNotes: "", internalReviewStatus: "pending", selectedForWeb: false },
@@ -80,7 +80,8 @@ export const COLLECTION_UI: Record<CollectionKey, CollectionUi> = {
       { type: "section", label: "Contenido público" },
       { type: "text", name: "name", label: "Nombre", required: true },
       { type: "slug", name: "slug", label: "Slug (URL)", from: "name" },
-      { type: "relation", name: "categoryId", label: "Categoría", collection: "categories" },
+      { type: "relation", name: "categoryId", label: "Categoría", collection: "categories", required: true },
+      { type: "relation", name: "familyId", label: "Familia (opcional)", collection: "families" },
       { type: "text", name: "tagline", label: "Frase corta" },
       { type: "textarea", name: "description", label: "Descripción", rows: 5 },
       { type: "text", name: "badge", label: "Etiqueta (ej. Madera natural)" },

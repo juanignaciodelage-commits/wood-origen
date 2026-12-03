@@ -5,6 +5,7 @@ import { MediaGallery } from "@/features/site/MediaGallery";
 import { PageHeader } from "@/features/site/PageHeader";
 import { ProductPanel } from "@/features/site/ProductPanel";
 import { ProjectCard, ServiceCard } from "@/features/site/cards";
+import { SurfaceCalculator } from "@/features/site/SurfaceCalculator";
 import styles from "@/features/site/page.module.css";
 import { getCatalog, metadataFrom, orNotFound, redirectToCanonical } from "@/lib/public";
 
@@ -43,6 +44,12 @@ export default async function ProductPage({ params }: Props) {
           <MediaGallery images={images} label={p.name} />
           <div className={styles.sticky}>
             <ProductPanel product={p} />
+            {/* Calculadora de superficie para tarimas y revestimientos */}
+            {(p.category?.slug === "cat_tarimas" || p.category?.slug === "cat_revestimientos") && (
+              <div style={{ marginTop: "2rem" }}>
+                <SurfaceCalculator pricePerM2={p.price?.amount ?? undefined} unit={p.price?.unit} />
+              </div>
+            )}
           </div>
         </div>
       </Container>

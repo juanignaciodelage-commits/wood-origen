@@ -15,6 +15,17 @@
 5. **Integridad total**: piensa en datos existentes, privacidad, borrador vs publicado, relaciones, SEO, caché, admin, API, tests y migración a Prisma. Antes de terminar ejecuta `npm run typecheck`, `npm test` y `npm run build`.
 6. **Propón mejoras** (1–3, numeradas: qué es en palabras simples, beneficio, esfuerzo, riesgos) para que el usuario elija; no las implementes sin que las elija y añádelas a README sección 21.
 
+## Consulta de documentos comerciales (obligatorio)
+
+Desde diciembre de 2026, `docs/referencias/` contiene los documentos empresariales oficiales de Wood Origen. Antes de desarrollar cualquier categoría, familia, producto, servicio o funcionalidad nueva, consulta:
+- **WOOD_ORIGEN_Dossier_Web_V3_Visual.pdf** (versión más reciente)
+- **Wood_Origen_Express_Dossier_Comercial.pdf** (sub-negocio)
+- **Wood_Origen_Web_Enero_2027_Prediseño_Visual.pdf** (planificación futura)
+- **Wood_Origen_Dossier_Web_V2.pdf** (detalles históricos si falta en V3)
+- **Wood_Origen_Central_Compras_V01.xlsx** (catálogo maestro)
+
+**Reglas:** Analiza textos e imágenes. Prioriza V3. Vincula productos con catálogo maestro. No reinventes ni inventes precios/referencias. Mantén documentación privada (nunca en GitHub público). Informa si un documento no puede ser leído.
+
 ## Notas técnicas
 
 Next.js 16 (App Router; `params` y `searchParams` son Promesas; consulta `node_modules/next/dist/docs/`). Zod en el dominio. Dinero como string decimal. Usa `isAppError(e)` en vez de `instanceof AppError`. No subir `.env.local`, `data/`, `node_modules/`. Entorno Windows/PowerShell.

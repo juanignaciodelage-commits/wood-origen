@@ -102,10 +102,16 @@ const products: CollectionDefinition<ProductData> = {
   schema: productSchema as ZodType<ProductData>,
   slugOf: (d) => d.slug,
   titleOf: (d) => d.name,
-  relations: (d) => [
-    { collection: "categories", ids: [d.categoryId], label: "Categoría", required: true },
-    { collection: "services", ids: d.serviceIds, label: "Servicios" },
-  ],
+  relations: (d) => {
+    const rels: RelationRef[] = [
+      { collection: "categories", ids: [d.categoryId], label: "Categoría", required: true },
+      { collection: "services", ids: d.serviceIds, label: "Servicios" },
+    ];
+    if (d.familyId) {
+      rels.push({ collection: "families", ids: [d.familyId], label: "Familia" });
+    }
+    return rels;
+  },
   mediaIds: (d) =>
     compact(d.heroImageId, d.seo.ogImageId, ...d.galleryIds, ...d.variants.map((v) => v.imageId)),
   publishIssues: (d) => {

@@ -98,6 +98,17 @@ export interface PublicCategory {
   seo: PublicSeo;
 }
 
+export interface PublicFamily {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  categoryId: string;
+  image: PublicImage | null;
+  order: number;
+  seo: PublicSeo;
+}
+
 export interface PublicService extends PublicServiceRef {
   description: string;
   gallery: PublicImage[];

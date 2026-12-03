@@ -80,6 +80,7 @@ export const productSchema = z.object({
   tagline: z.string().max(200).default(""),
   description: z.string().max(4000).default(""),
   categoryId: z.string().min(1, "Categoría obligatoria"),
+  familyId: z.string().nullable().default(null),
   badge: z.string().max(40).default(""),
   applications: z.array(z.string().max(80)).default([]),
   specs: z.array(labelValueSchema).default([]),

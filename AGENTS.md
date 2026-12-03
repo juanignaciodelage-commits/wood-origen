@@ -21,6 +21,30 @@
 5. **Integridad total del sistema.** Antes de implementar, piensa en el impacto en todo: datos existentes, privacidad (nunca exponer `internal.*`, costes, notas, datos de clientes), borrador vs publicado, relaciones entre contenidos, SEO/sitemap, caché, admin, API, tests y migración a Prisma. No rompas contratos existentes sin avisarlo. Ejecuta `npm run typecheck`, `npm test` y `npm run build` antes de dar algo por terminado.
 6. **Propón mejoras para que el usuario elija.** Al final de cada tarea, ofrece 1–3 mejoras relacionadas, numeradas, cada una con: qué es (en palabras simples), qué ganaría el usuario, esfuerzo aproximado y posibles riesgos. No las implementes sin que el usuario las elija; añádelas a la sección 21 del README.
 
+## Consulta de documentos comerciales (obligatorio)
+
+Desde diciembre de 2026, `docs/referencias/` contiene los documentos empresariales oficiales de Wood Origen. **Antes de desarrollar cualquier categoría, familia, producto, servicio o funcionalidad nueva**, consulta estos documentos en este orden:
+
+1. **WOOD_ORIGEN_Dossier_Web_V3_Visual.pdf** (versión más reciente; prioridad máxima)
+   - Especificaciones visuales, estructura y definiciones actuales
+2. **Wood_Origen_Express_Dossier_Comercial.pdf** (sub-negocio específico)
+   - Productos, referencias, precios y servicios de Wood Origen Express
+3. **Wood_Origen_Web_Enero_2027_Prediseño_Visual.pdf** (planificación futura)
+   - Especificaciones de nuevas funciones y layout futuro
+4. **Wood_Origen_Dossier_Web_V2.pdf** (consulta de detalles históricos vigentes)
+   - Recupera información funcional de versiones anteriores si V3 no la tiene
+5. **Wood_Origen_Central_Compras_V01.xlsx** (catálogo maestro)
+   - Referencias de materiales, códigos de compra, vincular con productos
+
+**Reglas al consultar referencias:**
+- Analiza tanto textos como imágenes de los dossiers (estructura visual, flujos, componentes, tipografía).
+- Prioriza decisiones del V3; complementa con versiones anteriores solo si falta información.
+- Vincula siempre productos comerciales con el catálogo maestro de materiales y datos de "Mi Taller" (si aplica).
+- **No reinventes funcionalidades** previamente definidas en los dossiers.
+- **No inventes** precios, referencias técnicas, códigos de producto ni características no documentadas.
+- Mantén documentación empresarial **privada**: nunca expongas estos documentos en GitHub públicamente ni en la web de cliente.
+- **Informa expresamente** si un documento no puede ser leído, interpretado o si contiene ambigüedades que afecten la implementación.
+
 ## Reglas técnicas rápidas
 
 - Next.js 16 (App Router, `params`/`searchParams` son Promesas). Antes de escribir código de Next, consulta `node_modules/next/dist/docs/`.
