@@ -27,6 +27,7 @@ import type {
   EstimateLineItemData,
   InvoiceLineItemData,
   PaymentData,
+  PaymentInputData,
   DashboardMetrics,
   Invoice,
   Expense,
@@ -389,7 +390,7 @@ export class BackofficeService {
    * devuelve el pago existente sin duplicar.
    */
   async recordPayment(
-    data: Omit<PaymentData, "id" | "idempotencyKey" | "createdAt" | "updatedAt">,
+    data: PaymentInputData,
     actor: string,
   ): Promise<Payment> {
     if (data.estimateId) await this.getEstimate(data.estimateId);
@@ -414,14 +415,23 @@ export class BackofficeService {
     const id = this.ids.next("pay");
     const now = this.clock.now().toISOString();
     const payment = await this.payments.create({
-      ...data,
       id,
-      idempotencyKey,
+      estimateId: data.estimateId,
+      projectId: data.projectId,
+      invoiceId: data.invoiceId,
+      amount: data.amount,
+      method: data.method,
+      reference: data.reference,
+      date: data.date,
+      notes: data.notes,
       status: "recorded",
+      idempotencyKey,
       recordedBy: actor,
+      confirmedAt: null,
+      confirmedBy: null,
       createdAt: now,
       updatedAt: now,
-    } as any);
+    } as PaymentData);
 
     await this.audit.append({
       at: now,

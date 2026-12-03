@@ -28,8 +28,9 @@ describe("BackofficeService", () => {
   let testDataDir: string;
   let service: BackofficeService;
   const mockClock = { now: () => new Date("2025-01-15T10:00:00Z") };
+  let mockIdCounter = 0;
   const mockIds = {
-    next: ((counter) => (prefix: string) => `${prefix}_test_${++counter}`).call(null, 0),
+    next: (prefix: string) => `${prefix}_test_${++mockIdCounter}`,
   };
   const mockAudit = {
     append: async () => {},
@@ -109,7 +110,7 @@ describe("BackofficeService", () => {
       marginAmount: "580.10",
       status: "draft" as const,
       validUntil: "2025-02-15T23:59:59Z",
-      source: "admin_manual" as const,
+      source: "manual" as const,
       sourcePage: "backoffice/estimates",
       customNotes: "Presupuesto de prueba",
       internalNotes: "Para testing de Fase 2",
@@ -129,6 +130,7 @@ describe("BackofficeService", () => {
         discountPercent: "0",
         discountAmount: "0",
         subtotalAmount: "500",
+        sequence: 1,
       },
       {
         productId: "prod_mano_obra",
@@ -140,6 +142,7 @@ describe("BackofficeService", () => {
         discountPercent: "0",
         discountAmount: "0",
         subtotalAmount: "400",
+        sequence: 2,
       },
       {
         productId: null,
@@ -151,6 +154,7 @@ describe("BackofficeService", () => {
         discountPercent: "100",
         discountAmount: "0",
         subtotalAmount: "0",
+        sequence: 3,
       },
     ];
 
@@ -199,6 +203,7 @@ describe("BackofficeService", () => {
         unitPrice: "5",
         discountPercent: "0",
         subtotalAmount: "500",
+        sequence: 1,
       },
       {
         concept: "Mano de obra carpintería",
@@ -207,6 +212,7 @@ describe("BackofficeService", () => {
         unitPrice: "10",
         discountPercent: "0",
         subtotalAmount: "400",
+        sequence: 2,
       },
       {
         concept: "Descuento por volumen",
@@ -215,6 +221,7 @@ describe("BackofficeService", () => {
         unitPrice: "-90",
         discountPercent: "0",
         subtotalAmount: "-90",
+        sequence: 3,
       },
       {
         concept: "Transporte",
@@ -223,6 +230,7 @@ describe("BackofficeService", () => {
         unitPrice: "170.10",
         discountPercent: "0",
         subtotalAmount: "170.10",
+        sequence: 4,
       },
     ];
 
@@ -399,13 +407,11 @@ describe("BackofficeService", () => {
         marginAmount: "71",
         status: "draft",
         validUntil: null as any,
-        source: "admin_manual",
+        source: "manual",
         sourcePage: "",
         customNotes: "",
         internalNotes: "",
         projectId: null as any,
-        createdAt: mockClock.now().toISOString(),
-        updatedAt: mockClock.now().toISOString(),
       },
       [],
       "test",
@@ -472,13 +478,11 @@ describe("BackofficeService", () => {
         marginAmount: "71",
         status: "rejected",
         validUntil: null as any,
-        source: "admin_manual",
+        source: "manual",
         sourcePage: "",
         customNotes: "",
         internalNotes: "",
         projectId: null as any,
-        createdAt: mockClock.now().toISOString(),
-        updatedAt: mockClock.now().toISOString(),
       },
       [],
       "test",

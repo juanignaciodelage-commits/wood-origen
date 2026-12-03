@@ -104,6 +104,7 @@ export const paymentSchema = z.object({
   updatedAt: z.string(),
 });
 export type PaymentData = Omit<z.infer<typeof paymentSchema>, "id" | "createdAt" | "updatedAt">;
+export type PaymentInputData = Omit<PaymentData, "status" | "idempotencyKey" | "recordedBy" | "confirmedAt" | "confirmedBy">;
 export type Payment = z.infer<typeof paymentSchema>;
 
 /* ───────── GASTO (Expense) ───────── */
