@@ -218,6 +218,10 @@ export class PublicCatalog {
       const cat = this.resolveCategoryId(query.category);
       scope = cat ? scope.filter((p) => p.data.categoryId === cat) : [];
     }
+    if (query.family) {
+      const fam = this.resolveFamilyId(query.family);
+      scope = fam ? scope.filter((p) => p.data.familyId === fam) : [];
+    }
     if (query.q?.trim()) {
       const q = normalize(query.q);
       scope = scope.filter((p) =>
@@ -270,6 +274,11 @@ export class PublicCatalog {
   private resolveCategoryId(idOrSlug: string): string | null {
     const cats = this.pub.categories as Pub<CategoryData>[];
     return cats.find((c) => c.id === idOrSlug || c.data.slug === idOrSlug)?.id ?? null;
+  }
+
+  private resolveFamilyId(idOrSlug: string): string | null {
+    const fams = this.pub.families as Pub<FamilyData>[];
+    return fams.find((f) => f.id === idOrSlug || f.data.slug === idOrSlug)?.id ?? null;
   }
 
   getProduct(idOrSlug: string): Resolved<PublicProduct> {

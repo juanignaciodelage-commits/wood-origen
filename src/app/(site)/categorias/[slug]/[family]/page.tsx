@@ -35,11 +35,7 @@ export default async function FamilyPage({ params, searchParams }: Props) {
   redirectToCanonical(familyResult, `/categorias/${slug}`, family);
 
   const query = parseProductQuery(search);
-  const result = catalog.listProducts({ ...query, category: category.id });
-  const familyProducts = {
-    ...result,
-    items: result.items.filter((p) => p.id.startsWith("prd_")),
-  };
+  const result = catalog.listProducts({ ...query, category: category.id, family: familyData.id });
 
   return (
     <>
@@ -55,7 +51,7 @@ export default async function FamilyPage({ params, searchParams }: Props) {
       />
       <Container>
         <ProductListing
-          result={familyProducts}
+          result={result}
           basePath={`/categorias/${category.slug}/${familyData.slug}`}
           search={search}
           q={query.q ?? ""}

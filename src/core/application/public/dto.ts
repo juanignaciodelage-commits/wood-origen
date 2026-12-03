@@ -200,6 +200,7 @@ export type ProductSort = (typeof PRODUCT_SORTS)[number];
 
 export interface ProductQuery {
   category?: string;
+  family?: string;
   q?: string;
   sort?: ProductSort;
   page?: number;
