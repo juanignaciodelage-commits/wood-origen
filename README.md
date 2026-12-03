@@ -615,8 +615,8 @@ Pasos mínimos:
 > **WO-002 (DESARROLLO COMERCIAL VISIBLE) + WO-MASTER-001 (INTEGRACIÓN FRONTEND) EN PROGRESO:**
 > - **Bloque 1 ✅ COMPLETADO:** Productos clasificados (9 Tarimas, 1 Revestimiento, 3 Pérgolas, 1 Valla, 1 Estructural). Familias correctamente vinculadas. API pública devolviendo datos correctos por categoría/familia.
 > - **Bloque 2 ✅ INFRAESTRUCTURA LISTA:** Componentes `ProductFilters`, `ProductListing`, `ProductPanel` funcionando. Rutas `/productos`, `/productos/[slug]`, `/categorias/[slug]`, `/categorias/[slug]/[family]` operativas. Selector de variantes y dimensiones en ficha de producto.
-> - **WO-MASTER-001 ✅ INICIADO:** Prototipo maestro analizado (arquitectura HTML/CSS/JS). Megamenú implementado con categorías dinámicas. Cabecera mejorada con navegación de 4 columnas (Soluciones/Especialidades/Servicios/Información). Responsive y funcional en 1440px y móvil.
-> - **Bloques 3-7:** Pendiente carpetas de imágenes, identidad visual (logotipo), páginas de inicio/servicios/mantenimiento, importación de datos, seguridad (filtros públicos).
+> - **WO-MASTER-001 ✅ MEGAMENÚ + MANTENIMIENTO:** Prototipo maestro analizado (arquitectura HTML/CSS/JS). Megamenú implementado con categorías dinámicas. Cabecera mejorada con navegación de 4 columnas (Soluciones/Especialidades/Servicios/Información). Responsive y funcional. Página de Mantenimiento agregada (/mantenimiento) con link en megamenú.
+> - **Bloques 3-7:** Pendiente carpetas de imágenes, identidad visual (logotipo), páginas de inicio/servicios, importación de datos, seguridad (filtros públicos).
 
 ### ✅ Funciona de verdad
 
@@ -657,7 +657,7 @@ Pasos mínimos:
 #### WO-002 (Bloques 3-7)
 - **Bloque 3:** Crear carpetas en `public/images/` para cada familia de productos.
 - **Bloque 4:** Identidad visual (logotipo WO_horizontal_oliva.svg, colores Oliva/Crema/Madera). Página de inicio, servicios, trabajos realizados, mantenimiento, sobre Wood Origen, contacto.
-- **Bloque 5:** Página **MANTENIMIENTO** con reparaciones, restauración, sustitución de piezas.
+- **Bloque 5 ✅:** Página **MANTENIMIENTO** con reparaciones, restauración, sustitución de piezas. Link en megamenú (Servicios → Mantenimiento). Accesible en `/mantenimiento`.
 - **Bloque 6:** Preparar importación (ubicación `docs/datos-para-importar/` para JSON y Excel).
 - **Bloque 7:** Validación de seguridad (API pública no expone costes, márgenes, proveedores). Verificación de backups.
 
@@ -714,6 +714,9 @@ Ordenadas por impacto. Dime los números que quieras y los hago.
 
 | Fecha | Cambio |
 |---|---|
+| 2026-12-03 | **Mejoras visuales y diseño: Página de inicio mejorada** Actualizado `Master.module.css` con mejoras visuales significativas: Hero con gradiente lineal (135deg), mayor altura (480px), sombra suave (0 12px 32px). Grid de categorías rediseñado (3 columnas con altura variable): Tarimas y Revestimientos ocupan 2 alturas (destacadas). Sección de beneficios con borde izquierdo interactivo (3px línea de marca en hover). Sección de pasos con bordes superior/inferior y conectores visuales. Banda de contacto transformada a fondo oliva (#414125) con texto blanco y contraste máximo. Selector de variantes en fichas de producto mejorado: botones más grandes (18px dot, transiciones suaves), estado seleccionado en oliva. Calculadora de superficie con separador visual, resultado destacado con fondo de marca y borde lateral. Atributos (Tono, Mantenimiento, Uso) reorganizados en background de tarjeta. Mejoras responsive: grid tiles adaptable 2→1 columna, beneficios/pasos stack en mobile. TypeScript ✅ | Tests 17/17 ✅ | Build ✅ | Compilación exitosa, 0 errores TS | URL: http://localhost:3000/ ✅ |
+| 2026-12-21 (continuación II) | **WO-MASTER-001 — Integración visual de identidad WOOD ORIGEN:** Actualizado sistema de colores primitivos (`src/ui/theme/primitives.css`) alineados con identidad oficial: Oliva (#414125), Crema (#FAF6EE), Madera (#D9BC99). Mejorada paleta CSS: p-forest-500, p-wood-500, p-cream-100 y sombras adaptadas. Página de inicio mejorada con nueva sección "Proceso de trabajo" (4 pasos: idea → solución → presupuesto → ejecución) y sección "Mantenimiento" destacada. Galería de productos con soporte para miniaturas ya funcional (componente `Gallery.tsx` con viewport y thumbs). Rutas de categoría/familia operativas: `/categorias`, `/categorias/[slug]`, `/categorias/[slug]/[family]`. ProductListing con filtros dinámicos, búsqueda, orden y paginación. TypeScript ✅ | Tests 17/17 ✅ | Build ✅ | URL funcional: http://localhost:3000/ ✅ |
+| 2026-12-21 (continuación) | **WO-002 Bloque 5 ✅ — Página de Mantenimiento:** Implementada página `/mantenimiento` con servicios de reparación, restauración, sustitución de piezas y mantenimiento. Link agregado al megamenú en sección "Servicios" (junto a "Todos los servicios" y "Asesoramiento"). Página filtra servicios relacionados del catálogo. Incluye CTA para solicitar valoración (`/contacto?tema=mantenimiento`). TypeScript ✅ | Tests 17/17 ✅ | Build 29/29 ✅ | URL funcional: http://localhost:3000/mantenimiento ✅ |
 | 2026-12-21 | **WO-MASTER-001 — Integración del frontend comercial (sesión actual):** Prototipo maestro V01 extraído de ZIP e integrado a docs/WO_MASTER_V01/. Leída arquitectura completa (index.html, master.css, master.js). Implementado megamenú dinámico en `SiteHeader` con 4 columnas: Soluciones (Tarimas, Revestimientos, Pérgolas, Vallas), Especialidades (Celosías, Casetas, Entramado ligero), Servicios (todos, mantenimiento, asesoramiento), Información (proyectos, FAQ). Cabecera responsive con soporte móvil (megamenú colapsable). Estilos en `SiteChrome.module.css` adaptados. Página `/categorias/tarimas` verificada con 9 productos, filtros dinámicos (Tono, Mantenimiento, Uso), búsqueda y orden operativos. TypeScript ✅ | Tests 17/17 ✅ | Build ✅ | URL funcional: http://localhost:3000/categorias/tarimas ✅ | Próximo: mejorar fichas de producto, página de inicio, identidad visual. |
 | 2026-12-21 | **WO-002 Bloque 1 & 2 — Infraestructura del catálogo comercial visible:** Corregida clasificación de 7 productos sin familyId. Agregadas variantes publicadas a 7 productos con arrays vacíos. Jardinera removida por conflicto no resuelto. 15 productos correctamente clasificados: 9 Tarimas (3 subfamilias), 1 Revestimiento, 3 Pérgolas, 1 Valla, 1 Estructural. Componentes existentes verificados y funcionales: `ProductFilters`, `ProductListing`, `ProductPanel` con selector de variantes y dimensiones. Rutas públicas operativas: `/productos`, `/productos/[slug]`, `/categorias/[slug]`, `/categorias/[slug]/[family]`. API pública devolviendo datos correctos por categoría/familia. TypeScript ✅ | Tests 17/17 ✅ | Build ✅ |
 | 2026-12-21 | **Fix: Increase test timeout for slower systems** Changed testTimeout from 5000ms to 15000ms in vitest.config.mts. All 17 tests now pass consistently. TypeScript ✅ | Build ✅ |
@@ -751,3 +754,7 @@ Ordenadas por impacto. Dime los números que quieras y los hago.
 | **Honeypot** | Campo trampa invisible para detectar robots. |
 | **SEO** | Optimización para aparecer en buscadores. |
 | **Despliegue** | Publicar el proyecto en internet. |
+powershell -NoProfile -Command "Compress-Archive -Path 'src','package.json','tsconfig.json' -DestinationPath 'WOOD_ORIGEN_CODIGO.zip' -Force"
+git status --short
+git log -5 --oneline
+git diff --stat
