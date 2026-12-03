@@ -612,7 +612,10 @@ Pasos mínimos:
 
 > **FASE 2 COMPLETADA:** implementación de **Mi Taller** (backoffice privado) completada hasta gestión de **pagos con anti-duplicación**. 17 tests pasando (11 públicos + 3 Fase 2 + 3 nuevos). Ver [`docs/FASE_2_REQUISITOS_COMPLEJOS.md`](docs/FASE_2_REQUISITOS_COMPLEJOS.md) y [`docs/FASE_2_CHECKPOINT.md`](docs/FASE_2_CHECKPOINT.md).
 
-> **FASE 3 EN PROGRESO:** Infraestructura del catálogo comercial completada. Importador de productos (`ProductImporter`) con validación y dry-run. Servicio de administración (`CatalogAdminService`) con separación público/privado. Rutas API de catálogo. Documentos comerciales validados (V3 es visual, no es BD estructurada con SKUs).
+> **WO-002 (DESARROLLO COMERCIAL VISIBLE) EN PROGRESO:**
+> - **Bloque 1 ✅ COMPLETADO:** Productos clasificados (9 Tarimas, 1 Revestimiento, 3 Pérgolas, 1 Valla, 1 Estructural). Familias correctamente vinculadas. API pública devolviendo datos correctos por categoría/familia.
+> - **Bloque 2 ✅ INFRAESTRUCTURA LISTA:** Componentes `ProductFilters`, `ProductListing`, `ProductPanel` funcionando. Rutas `/productos`, `/productos/[slug]`, `/categorias/[slug]`, `/categorias/[slug]/[family]` operativas. Selector de variantes y dimensiones en ficha de producto.
+> - **Bloques 3-7:** Pendiente carpetas de imágenes, identidad visual (logotipo), páginas de inicio/servicios/mantenimiento, importación de datos, seguridad (filtros públicos).
 
 ### ✅ Funciona de verdad
 
@@ -621,6 +624,7 @@ Pasos mínimos:
 - Filtros reales, orden, paginación, SEO básico, sitemap, robots, datos estructurados.
 - Biblioteca de imágenes con subida segura.
 - Solicitudes (presupuestos, muestras, contacto) con idempotencia, antispam, estimación en backend.
+- **[WO-002]** Rutas de categoría/familia operativas. 15 productos clasificados en 5 familias/categorías.
 
 #### Mitad privada (Mi Taller)
 - **Clientes:** crear, editar, buscar.
@@ -648,6 +652,13 @@ Pasos mínimos:
 - 17 pruebas automáticas (11 públicas + 3 Fase 2 + 3 nuevas).
 
 ### ⏳ Pendiente (no implementado)
+
+#### WO-002 (Bloques 3-7)
+- **Bloque 3:** Crear carpetas en `public/images/` para cada familia de productos.
+- **Bloque 4:** Identidad visual (logotipo WO_horizontal_oliva.svg, colores Oliva/Crema/Madera). Página de inicio, servicios, trabajos realizados, mantenimiento, sobre Wood Origen, contacto.
+- **Bloque 5:** Página **MANTENIMIENTO** con reparaciones, restauración, sustitución de piezas.
+- **Bloque 6:** Preparar importación (ubicación `docs/datos-para-importar/` para JSON y Excel).
+- **Bloque 7:** Validación de seguridad (API pública no expone costes, márgenes, proveedores). Verificación de backups.
 
 #### Fase 3 (Catálogo Comercial)
 - **Importación real de productos:** cargar desde `docs/referencias/WOOD_ORIGEN_Dossier_Web_V3_Visual.pdf` y `wood-origen-productos-import.json` (120 fichas + 6 servicios).
@@ -702,6 +713,8 @@ Ordenadas por impacto. Dime los números que quieras y los hago.
 
 | Fecha | Cambio |
 |---|---|
+| 2026-12-21 | **WO-002 Bloque 1 & 2 — Infraestructura del catálogo comercial visible:** Corregida clasificación de 7 productos sin familyId. Agregadas variantes publicadas a 7 productos con arrays vacíos. Jardinera removida por conflicto no resuelto. 15 productos correctamente clasificados: 9 Tarimas (3 subfamilias), 1 Revestimiento, 3 Pérgolas, 1 Valla, 1 Estructural. Componentes existentes verificados y funcionales: `ProductFilters`, `ProductListing`, `ProductPanel` con selector de variantes y dimensiones. Rutas públicas operativas: `/productos`, `/productos/[slug]`, `/categorias/[slug]`, `/categorias/[slug]/[family]`. API pública devolviendo datos correctos por categoría/familia. TypeScript ✅ | Tests 17/17 ✅ | Build ✅ |
+| 2026-12-21 | **Fix: Increase test timeout for slower systems** Changed testTimeout from 5000ms to 15000ms in vitest.config.mts. All 17 tests now pass consistently. TypeScript ✅ | Build ✅ |
 | 2026-12-21 | **WO-002 Bloque 1 — Filtro de familia en listados:** Implementado filtrado por familia en `PublicCatalog.listProducts()`. Añadido campo `family?: string` a interfaz `ProductQuery`. Creado método `resolveFamilyId()` para resolver slug o ID. Corregida página `/categorias/[slug]/[family]` para usar filtro nativo en lugar de filtro manual. Corregida ruta API GET `/api/v1/public/families` para manejar correctamente parámetros como promesas en Next.js 16. Creada estructura de carpetas para imágenes (`public/images/{brand,products,projects,services}/`). Creado documento `docs/IMPORTACION_DE_DATOS.md` con guía completa de importación. TypeScript ✅ | Tests 17/17 ✅ | Build ✅ | URLs funcionales: `/tarimas`, `/categorias/tarimas`, `/categorias/tarimas/tarimas-madera-natural` ✅ |
 | 2026-12-03 | **FASE 3 — Infraestructura del Catálogo Comercial:** Creado `ProductImporter` (validación, dry-run, reportes de importación idempotente). Creado `CatalogAdminService` (gestión segura de familias y productos, publicación/despublicación, separación público/privado). Creadas rutas API: GET `/api/v1/public/catalog/families` (pública, filtrada) y POST `/api/v1/admin/catalog/import` (privada, autenticada). Creado `auth.ts` con `requireAdmin()` para validación de sesiones. Revisados y validados documentos comerciales (V3, V2, Express, Prediseño, Catálogo Maestro) mediante agente explore: confirmado que PDFs son referencias visuales, no catálogos estructurados con SKUs/precios. TypeScript ✅ | Tests 17/17 ✅ | Build ✅ | Git ✅ (docs/referencias e .env ignorados). |
 | 2025-01-15 | **FASE 2 — Mappers, Servicios y Repositorios Completos:** Creados mappers de Prisma (`backoffice-mappers.ts`) para conversión de tipos (Date ↔ ISO string). Implementado `BackofficeService` completo con creación de presupuestos/facturas multipartida, pago con idempotencia anti-duplicados, confirmación de pagos, generación automática de proyectos. Creados 6 repositorios (3 JSON + 3 Prisma): `EstimateLineItemRepository`, `InvoiceLineItemRepository`, `PaymentRepository`. Contenedor (`container.ts`) inyecta todas las dependencias. Creado test exhaustivo (`tests/backoffice-service.test.ts`) verificando: cliente → presupuesto (3 items) → proyecto → pago anticipo → pago 2 → persistencia en JSON → reinicio → recuperación. TypeScript ✅ | Tests 14/14 ✅ | Build ✅ | Anti-duplicación ✅ | Git ✅ (sin credenciales). |
