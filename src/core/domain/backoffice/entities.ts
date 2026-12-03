@@ -46,25 +46,65 @@ export type ProjectData = Omit<z.infer<typeof projectSchema>, "id" | "createdAt"
 export type Project = z.infer<typeof projectSchema>;
 
 /* ───────── FACTURA (Invoice) ───────── */
+export const invoiceLineItemSchema = z.object({
+  id: z.string().min(1),
+  invoiceId: z.string().min(1),
+  concept: z.string().min(1).max(400),
+  quantity: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  unit: z.string().max(20).default("un"),
+  unitPrice: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  discountPercent: z.string().regex(/^\d{1,3}(\.\d{1,2})?$/).default("0"),
+  subtotalAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  sequence: z.number(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type InvoiceLineItemData = Omit<z.infer<typeof invoiceLineItemSchema>, "id" | "createdAt" | "updatedAt">;
+export type InvoiceLineItem = z.infer<typeof invoiceLineItemSchema>;
+
 export const invoiceSchema = z.object({
   id: z.string().min(1),
+  estimateId: z.string().optional().nullable(),
   customerId: z.string().min(1),
   projectId: z.string().optional().nullable(),
-  invoiceNumber: z.string().min(1).max(20),
-  amount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/), // EUR, decimal
-  taxRate: z.string().regex(/^\d{1,3}(\.\d{1,2})?$/).default("21"), // %
-  status: z.enum(["draft", "pending", "paid", "overdue", "cancelled"]).default("pending"),
+  invoiceNumber: z.string().min(1).max(20).regex(/^[A-Z0-9\-]+$/),
+  lineItems: z.array(invoiceLineItemSchema).default([]),
+  subtotalAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  taxRate: z.string().regex(/^\d{1,3}(\.\d{1,2})?$/).default("21"),
+  taxAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  totalAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  status: z.enum(["draft", "issued", "sent", "paid", "partial", "overdue", "cancelled"]).default("draft"),
+  issuedAt: z.string().datetime().optional().nullable(),
   dueDate: z.string().datetime(),
-  paidDate: z.string().datetime().optional().nullable(),
-  paidAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).optional().nullable(),
-  paymentMethod: z.string().max(50).optional(), // "transfer", "cash", "check", etc.
   notes: z.string().max(2000).default(""),
   internalNotes: z.string().max(2000).default(""),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
-export type InvoiceData = Omit<z.infer<typeof invoiceSchema>, "id" | "createdAt" | "updatedAt">;
+export type InvoiceData = Omit<z.infer<typeof invoiceSchema>, "id" | "createdAt" | "updatedAt" | "lineItems">;
 export type Invoice = z.infer<typeof invoiceSchema>;
+
+/* ───────── MOVIMIENTO DE PAGO (Payment) ───────── */
+export const paymentSchema = z.object({
+  id: z.string().min(1),
+  estimateId: z.string().min(1),
+  projectId: z.string().optional().nullable(),
+  invoiceId: z.string().optional().nullable(),
+  amount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  method: z.string().max(50).default("transfer"), // transfer | cash | check | card
+  reference: z.string().max(100).optional().nullable(), // nº cheque, transferencia
+  date: z.string().datetime(),
+  status: z.enum(["recorded", "confirmed", "cancelled"]).default("recorded"),
+  idempotencyKey: z.string().min(32).max(64), // hash para anti-duplicados
+  recordedBy: z.string().min(1),
+  confirmedAt: z.string().datetime().optional().nullable(),
+  confirmedBy: z.string().optional().nullable(),
+  notes: z.string().max(2000).default(""),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type PaymentData = Omit<z.infer<typeof paymentSchema>, "id" | "createdAt" | "updatedAt">;
+export type Payment = z.infer<typeof paymentSchema>;
 
 /* ───────── GASTO (Expense) ───────── */
 export const expenseSchema = z.object({
@@ -86,27 +126,54 @@ export type ExpenseData = Omit<z.infer<typeof expenseSchema>, "id" | "createdAt"
 export type Expense = z.infer<typeof expenseSchema>;
 
 /* ───────── PRESUPUESTO (Estimate) ───────── */
-export const estimateSchema = z.object({
+export const estimateLineItemSchema = z.object({
   id: z.string().min(1),
-  customerId: z.string().min(1),
-  productId: z.string().optional().nullable(), // si viene desde web
+  estimateId: z.string().min(1),
+  productId: z.string().optional().nullable(),
   variantId: z.string().optional().nullable(),
-  quantity: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).optional().nullable(),
-  unitPrice: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).optional().nullable(),
-  totalPrice: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).optional().nullable(),
-  taxRate: z.string().regex(/^\d{1,3}(\.\d{1,2})?$/).default("21"),
-  status: z.enum(["draft", "sent", "accepted", "rejected", "expired"]).default("draft"),
-  validUntil: z.string().datetime().optional().nullable(),
-  source: z.enum(["web_product", "manual", "request"]).default("manual"),
-  sourcePage: z.string().max(400).optional(), // URL de donde se pidió
-  customNotes: z.string().max(2000).default(""),
-  internalNotes: z.string().max(2000).default(""),
-  projectId: z.string().optional().nullable(), // si se acepta y genera proyecto
+  concept: z.string().min(1).max(400),
+  quantity: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  unit: z.string().max(20).default("un"), // un | m² | m³ | kg | h
+  unitPrice: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  discountPercent: z.string().regex(/^\d{1,3}(\.\d{1,2})?$/).default("0"),
+  discountAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).optional().nullable(),
+  subtotalAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  sequence: z.number(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
-export type EstimateData = Omit<z.infer<typeof estimateSchema>, "id" | "createdAt" | "updatedAt">;
-export type Estimate = z.infer<typeof estimateSchema>;
+export type EstimateLineItemData = Omit<z.infer<typeof estimateLineItemSchema>, "id" | "createdAt" | "updatedAt">;
+export type EstimateLineItem = z.infer<typeof estimateLineItemSchema>;
+
+export const estimateSchema = z.object({
+  id: z.string().min(1),
+  customerId: z.string().min(1),
+  estimateNumber: z.string().min(1).max(20).regex(/^[A-Z0-9\-]+$/),
+  lineItems: z.array(estimateLineItemSchema).default([]),
+  subtotalAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  discountAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  discountPercent: z.string().regex(/^\d{1,3}(\.\d{1,2})?$/).default("0"),
+  taxableAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  taxRate: z.string().regex(/^\d{1,3}(\.\d{1,2})?$/).default("21"),
+  taxAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  totalAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).default("0"),
+  estimatedCost: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).optional().nullable(),
+  marginPercent: z.string().regex(/^\d{1,3}(\.\d{1,2})?$/).optional().nullable(),
+  marginAmount: z.string().regex(/^\d{1,9}(\.\d{1,2})?$/).optional().nullable(),
+  status: z.enum(["draft", "sent", "accepted", "rejected", "expired", "converted_to_job", "converted_to_invoice"]).default("draft"),
+  validUntil: z.string().datetime().optional().nullable(),
+  sentAt: z.string().datetime().optional().nullable(),
+  acceptedAt: z.string().datetime().optional().nullable(),
+  source: z.enum(["manual", "web_product", "web_request"]).default("manual"),
+  sourcePage: z.string().max(400).optional(),
+  customNotes: z.string().max(2000).default(""),
+  internalNotes: z.string().max(2000).default(""),
+  projectId: z.string().optional().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+export type EstimateData = Omit<z.infer<typeof estimateSchema>, "id" | "createdAt" | "updatedAt" | "lineItems">;
+export type Estimate = z.infer<typeof estimateSchema>
 
 /* ───────── MÉTRICAS DE DASHBOARD ───────── */
 export const dashboardMetricsSchema = z.object({

@@ -132,6 +132,7 @@ model Project {
 
   invoices  Invoice[]
   expenses  Expense[]
+  payments  Payment[]
 
   @@index([customerId])
   @@index([status])
@@ -139,18 +140,31 @@ model Project {
 
 model Invoice {
   id              String   @id
+  estimateId      String?
+  estimate        Estimate? @relation(fields: [estimateId], references: [id], onDelete: SetNull)
+  
   customerId      String
   customer        Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
   projectId       String?
   project         Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
-  invoiceNumber   String   @unique
-  amount          String   // decimal string
+  
+  invoiceNumber   String   @unique // "2026-0042-001"
+  
+  // Líneas de detalle
+  lineItems       InvoiceLineItem[]
+  
+  // Totalizador
+  subtotalAmount  String   @default("0") // decimal string
   taxRate         String   @default("21") // decimal string as percent
-  status          String   @default("pending") // draft | pending | paid | overdue | cancelled
+  taxAmount       String   @default("0")
+  totalAmount     String   @default("0")
+  
+  // Vinculación a cobros
+  payments        Payment[]
+  
+  status          String   @default("draft") // draft | issued | sent | paid | partial | overdue | cancelled
+  issuedAt        DateTime?
   dueDate         DateTime
-  paidDate        DateTime?
-  paidAmount      String?  // decimal string
-  paymentMethod   String?
   notes           String   @default("")
   internalNotes   String   @default("")
   createdAt       DateTime
@@ -159,6 +173,26 @@ model Invoice {
   @@index([customerId])
   @@index([status])
   @@index([dueDate])
+  @@unique([projectId, invoiceNumber])
+}
+
+model InvoiceLineItem {
+  id              String   @id
+  invoiceId       String
+  invoice         Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  
+  concept         String
+  quantity        String   @default("0") // decimal string
+  unit            String   @default("un")
+  unitPrice       String   @default("0")
+  discountPercent String   @default("0")
+  subtotalAmount  String   @default("0")
+  
+  sequence        Int
+  createdAt       DateTime
+  updatedAt       DateTime
+  
+  @@index([invoiceId])
 }
 
 model Expense {
@@ -185,22 +219,107 @@ model Estimate {
   id              String   @id
   customerId      String
   customer        Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
-  productId       String?
-  variantId       String?
-  quantity        String?  // decimal string
-  unitPrice       String?  // decimal string
-  totalPrice      String?  // decimal string
-  taxRate         String   @default("21") // decimal string as percent
-  status          String   @default("draft") // draft | sent | accepted | rejected | expired
+  estimateNumber  String   @unique // "WO-2026-0042"
+  
+  // Líneas de detalle
+  lineItems       EstimateLineItem[]
+  
+  // Totalizador
+  subtotalAmount  String   @default("0") // decimal string
+  discountAmount  String   @default("0")
+  discountPercent String   @default("0")
+  taxableAmount   String   @default("0")
+  taxRate         String   @default("21")
+  taxAmount       String   @default("0")
+  totalAmount     String   @default("0")
+  
+  // Márgenes (interno)
+  estimatedCost   String?  // decimal string
+  marginPercent   String?  // decimal string
+  marginAmount    String?  // decimal string
+  
+  // Estados
+  status          String   @default("draft") // draft | sent | accepted | rejected | expired | converted_to_job | converted_to_invoice
   validUntil      DateTime?
-  source          String   @default("manual") // web_product | manual | request
+  sentAt          DateTime?
+  acceptedAt      DateTime?
+  
+  // Metadatos
+  source          String   @default("manual") // manual | web_product | web_request
   sourcePage      String?
   customNotes     String   @default("")
   internalNotes   String   @default("")
   projectId       String?  // Si se acepta y genera proyecto
+  
   createdAt       DateTime
   updatedAt       DateTime
+  
+  invoices        Invoice[]
+  payments        Payment[]
 
   @@index([customerId])
+  @@index([status])
+  @@index([estimateNumber])
+}
+
+model EstimateLineItem {
+  id              String   @id
+  estimateId      String
+  estimate        Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  
+  productId       String?
+  variantId       String?
+  
+  concept         String
+  quantity        String   @default("0") // decimal string
+  unit            String   @default("un") // un | m² | m³ | kg | h
+  unitPrice       String   @default("0")
+  discountPercent String   @default("0")
+  discountAmount  String?  // decimal string
+  subtotalAmount  String   @default("0")
+  
+  sequence        Int
+  createdAt       DateTime
+  updatedAt       DateTime
+  
+  @@index([estimateId])
+}
+
+model Payment {
+  id              String   @id
+  
+  estimateId      String
+  estimate        Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  
+  projectId       String?
+  project         Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  
+  invoiceId       String?
+  invoice         Invoice? @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  
+  // Detalles del movimiento
+  amount          String   @default("0") // decimal string
+  method          String   @default("transfer") // transfer | cash | check | card
+  reference       String?  // nº cheque, nº transferencia
+  
+  date            DateTime
+  status          String   @default("recorded") // recorded | confirmed | cancelled
+  
+  // Idempotency: prevención de duplicados
+  idempotencyKey  String   @unique // hash de (estimateId, amount, date, method)
+  
+  // Auditoría
+  recordedBy      String
+  confirmedAt     DateTime?
+  confirmedBy     String?
+  
+  notes           String   @default("")
+  createdAt       DateTime
+  updatedAt       DateTime
+  
+  @@index([estimateId])
+  @@index([projectId])
+  @@index([invoiceId])
+  @@index([date])
   @@index([status])
 }

@@ -1,22 +1,50 @@
 /**
  * BackofficeService — Lógica de negocio del módulo Mi Taller.
  *
- * Coordina clientes, proyectos, facturas, gastos y presupuestos.
- * Implementa reglas: facturas no se eliminan (solo cancelar), auditoría, etc.
+ * Coordina clientes, proyectos, facturas, gastos, presupuestos y pagos.
+ * Implementa reglas: facturas no se eliminan (solo cancelar), auditoría, anti-duplicados en pagos.
  */
 
+import crypto from "crypto";
 import { AppError } from "../../domain/shared/errors";
 import type { AuditLog, Clock, IdGenerator } from "../ports";
-import type { CustomerRepository, ProjectRepository, InvoiceRepository, ExpenseRepository, EstimateRepository } from "../ports/backoffice-ports";
-import type { CustomerData, ProjectData, InvoiceData, ExpenseData, EstimateData, DashboardMetrics, Invoice, Expense, Project } from "../../domain/backoffice/entities";
+import type {
+  CustomerRepository,
+  ProjectRepository,
+  InvoiceRepository,
+  InvoiceLineItemRepository,
+  ExpenseRepository,
+  EstimateRepository,
+  EstimateLineItemRepository,
+  PaymentRepository,
+} from "../ports/backoffice-ports";
+import type {
+  CustomerData,
+  ProjectData,
+  InvoiceData,
+  ExpenseData,
+  EstimateData,
+  EstimateLineItemData,
+  InvoiceLineItemData,
+  PaymentData,
+  DashboardMetrics,
+  Invoice,
+  Expense,
+  Project,
+  Estimate,
+  Payment,
+} from "../../domain/backoffice/entities";
 
 export class BackofficeService {
   constructor(
     private customers: CustomerRepository,
     private projects: ProjectRepository,
     private invoices: InvoiceRepository,
+    private invoiceLineItems: InvoiceLineItemRepository,
     private expenses: ExpenseRepository,
     private estimates: EstimateRepository,
+    private estimateLineItems: EstimateLineItemRepository,
+    private payments: PaymentRepository,
     private audit: AuditLog,
     private clock: Clock,
     private ids: IdGenerator,
@@ -54,7 +82,7 @@ export class BackofficeService {
   }
 
   async updateCustomer(id: string, data: Partial<CustomerData>, actor: string) {
-    await this.getCustomer(id); // verificar que existe
+    await this.getCustomer(id);
     const now = this.clock.now().toISOString();
     const customer = await this.customers.update(id, data);
     await this.audit.append({
@@ -67,11 +95,6 @@ export class BackofficeService {
     return customer;
   }
 
-  async searchCustomers(query: string) {
-    if (!query || query.length < 2) return [];
-    return this.customers.search(query);
-  }
-
   /* ════════════════════ PROYECTOS ════════════════════ */
 
   async listProjects() {
@@ -79,7 +102,7 @@ export class BackofficeService {
   }
 
   async listProjectsByCustomer(customerId: string) {
-    await this.getCustomer(customerId); // verificar cliente
+    await this.getCustomer(customerId);
     return this.projects.listByCustomer(customerId);
   }
 
@@ -89,13 +112,13 @@ export class BackofficeService {
     return project;
   }
 
-  async createProject(customerId: string, data: ProjectData, actor: string) {
-    await this.getCustomer(customerId); // verificar cliente
+  async createProject(data: ProjectData, actor: string) {
+    if (data.customerId) await this.getCustomer(data.customerId);
+
     const id = this.ids.next("prj");
     const now = this.clock.now().toISOString();
     const project = await this.projects.create({
       ...data,
-      customerId,
       id,
       createdAt: now,
       updatedAt: now,
@@ -111,7 +134,7 @@ export class BackofficeService {
   }
 
   async updateProject(id: string, data: Partial<ProjectData>, actor: string) {
-    await this.getProject(id); // verificar que existe
+    await this.getProject(id);
     const now = this.clock.now().toISOString();
     const project = await this.projects.update(id, data);
     await this.audit.append({
@@ -122,6 +145,132 @@ export class BackofficeService {
       targetId: id,
     });
     return project;
+  }
+
+  /* ════════════════════ PRESUPUESTOS ════════════════════ */
+
+  async listEstimates() {
+    return this.estimates.list();
+  }
+
+  async listEstimatesByCustomer(customerId: string) {
+    await this.getCustomer(customerId);
+    return this.estimates.listByCustomer(customerId);
+  }
+
+  async getEstimate(id: string) {
+    const estimate = await this.estimates.get(id);
+    if (!estimate) throw new AppError("not_found", `Presupuesto ${id} no encontrado`);
+    return estimate;
+  }
+
+  /**
+   * Crear presupuesto con múltiples partidas.
+   * Las partidas se pasan como array y se persisten por separado.
+   */
+  async createEstimate(
+    data: Omit<EstimateData, "id" | "createdAt" | "updatedAt">,
+    lineItems: Array<Omit<EstimateLineItemData, "id" | "estimateId" | "createdAt" | "updatedAt">>,
+    actor: string,
+  ) {
+    if (data.customerId) await this.getCustomer(data.customerId);
+
+    const id = this.ids.next("est");
+    const now = this.clock.now().toISOString();
+
+    const estimate = await this.estimates.create({
+      ...data,
+      id,
+      createdAt: now,
+      updatedAt: now,
+    } as any);
+
+    // Persistir partidas
+    for (let i = 0; i < lineItems.length; i++) {
+      const lineId = this.ids.next("line");
+      await this.estimateLineItems.create({
+        ...lineItems[i],
+        id: lineId,
+        estimateId: id,
+        sequence: i,
+        createdAt: now,
+        updatedAt: now,
+      } as any);
+    }
+
+    await this.audit.append({
+      at: now,
+      actor,
+      action: "backoffice.estimate.created",
+      collection: "estimates",
+      targetId: id,
+    });
+
+    return estimate;
+  }
+
+  async updateEstimate(id: string, data: Partial<EstimateData>, actor: string) {
+    await this.getEstimate(id);
+    const now = this.clock.now().toISOString();
+    const estimate = await this.estimates.update(id, data);
+    await this.audit.append({
+      at: now,
+      actor,
+      action: "backoffice.estimate.updated",
+      collection: "estimates",
+      targetId: id,
+    });
+    return estimate;
+  }
+
+  /**
+   * Marcar presupuesto como aceptado. Puede generar un Proyecto automático.
+   */
+  async acceptEstimate(id: string, actor: string) {
+    const estimate = await this.getEstimate(id);
+    if (estimate.status !== "sent" && estimate.status !== "draft") {
+      throw new AppError("conflict", "Solo presupuestos en borrador o enviados pueden aceptarse");
+    }
+
+    const now = this.clock.now().toISOString();
+    const updated = await this.estimates.update(id, {
+      status: "accepted",
+      acceptedAt: now,
+    });
+
+    // Generar Project automáticamente si no existe
+    if (!estimate.projectId) {
+      const projectId = this.ids.next("prj");
+      const project = await this.projects.create({
+        id: projectId,
+        customerId: estimate.customerId,
+        title: `Proyecto desde ${estimate.estimateNumber}`,
+        description: "",
+        startDate: now,
+        endDate: null as any,
+        status: "in_progress",
+        budget: estimate.totalAmount,
+        productIds: [],
+        estimatedQuantity: "1",
+        notes: "",
+        internalNotes: `Generado desde presupuesto ${estimate.estimateNumber}`,
+        createdAt: now,
+        updatedAt: now,
+      } as any);
+
+      // Vincular presupuesto a proyecto
+      await this.estimates.update(id, { projectId: project.id });
+    }
+
+    await this.audit.append({
+      at: now,
+      actor,
+      action: "backoffice.estimate.accepted",
+      collection: "estimates",
+      targetId: id,
+    });
+
+    return updated;
   }
 
   /* ════════════════════ FACTURAS ════════════════════ */
@@ -135,7 +284,7 @@ export class BackofficeService {
     return this.invoices.listByCustomer(customerId);
   }
 
-  async listInvoicesByStatus(status: "draft" | "pending" | "paid" | "overdue" | "cancelled") {
+  async listInvoicesByStatus(status: "draft" | "issued" | "sent" | "paid" | "partial" | "overdue" | "cancelled") {
     return this.invoices.listByStatus(status);
   }
 
@@ -145,18 +294,42 @@ export class BackofficeService {
     return invoice;
   }
 
-  async createInvoice(data: InvoiceData, actor: string) {
+  /**
+   * Crear factura con múltiples partidas.
+   * Puede vincularse a un presupuesto existente.
+   */
+  async createInvoice(
+    data: Omit<InvoiceData, "id" | "createdAt" | "updatedAt">,
+    lineItems: Array<Omit<InvoiceLineItemData, "id" | "invoiceId" | "createdAt" | "updatedAt">>,
+    actor: string,
+  ) {
     if (data.customerId) await this.getCustomer(data.customerId);
     if (data.projectId) await this.getProject(data.projectId);
+    if (data.estimateId) await this.getEstimate(data.estimateId);
 
     const id = this.ids.next("inv");
     const now = this.clock.now().toISOString();
+
     const invoice = await this.invoices.create({
       ...data,
       id,
       createdAt: now,
       updatedAt: now,
     } as any);
+
+    // Persistir partidas
+    for (let i = 0; i < lineItems.length; i++) {
+      const lineId = this.ids.next("line");
+      await this.invoiceLineItems.create({
+        ...lineItems[i],
+        id: lineId,
+        invoiceId: id,
+        sequence: i,
+        createdAt: now,
+        updatedAt: now,
+      } as any);
+    }
+
     await this.audit.append({
       at: now,
       actor,
@@ -164,11 +337,12 @@ export class BackofficeService {
       collection: "invoices",
       targetId: id,
     });
+
     return invoice;
   }
 
   async updateInvoice(id: string, data: Partial<InvoiceData>, actor: string) {
-    await this.getInvoice(id); // verificar que existe
+    await this.getInvoice(id);
     const now = this.clock.now().toISOString();
     const invoice = await this.invoices.update(id, data);
     await this.audit.append({
@@ -182,21 +356,152 @@ export class BackofficeService {
   }
 
   /**
-   * Marcar factura como pagada. Mejor que eliminar:
-   * garantiza auditoría y no rompe presupuestos.
+   * Marcar factura como cancelada. Nunca elimina para preservar auditoría.
    */
-  async markInvoiceAsPaid(id: string, paidAmount: string, paidDate: string, paymentMethod: string, actor: string) {
-    await this.getInvoice(id);
-    return this.updateInvoice(
-      id,
-      {
-        status: "paid",
-        paidAmount,
-        paidDate,
-        paymentMethod,
-      },
+  async cancelInvoice(id: string, reason: string, actor: string) {
+    const invoice = await this.getInvoice(id);
+    if (invoice.status === "cancelled") {
+      throw new AppError("conflict", "Factura ya está cancelada");
+    }
+
+    const now = this.clock.now().toISOString();
+    const updated = await this.invoices.update(id, {
+      status: "cancelled",
+      internalNotes: `${invoice.internalNotes || ""}\n[${now}] Cancelada: ${reason}`,
+    });
+
+    await this.audit.append({
+      at: now,
       actor,
-    );
+      action: "backoffice.invoice.cancelled",
+      collection: "invoices",
+      targetId: id,
+    });
+
+    return updated;
+  }
+
+  /* ════════════════════ PAGOS ════════════════════ */
+
+  /**
+   * Registrar pago con garantía anti-duplicados vía idempotencyKey.
+   * Si el mismo pago se registra dos veces (mismo presupuesto, monto, fecha),
+   * devuelve el pago existente sin duplicar.
+   */
+  async recordPayment(
+    data: Omit<PaymentData, "id" | "idempotencyKey" | "createdAt" | "updatedAt">,
+    actor: string,
+  ): Promise<Payment> {
+    if (data.estimateId) await this.getEstimate(data.estimateId);
+    if (data.projectId) await this.getProject(data.projectId);
+    if (data.invoiceId) await this.getInvoice(data.invoiceId);
+
+    // Generar idempotencyKey: hash del presupuesto + monto + fecha + método
+    const idempotencyKey = crypto
+      .createHash("sha256")
+      .update(
+        `${data.estimateId || ""}:${data.amount}:${data.date}:${data.method}`,
+      )
+      .digest("hex");
+
+    // Verificar si ya existe
+    const existing = await this.payments.getByIdempotencyKey(idempotencyKey);
+    if (existing) {
+      return existing;
+    }
+
+    // Crear nuevo pago
+    const id = this.ids.next("pay");
+    const now = this.clock.now().toISOString();
+    const payment = await this.payments.create({
+      ...data,
+      id,
+      idempotencyKey,
+      status: "recorded",
+      recordedBy: actor,
+      createdAt: now,
+      updatedAt: now,
+    } as any);
+
+    await this.audit.append({
+      at: now,
+      actor,
+      action: "backoffice.payment.recorded",
+      collection: "payments",
+      targetId: id,
+    });
+
+    return payment;
+  }
+
+  /**
+   * Confirmar pago (verificación manual o automática).
+   */
+  async confirmPayment(id: string, actor: string) {
+    const payment = await this.payments.get(id);
+    if (!payment) throw new AppError("not_found", `Pago ${id} no encontrado`);
+    if (payment.status === "confirmed") {
+      throw new AppError("conflict", "Pago ya confirmado");
+    }
+
+    const now = this.clock.now().toISOString();
+    const updated = await this.payments.update(id, {
+      status: "confirmed",
+      confirmedAt: now,
+      confirmedBy: actor,
+    });
+
+    await this.audit.append({
+      at: now,
+      actor,
+      action: "backoffice.payment.confirmed",
+      collection: "payments",
+      targetId: id,
+    });
+
+    return updated;
+  }
+
+  /**
+   * Cancelar pago (marca como cancelado, nunca elimina).
+   */
+  async cancelPayment(id: string, reason: string, actor: string) {
+    const payment = await this.payments.get(id);
+    if (!payment) throw new AppError("not_found", `Pago ${id} no encontrado`);
+    if (payment.status === "cancelled") {
+      throw new AppError("conflict", "Pago ya cancelado");
+    }
+
+    const now = this.clock.now().toISOString();
+    const updated = await this.payments.update(id, {
+      status: "cancelled",
+      notes: `${payment.notes || ""}\n[${now}] Cancelado: ${reason}`,
+    });
+
+    await this.audit.append({
+      at: now,
+      actor,
+      action: "backoffice.payment.cancelled",
+      collection: "payments",
+      targetId: id,
+    });
+
+    return updated;
+  }
+
+  async listPaymentsByEstimate(estimateId: string) {
+    await this.getEstimate(estimateId);
+    return this.payments.listByEstimate(estimateId);
+  }
+
+  async listPaymentsByProject(projectId: string) {
+    await this.getProject(projectId);
+    return this.payments.listByProject(projectId);
+  }
+
+  async listPaymentsByInvoice(invoiceId: string) {
+    await this.getInvoice(invoiceId);
+    return this.payments.listByInvoice(invoiceId);
   }
 
   /* ════════════════════ GASTOS ════════════════════ */
@@ -227,6 +532,7 @@ export class BackofficeService {
       createdAt: now,
       updatedAt: now,
     } as any);
+
     await this.audit.append({
       at: now,
       actor,
@@ -234,6 +540,7 @@ export class BackofficeService {
       collection: "expenses",
       targetId: id,
     });
+
     return expense;
   }
 
@@ -251,62 +558,6 @@ export class BackofficeService {
     return expense;
   }
 
-  /* ════════════════════ PRESUPUESTOS ════════════════════ */
-
-  async listEstimates() {
-    return this.estimates.list();
-  }
-
-  async listEstimatesByCustomer(customerId: string) {
-    await this.getCustomer(customerId);
-    return this.estimates.listByCustomer(customerId);
-  }
-
-  async listEstimatesByStatus(status: "draft" | "sent" | "accepted" | "rejected" | "expired") {
-    return this.estimates.listByStatus(status);
-  }
-
-  async getEstimate(id: string) {
-    const estimate = await this.estimates.get(id);
-    if (!estimate) throw new AppError("not_found", `Presupuesto ${id} no encontrado`);
-    return estimate;
-  }
-
-  async createEstimate(data: EstimateData, actor: string) {
-    if (data.customerId) await this.getCustomer(data.customerId);
-
-    const id = this.ids.next("est");
-    const now = this.clock.now().toISOString();
-    const estimate = await this.estimates.create({
-      ...data,
-      id,
-      createdAt: now,
-      updatedAt: now,
-    } as any);
-    await this.audit.append({
-      at: now,
-      actor,
-      action: "backoffice.estimate.created",
-      collection: "estimates",
-      targetId: id,
-    });
-    return estimate;
-  }
-
-  async updateEstimate(id: string, data: Partial<EstimateData>, actor: string) {
-    await this.getEstimate(id);
-    const now = this.clock.now().toISOString();
-    const estimate = await this.estimates.update(id, data);
-    await this.audit.append({
-      at: now,
-      actor,
-      action: "backoffice.estimate.updated",
-      collection: "estimates",
-      targetId: id,
-    });
-    return estimate;
-  }
-
   /* ════════════════════ DASHBOARD ════════════════════ */
 
   async getDashboardMetrics(): Promise<DashboardMetrics> {
@@ -315,28 +566,23 @@ export class BackofficeService {
     const projects = await this.projects.list();
     const customers = await this.customers.list();
     const estimates = await this.estimates.list();
+    const payments = await this.payments.list();
 
-    // Ingresos: invoices pagadas
-    const paidInvoices = invoices.filter((i: Invoice) => i.status === "paid");
-    const totalRevenue = paidInvoices.reduce((acc: number, i: Invoice) => {
-      const amount = parseFloat(i.amount) || 0;
-      const taxRate = parseFloat(i.taxRate) || 0;
-      return acc + amount * (1 + taxRate / 100);
+    // Ingresos: sum de pagos confirmados
+    const confirmedPayments = payments.filter((p: Payment) => p.status === "confirmed");
+    const totalRevenue = confirmedPayments.reduce((acc: number, p: Payment) => {
+      return acc + (parseFloat(p.amount) || 0);
     }, 0);
 
-    // Pagos pendientes
-    const pendingInvoices = invoices.filter((i: Invoice) => i.status === "pending" || i.status === "overdue");
-    const outstandingPayments = pendingInvoices.reduce((acc: number, i: Invoice) => {
-      const amount = parseFloat(i.amount) || 0;
-      const taxRate = parseFloat(i.taxRate) || 0;
-      return acc + amount * (1 + taxRate / 100);
+    // Pagos pendientes: sum de invoices no paid
+    const unpaidInvoices = invoices.filter((i: Invoice) => i.status !== "paid" && i.status !== "cancelled");
+    const outstandingPayments = unpaidInvoices.reduce((acc: number, i: Invoice) => {
+      return acc + (parseFloat(i.totalAmount) || 0);
     }, 0);
 
     // Gastos
     const totalExpenses = expenses.reduce((acc: number, e: Expense) => {
-      const amount = parseFloat(e.amount) || 0;
-      const taxRate = parseFloat(e.taxRate) || 0;
-      return acc + amount * (1 + taxRate / 100);
+      return acc + (parseFloat(e.amount) || 0);
     }, 0);
 
     const profit = totalRevenue - totalExpenses;
@@ -360,9 +606,9 @@ export class BackofficeService {
         ? (projects.reduce((acc: number, p: Project) => acc + (parseFloat(p.budget || "0") || 0), 0) / projects.length).toFixed(2)
         : "0";
 
-    // Health score: porcentaje de facturas pagadas a tiempo (simple)
-    const onTimeInvoices = invoices.filter((i: Invoice) => i.status === "paid" && (!i.dueDate || i.paidDate! <= i.dueDate)).length;
-    const overallHealthScore = invoices.length > 0 ? Math.round((onTimeInvoices / invoices.length) * 100) : 100;
+    // Health score: porcentaje de facturas pagadas
+    const paidInvoices = invoices.filter((i: Invoice) => i.status === "paid").length;
+    const overallHealthScore = invoices.length > 0 ? Math.round((paidInvoices / invoices.length) * 100) : 100;
 
     return {
       totalRevenue: totalRevenue.toFixed(2),

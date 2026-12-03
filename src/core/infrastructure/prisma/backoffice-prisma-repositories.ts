@@ -4,15 +4,44 @@
  */
 
 import type { PrismaClient } from "@prisma/client";
-import type { Customer, CustomerData, Project, ProjectData, Invoice, InvoiceData, Expense, ExpenseData, Estimate, EstimateData } from "../../domain/backoffice/entities";
-import type { CustomerRepository, ProjectRepository, InvoiceRepository, ExpenseRepository, EstimateRepository } from "../../application/ports/backoffice-ports";
+import type {
+  Customer,
+  CustomerData,
+  Project,
+  ProjectData,
+  Invoice,
+  InvoiceData,
+  InvoiceLineItem,
+  InvoiceLineItemData,
+  Expense,
+  ExpenseData,
+  Estimate,
+  EstimateData,
+  EstimateLineItem,
+  EstimateLineItemData,
+  Payment,
+  PaymentData,
+} from "../../domain/backoffice/entities";
+import type {
+  CustomerRepository,
+  ProjectRepository,
+  InvoiceRepository,
+  InvoiceLineItemRepository,
+  ExpenseRepository,
+  EstimateRepository,
+  EstimateLineItemRepository,
+  PaymentRepository,
+} from "../../application/ports/backoffice-ports";
 import { AppError } from "../../domain/shared/errors";
 import {
   mapPrismaCustomer,
   mapPrismaProject,
   mapPrismaInvoice,
+  mapPrismaInvoiceLineItem,
   mapPrismaExpense,
   mapPrismaEstimate,
+  mapPrismaEstimateLineItem,
+  mapPrismaPayment,
 } from "./backoffice-mappers";
 
 /* ═══════════════════ CUSTOMER ═══════════════════ */
@@ -269,5 +298,164 @@ export class PrismaEstimateRepository implements EstimateRepository {
 
   async delete(id: string) {
     await this.db.estimate.delete({ where: { id } });
+  }
+}
+
+/* ═══════════════════ ESTIMATE LINE ITEM ═══════════════════ */
+
+export class PrismaEstimateLineItemRepository implements EstimateLineItemRepository {
+  constructor(private db: PrismaClient) {}
+
+  async list() {
+    const items = await this.db.estimateLineItem.findMany();
+    return items.map(mapPrismaEstimateLineItem);
+  }
+
+  async listByEstimate(estimateId: string) {
+    const items = await this.db.estimateLineItem.findMany({
+      where: { estimateId },
+      orderBy: { sequence: "asc" },
+    });
+    return items.map(mapPrismaEstimateLineItem);
+  }
+
+  async get(id: string) {
+    const item = await this.db.estimateLineItem.findUnique({ where: { id } });
+    return item ? mapPrismaEstimateLineItem(item) : null;
+  }
+
+  async create(data: any) {
+    const item = await this.db.estimateLineItem.create({ data });
+    return mapPrismaEstimateLineItem(item);
+  }
+
+  async update(id: string, data: Partial<EstimateLineItemData>) {
+    const item = await this.db.estimateLineItem.update({
+      where: { id },
+      data: {
+        ...data,
+        updatedAt: new Date(),
+      },
+    });
+    return mapPrismaEstimateLineItem(item);
+  }
+
+  async delete(id: string) {
+    await this.db.estimateLineItem.delete({ where: { id } });
+  }
+}
+
+/* ═══════════════════ INVOICE LINE ITEM ═══════════════════ */
+
+export class PrismaInvoiceLineItemRepository implements InvoiceLineItemRepository {
+  constructor(private db: PrismaClient) {}
+
+  async list() {
+    const items = await this.db.invoiceLineItem.findMany();
+    return items.map(mapPrismaInvoiceLineItem);
+  }
+
+  async listByInvoice(invoiceId: string) {
+    const items = await this.db.invoiceLineItem.findMany({
+      where: { invoiceId },
+      orderBy: { sequence: "asc" },
+    });
+    return items.map(mapPrismaInvoiceLineItem);
+  }
+
+  async get(id: string) {
+    const item = await this.db.invoiceLineItem.findUnique({ where: { id } });
+    return item ? mapPrismaInvoiceLineItem(item) : null;
+  }
+
+  async create(data: any) {
+    const item = await this.db.invoiceLineItem.create({ data });
+    return mapPrismaInvoiceLineItem(item);
+  }
+
+  async update(id: string, data: Partial<InvoiceLineItemData>) {
+    const item = await this.db.invoiceLineItem.update({
+      where: { id },
+      data: {
+        ...data,
+        updatedAt: new Date(),
+      },
+    });
+    return mapPrismaInvoiceLineItem(item);
+  }
+
+  async delete(id: string) {
+    await this.db.invoiceLineItem.delete({ where: { id } });
+  }
+}
+
+/* ═══════════════════ PAYMENT ═══════════════════ */
+
+export class PrismaPaymentRepository implements PaymentRepository {
+  constructor(private db: PrismaClient) {}
+
+  async list() {
+    const payments = await this.db.payment.findMany();
+    return payments.map(mapPrismaPayment);
+  }
+
+  async listByEstimate(estimateId: string) {
+    const payments = await this.db.payment.findMany({
+      where: { estimateId },
+    });
+    return payments.map(mapPrismaPayment);
+  }
+
+  async listByProject(projectId: string) {
+    const payments = await this.db.payment.findMany({
+      where: { projectId },
+    });
+    return payments.map(mapPrismaPayment);
+  }
+
+  async listByInvoice(invoiceId: string) {
+    const payments = await this.db.payment.findMany({
+      where: { invoiceId },
+    });
+    return payments.map(mapPrismaPayment);
+  }
+
+  async listByStatus(status: Payment["status"]) {
+    const payments = await this.db.payment.findMany({
+      where: { status },
+    });
+    return payments.map(mapPrismaPayment);
+  }
+
+  async get(id: string) {
+    const payment = await this.db.payment.findUnique({ where: { id } });
+    return payment ? mapPrismaPayment(payment) : null;
+  }
+
+  async getByIdempotencyKey(key: string): Promise<Payment | null> {
+    const payment = await this.db.payment.findUnique({
+      where: { idempotencyKey: key },
+    });
+    return payment ? mapPrismaPayment(payment) : null;
+  }
+
+  async create(data: any) {
+    const payment = await this.db.payment.create({ data });
+    return mapPrismaPayment(payment);
+  }
+
+  async update(id: string, data: Partial<PaymentData>) {
+    const payment = await this.db.payment.update({
+      where: { id },
+      data: {
+        ...data,
+        updatedAt: new Date(),
+      },
+    });
+    return mapPrismaPayment(payment);
+  }
+
+  async delete(id: string) {
+    await this.db.payment.delete({ where: { id } });
   }
 }

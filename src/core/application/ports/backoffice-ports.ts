@@ -3,7 +3,24 @@
  * Definen qué necesita el cerebro del exterior (persistencia, etc.).
  */
 
-import type { Customer, CustomerData, Project, ProjectData, Invoice, InvoiceData, Expense, ExpenseData, Estimate, EstimateData } from "../../domain/backoffice/entities";
+import type {
+  Customer,
+  CustomerData,
+  Project,
+  ProjectData,
+  Invoice,
+  InvoiceData,
+  InvoiceLineItem,
+  InvoiceLineItemData,
+  Expense,
+  ExpenseData,
+  Estimate,
+  EstimateData,
+  EstimateLineItem,
+  EstimateLineItemData,
+  Payment,
+  PaymentData,
+} from "../../domain/backoffice/entities";
 
 /** Repositorio de clientes. */
 export interface CustomerRepository {
@@ -57,5 +74,39 @@ export interface EstimateRepository {
   get(id: string): Promise<Estimate | null>;
   create(data: EstimateData): Promise<Estimate>;
   update(id: string, data: Partial<EstimateData>): Promise<Estimate>;
+  delete(id: string): Promise<void>;
+}
+
+/** Repositorio de partidas de presupuesto. */
+export interface EstimateLineItemRepository {
+  list(): Promise<EstimateLineItem[]>;
+  listByEstimate(estimateId: string): Promise<EstimateLineItem[]>;
+  get(id: string): Promise<EstimateLineItem | null>;
+  create(data: EstimateLineItemData): Promise<EstimateLineItem>;
+  update(id: string, data: Partial<EstimateLineItemData>): Promise<EstimateLineItem>;
+  delete(id: string): Promise<void>;
+}
+
+/** Repositorio de partidas de factura. */
+export interface InvoiceLineItemRepository {
+  list(): Promise<InvoiceLineItem[]>;
+  listByInvoice(invoiceId: string): Promise<InvoiceLineItem[]>;
+  get(id: string): Promise<InvoiceLineItem | null>;
+  create(data: InvoiceLineItemData): Promise<InvoiceLineItem>;
+  update(id: string, data: Partial<InvoiceLineItemData>): Promise<InvoiceLineItem>;
+  delete(id: string): Promise<void>;
+}
+
+/** Repositorio de pagos. */
+export interface PaymentRepository {
+  list(): Promise<Payment[]>;
+  listByEstimate(estimateId: string): Promise<Payment[]>;
+  listByProject(projectId: string): Promise<Payment[]>;
+  listByInvoice(invoiceId: string): Promise<Payment[]>;
+  listByStatus(status: Payment["status"]): Promise<Payment[]>;
+  get(id: string): Promise<Payment | null>;
+  getByIdempotencyKey(key: string): Promise<Payment | null>;
+  create(data: PaymentData): Promise<Payment>;
+  update(id: string, data: Partial<PaymentData>): Promise<Payment>;
   delete(id: string): Promise<void>;
 }

@@ -7,8 +7,34 @@
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import type { Customer, CustomerData, Project, ProjectData, Invoice, InvoiceData, Expense, ExpenseData, Estimate, EstimateData } from "../../domain/backoffice/entities";
-import type { CustomerRepository, ProjectRepository, InvoiceRepository, ExpenseRepository, EstimateRepository } from "../../application/ports/backoffice-ports";
+import type {
+  Customer,
+  CustomerData,
+  Project,
+  ProjectData,
+  Invoice,
+  InvoiceData,
+  InvoiceLineItem,
+  InvoiceLineItemData,
+  Expense,
+  ExpenseData,
+  Estimate,
+  EstimateData,
+  EstimateLineItem,
+  EstimateLineItemData,
+  Payment,
+  PaymentData,
+} from "../../domain/backoffice/entities";
+import type {
+  CustomerRepository,
+  ProjectRepository,
+  InvoiceRepository,
+  InvoiceLineItemRepository,
+  ExpenseRepository,
+  EstimateRepository,
+  EstimateLineItemRepository,
+  PaymentRepository,
+} from "../../application/ports/backoffice-ports";
 import { AppError } from "../../domain/shared/errors";
 
 /** Base de datos JSON en memoria, persistida en disco. */
@@ -270,6 +296,131 @@ export class JsonEstimateRepository implements EstimateRepository {
 
   async update(id: string, data: Partial<EstimateData>) {
     return this.db.update(id, (e) => ({ ...e, ...data, updatedAt: new Date().toISOString() }));
+  }
+
+  async delete(id: string) {
+    return this.db.delete(id);
+  }
+}
+
+/* ═══════════════════ ESTIMATE LINE ITEM ═══════════════════ */
+
+export class JsonEstimateLineItemRepository implements EstimateLineItemRepository {
+  private db: JsonDb<EstimateLineItem>;
+
+  constructor(dataDir: string) {
+    this.db = new JsonDb(path.join(dataDir, "estimate-line-items.json"), "estimate-line-items");
+  }
+
+  async list() {
+    return this.db.list();
+  }
+
+  async listByEstimate(estimateId: string) {
+    const all = await this.list();
+    return all.filter((item) => item.estimateId === estimateId);
+  }
+
+  async get(id: string) {
+    return this.db.get(id);
+  }
+
+  async create(data: any) {
+    return this.db.add(data);
+  }
+
+  async update(id: string, data: Partial<EstimateLineItemData>) {
+    return this.db.update(id, (item) => ({ ...item, ...data, updatedAt: new Date().toISOString() }));
+  }
+
+  async delete(id: string) {
+    return this.db.delete(id);
+  }
+}
+
+/* ═══════════════════ INVOICE LINE ITEM ═══════════════════ */
+
+export class JsonInvoiceLineItemRepository implements InvoiceLineItemRepository {
+  private db: JsonDb<InvoiceLineItem>;
+
+  constructor(dataDir: string) {
+    this.db = new JsonDb(path.join(dataDir, "invoice-line-items.json"), "invoice-line-items");
+  }
+
+  async list() {
+    return this.db.list();
+  }
+
+  async listByInvoice(invoiceId: string) {
+    const all = await this.list();
+    return all.filter((item) => item.invoiceId === invoiceId);
+  }
+
+  async get(id: string) {
+    return this.db.get(id);
+  }
+
+  async create(data: any) {
+    return this.db.add(data);
+  }
+
+  async update(id: string, data: Partial<InvoiceLineItemData>) {
+    return this.db.update(id, (item) => ({ ...item, ...data, updatedAt: new Date().toISOString() }));
+  }
+
+  async delete(id: string) {
+    return this.db.delete(id);
+  }
+}
+
+/* ═══════════════════ PAYMENT ═══════════════════ */
+
+export class JsonPaymentRepository implements PaymentRepository {
+  private db: JsonDb<Payment>;
+
+  constructor(dataDir: string) {
+    this.db = new JsonDb(path.join(dataDir, "payments.json"), "payments");
+  }
+
+  async list() {
+    return this.db.list();
+  }
+
+  async listByEstimate(estimateId: string) {
+    const all = await this.list();
+    return all.filter((p) => p.estimateId === estimateId);
+  }
+
+  async listByProject(projectId: string) {
+    const all = await this.list();
+    return all.filter((p) => p.projectId === projectId);
+  }
+
+  async listByInvoice(invoiceId: string) {
+    const all = await this.list();
+    return all.filter((p) => p.invoiceId === invoiceId);
+  }
+
+  async listByStatus(status: Payment["status"]) {
+    const all = await this.list();
+    return all.filter((p) => p.status === status);
+  }
+
+  async get(id: string) {
+    return this.db.get(id);
+  }
+
+  async getByIdempotencyKey(key: string): Promise<Payment | null> {
+    const all = await this.list();
+    return all.find((p) => p.idempotencyKey === key) ?? null;
+  }
+
+  async create(data: any) {
+    return this.db.add(data);
+  }
+
+  async update(id: string, data: Partial<PaymentData>) {
+    return this.db.update(id, (p) => ({ ...p, ...data, updatedAt: new Date().toISOString() }));
   }
 
   async delete(id: string) {
