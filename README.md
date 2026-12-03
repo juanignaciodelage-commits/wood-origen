@@ -620,6 +620,7 @@ Ordenadas por impacto. Dime los números que quieras y los hago.
 
 | Fecha | Cambio |
 |---|---|
+| 2026-12-21 | **Mappers Prisma para backoffice:** Creados `backoffice-mappers.ts` para conversión de tipos (Prisma `Date` → dominio `string ISO`) y `backoffice-json-repositories.ts` para persistencia alternativa. Los repositorios de Prisma (`PrismaCustomerRepository`, `PrismaProjectRepository`, etc.) ahora usan mappers. TypeScript ✅ | Tests ✅ | Build ✅ |
 | 2024-12-19 | **FASE 1 — AUDITORÍA E INFRAESTRUCTURA:** Análisis completo de código, arquitectura, seguridad y persistencia. Build ✅ | TypeScript ✅ | Tests ✅. Creado `docs/FASE_1_AUDITORIA.md`. Corregidas rutas de categoría/familia. Listo para Fase 2 (Mi Taller). |
 | 2026-12-02 | **Git sync & build fixes:** sincronización segura del remoto de GitHub completada (`main` branch + 4 commits históricos sin fuerza). Creado `vercel.json` con output directory correcto. Documentación de verificación PostgreSQL. Fix tests fallback JSON. Ready for push y deploy a Vercel con PostgreSQL. |
 | 2026-12-02 | **Estrategia integrada:** WOOD ORIGEN = plataforma única con dos entornos (web pública + área privada con Mi Taller). Actualizado README secciones 1, 6, 20-21; creados AGENTS.md, .github/copilot-instructions.md, docs/00_ARQUITECTURA.md, docs/04_ROADMAP.md, docs/05_MIGRACION_MITALLER.md. |
