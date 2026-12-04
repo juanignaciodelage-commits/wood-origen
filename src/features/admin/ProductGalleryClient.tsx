@@ -2,9 +2,11 @@
 
 import { useState, useMemo, useCallback } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import type { RecordSummary } from "@/core/application/admin/content-admin-service";
 import { Badge, Button, Icon, Notice } from "@/ui/primitives";
 import { Field } from "@/ui/primitives/Field";
+import { ProductSheet } from "./ProductSheet";
 import styles from "./admin.module.css";
 
 type ViewMode = "gallery" | "table";
@@ -30,6 +32,7 @@ export function ProductGalleryClient({
   categories = [],
   families = [],
 }: ProductGalleryClientProps) {
+  const router = useRouter();
   const [viewMode, setViewMode] = useState<ViewMode>("gallery");
   const [filterMode, setFilterMode] = useState<FilterOption>("todos");
   const [selectedCategory, setSelectedCategory] = useState<string>("");
@@ -37,6 +40,7 @@ export function ProductGalleryClient({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [sheetId, setSheetId] = useState<string | null>(null);
   const [previewMode, setPreviewMode] = useState(false);
   const [previewAction, setPreviewAction] = useState<"publish" | "unpublish" | "archive" | null>(null);
 
@@ -110,14 +114,15 @@ export function ProductGalleryClient({
         });
         setSelectedIds(new Set());
         setTimeout(() => window.location.reload(), 1500);
-      } else if (data.results && Array.isArray(data.results)) {
-        const errors = data.results
-          .filter((r: any) => !r.success)
-          .map((r: any) => `${r.productId}: ${r.error || "Error desconocido"}`)
+      } else if (data.results && typeof data.results === "object") {
+        const titleOf = (id: string) => items.find((p) => p.id === id)?.title ?? id;
+        const errors = Object.entries(data.results as Record<string, { success: boolean; error?: string }>)
+          .filter(([, r]) => !r.success)
+          .map(([id, r]) => `«${titleOf(id)}»: ${r.error || "Error desconocido"}`)
           .slice(0, 5);
         setMessage({
           type: "error",
-          text: `${data.successful}/${data.total} completados. Errores: ${errors.join(", ")}`,
+          text: `${data.successful}/${data.total} completados. ${errors.join(" · ")}`,
         });
       } else {
         setMessage({
@@ -133,7 +138,7 @@ export function ProductGalleryClient({
     } finally {
       setLoading(false);
     }
-  }, [previewAction, selectedIds, collection]);
+  }, [previewAction, selectedIds, collection, items]);
 
   const getFilterLabel = (filter: FilterOption) => {
     switch (filter) {
@@ -251,7 +256,7 @@ export function ProductGalleryClient({
                   />
                 </label>
 
-                <div className={styles.productImage}>
+                <div className={`${styles.productImage} ${styles.clickable}`} onClick={() => setSheetId(product.id)} role="button" tabIndex={0} aria-label={`Abrir ficha de ${product.title}`} onKeyDown={(e) => e.key === "Enter" && setSheetId(product.id)}>
                   {product.hasImage && product.heroImageId ? (
                     <Image
                       src={`/api/v1/media/${product.heroImageId}`}
@@ -268,9 +273,10 @@ export function ProductGalleryClient({
                   )}
                 </div>
 
-                <div className={styles.productInfo}>
+                <div className={`${styles.productInfo} ${styles.clickable}`} onClick={() => setSheetId(product.id)}>
                   <h4>{product.title}</h4>
                   <p className={styles.slug}>{product.slug}</p>
+                  {product.priceLabel && <p className={styles.priceTag}>{product.priceLabel}</p>}
                   <div className={styles.badges}>
                     <Badge tone={product.status === "published" ? "success" : "warning"}>
                       {product.status === "published" ? "Publicado" : "Borrador"}
@@ -334,7 +340,7 @@ export function ProductGalleryClient({
                       onChange={() => toggleSelect(product.id)}
                     />
                   </td>
-                  <td>
+                  <td className={styles.clickable} onClick={() => setSheetId(product.id)}>
                     <strong>{product.title}</strong>
                     <div style={{ fontSize: "0.85em", color: "var(--color-text-muted)" }}>
                       {product.slug}
@@ -406,6 +412,8 @@ export function ProductGalleryClient({
           </div>
         </div>
       )}
+
+      {sheetId && <ProductSheet id={sheetId} onClose={() => setSheetId(null)} onChanged={() => router.refresh()} />}
 
       {/* Modal de preview/confirmación */}
       {previewMode && previewAction && (

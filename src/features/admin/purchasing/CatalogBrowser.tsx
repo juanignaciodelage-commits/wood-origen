@@ -57,7 +57,10 @@ function Facet({ title, values, current, onPick, labelOf }: { title: string; val
 export function CatalogBrowser({ materials, webCategories = [], onMaterialsChanged }: { materials: MaterialOption[]; webCategories?: { id: string; label: string }[]; onMaterialsChanged?: () => void }) {
   const [f, setF] = useState<Filters>(INITIAL);
   const [categoryId, setCategoryId] = useState(webCategories[0]?.id ?? "");
+  const [marginPct, setMarginPct] = useState("30");
+  const [assumeUnit, setAssumeUnit] = useState("");
   const [sentToProducts, setSentToProducts] = useState(false);
+  const [sending, setSending] = useState(false);
   const [page, setPage] = useState(1);
   const [data, setData] = useState<ProductPage | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -116,24 +119,35 @@ export function CatalogBrowser({ materials, webCategories = [], onMaterialsChang
   }
 
   async function sendToProducts() {
-    const res = await api<{ results: { outcome: "created" | "existing" | "error"; name: string; message: string | null }[] }>(`/api/v1/admin/purchasing/products/web-drafts`, { method: "POST", json: { ids: [...picked], categoryId } });
+    setSending(true);
+    setMsg(null);
+    type R = { outcome: "created" | "updated" | "existing" | "error"; name: string; message: string | null; priced: boolean; imagesSaved: number; imagesFailed: number };
+    const res = await api<{ results: R[] }>(`/api/v1/admin/purchasing/products/web-drafts`, { method: "POST", json: { ids: [...picked], categoryId, marginPct, assumeUnit } });
+    setSending(false);
     if (!res.ok || !res.data) {
       setSentToProducts(false);
       setMsg(res.error?.message ?? "No se pudo enviar a Productos");
       return;
     }
-    const count = (o: string) => res.data!.results.filter((r) => r.outcome === o).length;
-    const errors = res.data.results.filter((r) => r.outcome === "error");
-    setSentToProducts(count("created") + count("existing") > 0);
+    const rs = res.data.results;
+    const count = (o: string) => rs.filter((r) => r.outcome === o).length;
+    const errors = rs.filter((r) => r.outcome === "error");
+    const ok = rs.filter((r) => r.outcome !== "error");
+    const priced = ok.filter((r) => r.priced).length;
+    const imgs = rs.reduce((n, r) => n + r.imagesSaved, 0);
+    const imgFail = rs.reduce((n, r) => n + r.imagesFailed, 0);
+    setSentToProducts(ok.length > 0);
     setMsg(
       `${count("created")} enviados a Productos como borrador` +
-        (count("existing") ? `, ${count("existing")} ya estaban allí` : "") +
-        (errors.length ? `, ${errors.length} con error (${errors.slice(0, 3).map((r) => `${r.name}: ${r.message}`).join("; ")})` : "") +
+        (count("updated") ? `, ${count("updated")} completados con más datos` : "") +
+        (count("existing") ? `, ${count("existing")} ya estaban allí (sin tocar)` : "") +
+        `. Con precio de venta: ${priced}. Sin precio de venta: ${ok.length - priced} (el coste queda en su ficha interna; falta unidad/IVA fiable)` +
+        `. Imágenes copiadas: ${imgs}${imgFail ? ` (${imgFail} no se pudieron descargar)` : ""}` +
+        (errors.length ? `. ${errors.length} con error (${errors.slice(0, 3).map((r) => `${r.name}: ${r.message}`).join("; ")})` : "") +
         ". No se ha publicado nada.",
     );
     setPicked(new Set());
   }
-
   async function createMaterialFromPick() {
     const id = [...picked][0];
     const res = await api(`/api/v1/admin/purchasing/materials`, { method: "POST", json: { name: "", fromProductId: id } });
@@ -338,8 +352,19 @@ export function CatalogBrowser({ materials, webCategories = [], onMaterialsChang
                   </option>
                 ))}
               </select>
-              <Button size="sm" onClick={sendToProducts} disabled={!categoryId}>
-                Enviar a Productos ({picked.size})
+              <label className={styles.muted} title="Precio de venta = coste del proveedor + este margen. El coste nunca se publica.">
+                Margen %{" "}
+                <input className={styles.control} style={{ width: 64 }} inputMode="decimal" value={marginPct} onChange={(e) => setMarginPct(e.target.value)} aria-label="Margen de venta en porcentaje" />
+              </label>
+              <select className={styles.control} value={assumeUnit} onChange={(e) => setAssumeUnit(e.target.value)} aria-label="Unidad del precio si el proveedor no la indica" title="Solo se usa si el proveedor no indica la unidad del precio">
+                <option value="">Unidad: solo si el proveedor la indica</option>
+                <option value="unit">Si falta, precio por unidad (ud.)</option>
+                <option value="m2">Si falta, precio por m²</option>
+                <option value="ml">Si falta, precio por metro lineal</option>
+                <option value="m3">Si falta, precio por m³</option>
+              </select>
+              <Button size="sm" onClick={sendToProducts} disabled={!categoryId || sending}>
+                {sending ? "Enviando (copiando imágenes)…" : `Enviar a Productos (${picked.size})`}
               </Button>
               <Button size="sm" variant="secondary" onClick={() => setComparing([...picked])} disabled={picked.size < 2}>
                 Comparar ({picked.size})

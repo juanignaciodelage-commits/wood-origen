@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { MaterialBridgeService } from "@/core/application/purchasing/material-bridge-service";
 import { BackofficeService } from "@/core/application/backoffice/backoffice-service";
+import { toCentsRounded } from "@/core/domain/purchasing/money";
 import { offerReadiness } from "@/core/domain/purchasing/readiness";
 import {
   JsonCustomerRepository,
@@ -45,7 +46,13 @@ async function setup() {
     systemClock,
     randomIds,
   );
-  const bridge = new MaterialBridgeService(app.materials, app.products, app.suppliers, web.admin, backoffice, { append: async () => undefined, recent: async () => [] }, app.clock);
+  let uploads = 0;
+  const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]);
+  const images = {
+    fetcherFor: () => ({ getImage: async (url: string) => ({ url, contentType: "image/png", bytes: PNG }) }),
+    media: { upload: async () => ({ id: `med_test${++uploads}` }) },
+  };
+  const bridge = new MaterialBridgeService(app.materials, app.products, app.suppliers, web.admin, backoffice, { append: async () => undefined, recent: async () => [] }, app.clock, images);
   return { ...app, fetcher, supplier, offer, web, backoffice, bridge, estimates };
 }
 
@@ -170,24 +177,38 @@ describe("circuito completo: proveedor → material propio → presupuesto → b
     await expect(t.bridge.buildQuoteLine(m.id, "-1")).rejects.toMatchObject({ code: "validation_error" });
   });
 
-  it("enviar ofertas a Productos crea borradores sin precio ni datos públicos del proveedor y no duplica", async () => {
+  it("enviar ofertas a Productos copia datos e imágenes, guarda el coste solo en lo interno y calcula venta con margen", async () => {
     const t = await setup();
     const other = (await t.admin.listProducts({ q: "MAGNUS" })).items[0];
     const first = await t.bridge.sendOffersToProducts([t.offer.id, other.id, "no-existe"], { categoryId: "cat_pergolas" }, "ana");
     expect(first.map((r) => r.outcome)).toEqual(["created", "created", "error"]);
+    expect(first[0].imagesSaved).toBeGreaterThan(0);
 
     const rec = await t.web.admin.get("products", first[0].productId!);
     expect(rec).toMatchObject({ status: "draft", published: null });
-    const d = rec.draft as { name: string; price: { kind: string }; description: string; heroImageId: string | null; internal: { supplierUrl: string; purchaseCost: string | null } };
-    expect(d).toMatchObject({ name: t.offer.data.name, price: { kind: "on_request" }, description: "", heroImageId: null });
-    expect(d.internal).toMatchObject({ supplierUrl: t.offer.data.url, purchaseCost: null });
+    const d = rec.draft as { name: string; price: { kind: string; amount: string | null }; heroImageId: string | null; internal: { supplierUrl: string; purchaseCost: string | null; marginPct: string | null; privateNotes: string } };
+    expect(d.name).toBe(t.offer.data.name);
+    expect(d.heroImageId).toMatch(/^med_test/);
+    expect(d.internal).toMatchObject({ supplierUrl: t.offer.data.url, marginPct: "30.00" });
+    expect(d.internal.purchaseCost).toMatch(/^\d+\.\d{2}$/);
+    // La unidad del precio del proveedor está sin confirmar: no se calcula precio de venta público
+    expect(d.price.kind).toBe("on_request");
+    expect(d.internal.privateNotes).toContain("NO se calcula precio de venta");
 
-    const again = await t.bridge.sendOffersToProducts([t.offer.id], { categoryId: "cat_pergolas" }, "ana");
-    expect(again[0]).toMatchObject({ outcome: "existing", productId: first[0].productId });
+    // Un borrador sin tocar se completa si ahora se elige la unidad: precio de venta = coste + 30 %
+    const again = await t.bridge.sendOffersToProducts([t.offer.id], { categoryId: "cat_pergolas", marginPct: 30, assumeUnit: "unit" }, "ana");
+    expect(again[0]).toMatchObject({ outcome: "updated", productId: first[0].productId, priced: true });
+    const upgraded = (await t.web.admin.get("products", first[0].productId!)).draft as { price: { kind: string; amount: string; unit: string }; internal: { purchaseCost: string } };
+    const cents = Math.round(toCentsRounded(upgraded.internal.purchaseCost)! * 1.3);
+    expect(upgraded.price).toMatchObject({ kind: "exact", unit: "unit", amount: `${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, "0")}` });
+
+    // Ya editado (revisión > 1): no se pisa ni se duplica
+    const third = await t.bridge.sendOffersToProducts([t.offer.id], { categoryId: "cat_pergolas" }, "ana");
+    expect(third[0]).toMatchObject({ outcome: "existing", productId: first[0].productId });
     await expect(t.bridge.sendOffersToProducts([], { categoryId: "cat_pergolas" }, "ana")).rejects.toMatchObject({ code: "validation_error" });
     await expect(t.bridge.sendOffersToProducts([t.offer.id], { categoryId: "" }, "ana")).rejects.toMatchObject({ code: "validation_error" });
+    await expect(t.bridge.sendOffersToProducts([t.offer.id], { categoryId: "cat_pergolas", marginPct: -5 }, "ana")).rejects.toMatchObject({ code: "validation_error" });
   });
-
   it("FC y SKU son únicos y la aprobación del material exige oferta y unidad", async () => {
     const t = await setup();
     const a = await t.admin.createMaterial({ name: "Sin oferta" }, "ana");

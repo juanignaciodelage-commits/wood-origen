@@ -13,7 +13,7 @@ import https from "node:https";
 import zlib from "node:zlib";
 import { isPrivateAddress, assertAuthorizedUrl } from "../../../domain/purchasing/source-policy";
 import { AppError } from "../../../domain/shared/errors";
-import { SupplierAccessError, type FetchedPage, type HttpFetcher } from "../../../application/ports/purchasing-ports";
+import { SupplierAccessError, type FetchedImage, type FetchedPage, type HttpFetcher, type ImageFetcher } from "../../../application/ports/purchasing-ports";
 import { ALLOW_ALL, parseRobots, type RobotsPolicy } from "./robots";
 
 export const USER_AGENT = "WoodOrigenBot/1.0 (central de compras; uso interno de catalogo publico)";
@@ -45,7 +45,14 @@ export function guardedLookup(hostname: string, options: LookupOptions, cb: (err
 
 const CHALLENGE = /<title>[^<]*(just a moment|attention required|access denied|verify you are human|verifica que eres humano|are you a robot)[^<]*<\/title>|cf-browser-verification|challenge-platform|px-captcha|g-recaptcha-response/i;
 
-export class SafeFetcher implements HttpFetcher {
+interface RawResponse {
+  status: number;
+  headers: Headers;
+  bytes: Buffer;
+  location: string | null;
+}
+
+export class SafeFetcher implements HttpFetcher, ImageFetcher {
   private robots = new Map<string, { policy: RobotsPolicy; at: number }>();
   private lastRequest = new Map<string, number>();
   private readonly o: Required<Omit<SafeFetcherOptions, "fetchImpl" | "resolveHost" | "sleep" | "now">> & Pick<SafeFetcherOptions, "fetchImpl" | "resolveHost" | "sleep" | "now">;
@@ -85,7 +92,7 @@ export class SafeFetcher implements HttpFetcher {
     this.lastRequest.set(host, this.now());
   }
 
-  private async rawGet(url: URL, minMs: number): Promise<{ status: number; headers: Headers; body: string; location: string | null }> {
+  private async rawGet(url: URL, minMs: number): Promise<RawResponse> {
     // Con un fetch inyectado (pruebas) se comprueba la IP antes; en producción la comprobación va DENTRO de la conexión
     // (lookup protegido), de modo que no hay hueco entre «comprobar» y «conectar» (DNS rebinding).
     if (this.o.fetchImpl) await this.assertPublicHost(url.hostname, url.toString());
@@ -114,7 +121,7 @@ export class SafeFetcher implements HttpFetcher {
   private async viaFetch(doFetch: typeof fetch, url: URL, headers: Record<string, string>) {
     const res = await doFetch(url, { redirect: "manual", cache: "no-store", headers, signal: AbortSignal.timeout(this.o.timeoutMs) });
     const location = res.headers.get("location");
-    if (res.status >= 300 && res.status < 400) return { status: res.status, headers: res.headers, body: "", location };
+    if (res.status >= 300 && res.status < 400) return { status: res.status, headers: res.headers, bytes: Buffer.alloc(0), location };
     const reader = res.body?.getReader();
     const chunks: Uint8Array[] = [];
     let size = 0;
@@ -130,10 +137,10 @@ export class SafeFetcher implements HttpFetcher {
         chunks.push(value);
       }
     }
-    return { status: res.status, headers: res.headers, body: new TextDecoder("utf-8").decode(Buffer.concat(chunks)), location: null };
+    return { status: res.status, headers: res.headers, bytes: Buffer.concat(chunks), location: null };
   }
 
-  private viaGuardedHttps(url: URL, headers: Record<string, string>): Promise<{ status: number; headers: Headers; body: string; location: string | null }> {
+  private viaGuardedHttps(url: URL, headers: Record<string, string>): Promise<RawResponse> {
     return new Promise((resolve, reject) => {
       const req = https.request(
         {
@@ -152,7 +159,7 @@ export class SafeFetcher implements HttpFetcher {
           const status = res.statusCode ?? 0;
           if (status >= 300 && status < 400) {
             res.resume();
-            return resolve({ status, headers: h, body: "", location: h.get("location") });
+            return resolve({ status, headers: h, bytes: Buffer.alloc(0), location: h.get("location") });
           }
           const enc = (h.get("content-encoding") ?? "").toLowerCase();
           const stream = enc.includes("br") ? res.pipe(zlib.createBrotliDecompress()) : enc.includes("gzip") ? res.pipe(zlib.createGunzip()) : enc.includes("deflate") ? res.pipe(zlib.createInflate()) : res;
@@ -167,7 +174,7 @@ export class SafeFetcher implements HttpFetcher {
             }
             chunks.push(c);
           });
-          stream.on("end", () => resolve({ status, headers: h, body: Buffer.concat(chunks).toString("utf8"), location: null }));
+          stream.on("end", () => resolve({ status, headers: h, bytes: Buffer.concat(chunks), location: null }));
           stream.on("error", reject);
         },
       );
@@ -188,12 +195,13 @@ export class SafeFetcher implements HttpFetcher {
     let policy: RobotsPolicy = ALLOW_ALL;
     if (res.status >= 500) throw new SupplierAccessError("http", `robots.txt no disponible (${res.status}); se detiene por precaución`, robotsUrl.toString(), res.status);
     if (res.status === 401 || res.status === 403) throw new SupplierAccessError("robots", "robots.txt deniega el acceso", robotsUrl.toString(), res.status);
-    if (res.status === 200) policy = parseRobots(res.body, UA_TOKEN);
+    if (res.status === 200) policy = parseRobots(res.bytes.toString("utf8"), UA_TOKEN);
     this.robots.set(url.host, { policy, at: this.now() });
     return policy;
   }
 
-  async get(rawUrl: string): Promise<FetchedPage> {
+  /** Petición autorizada (dominio, robots, ritmo, redirecciones revalidadas, bloqueos). Devuelve la respuesta ya comprobada. */
+  private async fetchChecked(rawUrl: string): Promise<{ target: string; res: RawResponse; contentType: string }> {
     let url = this.authorize(rawUrl);
     for (let hop = 0; hop <= this.o.maxRedirects; hop++) {
       const policy = await this.policyFor(url);
@@ -213,11 +221,23 @@ export class SafeFetcher implements HttpFetcher {
       }
       if (res.status === 401 || res.status === 403) throw new SupplierAccessError("blocked", `Acceso denegado por el sitio (${res.status}). No se intenta eludir.`, target, res.status);
       if (res.status >= 400) throw new SupplierAccessError("http", `El sitio respondió ${res.status}`, target, res.status);
-      if (CHALLENGE.test(res.body.slice(0, 60_000))) throw new SupplierAccessError("blocked", "El sitio muestra un desafío anti-bot/CAPTCHA. No se intenta eludir.", target, res.status);
-      const contentType = res.headers.get("content-type") ?? "";
-      if (!/text\/|json|xml/i.test(contentType)) throw new SupplierAccessError("http", `Tipo de contenido no soportado: ${contentType || "desconocido"}`, target, res.status);
-      return { url: target, status: res.status, contentType, body: res.body };
+      return { target, res, contentType: res.headers.get("content-type") ?? "" };
     }
     throw new SupplierAccessError("http", "Demasiadas redirecciones", rawUrl);
+  }
+
+  async get(rawUrl: string): Promise<FetchedPage> {
+    const { target, res, contentType } = await this.fetchChecked(rawUrl);
+    const body = res.bytes.toString("utf8");
+    if (CHALLENGE.test(body.slice(0, 60_000))) throw new SupplierAccessError("blocked", "El sitio muestra un desafío anti-bot/CAPTCHA. No se intenta eludir.", target, res.status);
+    if (!/text\/|json|xml/i.test(contentType)) throw new SupplierAccessError("http", `Tipo de contenido no soportado: ${contentType || "desconocido"}`, target, res.status);
+    return { url: target, status: res.status, contentType, body };
+  }
+
+  /** Descarga una imagen (mismas protecciones que `get`). El tamaño máximo lo fija `maxBytes` de esta instancia. */
+  async getImage(rawUrl: string): Promise<FetchedImage> {
+    const { target, res, contentType } = await this.fetchChecked(rawUrl);
+    if (!/^image\//i.test(contentType)) throw new SupplierAccessError("http", `No es una imagen: ${contentType || "tipo desconocido"}`, target, res.status);
+    return { url: target, contentType, bytes: new Uint8Array(res.bytes) };
   }
 }

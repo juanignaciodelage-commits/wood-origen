@@ -6,6 +6,7 @@ import {
   type ContentRecord,
 } from "../../domain/content/collections";
 import { AppError, notFound, validation } from "../../domain/shared/errors";
+import { formatPrice } from "../../domain/shared/price";
 import type { AuditLog, CacheInvalidator, Clock, ContentRepository, IdGenerator, MediaRepository } from "../ports";
 
 export interface RecordSummary {
@@ -21,6 +22,8 @@ export interface RecordSummary {
   heroImageId?: string;
   categoryId?: string;
   familyId?: string;
+  /** Solo productos: precio público tal como se mostraría («Consultar» si no hay). */
+  priceLabel?: string;
 }
 
 export type ContentAction = "publish" | "unpublish" | "archive" | "restore" | "validate";
@@ -55,6 +58,7 @@ export class ContentAdminService {
       heroImageId: draft.heroImageId || draft.imageId,
       categoryId: draft.categoryId,
       familyId: draft.familyId,
+      priceLabel: r.collection === "products" ? formatPrice(draft.price) : undefined,
     };
   }
 
@@ -64,8 +68,8 @@ export class ContentAdminService {
   }
 
   /** Registros no archivados de una colección cuyo borrador cumple la condición (uso interno del admin). */
-  async findDrafts(collection: CollectionKey, match: (draft: any) => boolean): Promise<ContentRecord[]> {
-    return (await this.repo.list(collection)).filter((r) => r.status !== "archived" && match(r.draft));
+  async findDrafts(collection: CollectionKey, match: (draft: any) => boolean): Promise<(ContentRecord & { draft: Record<string, unknown> })[]> {
+    return (await this.repo.list(collection)).filter((r) => r.status !== "archived" && match(r.draft)) as (ContentRecord & { draft: Record<string, unknown> })[];
   }
 
   async get(collection: CollectionKey, id: string): Promise<ContentRecord> {

@@ -173,7 +173,11 @@ async function build() {
   const contentAdmin = new ContentAdminService(content, media, audit, cache, systemClock, randomIds);
   const purchasing = new PurchasingAdminService(repos.suppliers, repos.supplierProducts, repos.priceHistory, repos.syncRuns, repos.supplierCategories, repos.materials, audit, systemClock, randomIds, KNOWN_SUPPLIERS, adapterKeyForUrl);
   const masterImport = new MasterImportService(repos.suppliers, repos.supplierProducts, repos.priceHistory, audit, systemClock, randomIds);
-  const materialBridge = new MaterialBridgeService(repos.materials, repos.supplierProducts, repos.suppliers, contentAdmin, backoffice, audit, systemClock);
+  const mediaAdmin = new MediaAdminService(media, storage, content, audit, systemClock, randomIds);
+  const materialBridge = new MaterialBridgeService(repos.materials, repos.supplierProducts, repos.suppliers, contentAdmin, backoffice, audit, systemClock, {
+    fetcherFor: (hosts) => new SafeFetcher({ allowedHosts: hosts, maxBytes: 6_000_000, minIntervalMs: 400 }),
+    media: mediaAdmin,
+  });
   const supplierOnboarding = new SupplierOnboardingService(purchasing, getAdapter, adapterKeyForUrl, (hosts) => new SafeFetcher({ allowedHosts: hosts }), () => new Date());
   const purchasingSync = new SupplierSyncService(
     repos.suppliers,
@@ -199,7 +203,7 @@ async function build() {
     materialBridge,
     supplierOnboarding,
     contentAdmin,
-    mediaAdmin: new MediaAdminService(media, storage, content, audit, systemClock, randomIds),
+    mediaAdmin,
     requestsAdmin: new RequestsAdminService(requests, audit, systemClock),
     dashboard: new DashboardService(content, requests, audit),
     submitRequest: new SubmitRequestService(requests, publicContent, limiter, consoleNotifier, systemClock, randomIds),

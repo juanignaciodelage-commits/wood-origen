@@ -42,7 +42,8 @@ export async function POST(request: Request) {
           results[productId] = { success: false, error: "Unknown action" };
         }
       } catch (error) {
-        const message = isAppError(error) ? error.message : String(error);
+        const details = isAppError(error) && Array.isArray(error.details) ? (error.details as { message?: string }[]).map((d) => d.message).filter(Boolean) : [];
+        const message = isAppError(error) ? [error.message, ...details].join(": ") : String(error);
         results[productId] = { success: false, error: message };
       }
     }

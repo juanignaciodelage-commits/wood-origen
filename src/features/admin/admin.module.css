@@ -326,6 +326,28 @@
   cursor: pointer;
 }
 
+/* Ficha rápida de producto (panel lateral) */
+.sheetOverlay { position: fixed; inset: 0; background: rgb(0 0 0 / 45%); z-index: 60; display: flex; justify-content: flex-end; }
+.sheet { width: min(680px, 100%); height: 100%; overflow: auto; background: var(--color-bg); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); box-shadow: var(--shadow-md); }
+.sheet h3 { margin: var(--space-3) 0 0; font-size: var(--font-size-md); }
+.sheetHead { display: flex; justify-content: space-between; gap: var(--space-3); align-items: flex-start; }
+.sheetHead h2 { margin: 0 0 var(--space-2); font-size: var(--font-size-xl); }
+.sheetClose { border: 1px solid var(--color-border-strong); background: var(--color-surface); border-radius: var(--radius-md); padding: 4px 10px; cursor: pointer; font: inherit; }
+.sheetActions { display: flex; gap: var(--space-2); }
+.sheetImages { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: flex-start; }
+.sheetHero { width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: var(--radius-md); background: var(--color-surface-alt); }
+.sheetThumb { width: 96px; height: 72px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--color-border); }
+.sheetList { margin: 0; display: grid; gap: var(--space-2); }
+.sheetRow { display: grid; grid-template-columns: 160px 1fr; gap: var(--space-3); font-size: var(--font-size-sm); }
+.sheetRow dt { color: var(--color-text-muted); }
+.sheetRow dd { margin: 0; overflow-wrap: anywhere; }
+.sheetPre { white-space: pre-wrap; }
+.sheetField { display: grid; gap: var(--space-1); font-size: var(--font-size-sm); }
+.sheetField span { color: var(--color-text-muted); }
+.sheetField textarea { font: inherit; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); resize: vertical; }
+.clickable { cursor: pointer; }
+.priceTag { font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); margin: 0; }
+
 /* Galería visual de productos */
 .productGallery {
   display: grid;

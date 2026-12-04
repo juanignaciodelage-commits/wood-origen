@@ -117,6 +117,17 @@ export interface HttpFetcher {
   get(url: string): Promise<FetchedPage>;
 }
 
+export interface FetchedImage {
+  url: string;
+  contentType: string;
+  bytes: Uint8Array;
+}
+
+/** Descarga imágenes de proveedores con las mismas protecciones que `HttpFetcher`. */
+export interface ImageFetcher {
+  getImage(url: string): Promise<FetchedImage>;
+}
+
 export interface CategoryPage {
   title: string | null;
   subcategories: { url: string; name: string; externalId: string | null }[];

@@ -11,15 +11,23 @@ import { AppError, isAppError, notFound, validation } from "../../domain/shared/
 import { fromCents, toCents } from "../../domain/shared/price";
 import { effectivePricing, materialQuoteReadiness, offerReadiness, quoteLineUnit, webPriceUnit } from "../../domain/purchasing/readiness";
 import { toCentsRounded } from "../../domain/purchasing/money";
-import type { CanonicalMaterial } from "../../domain/purchasing/entities";
+import type { CanonicalMaterial, Supplier, SupplierProduct } from "../../domain/purchasing/entities";
+import { DEFAULT_MARGIN_PCT, marginToBasisPoints, offerToWebDraft } from "../../domain/purchasing/web-draft";
 import type { AuditLog, Clock } from "../ports";
-import type { CanonicalMaterialRepository, SupplierProductRepository, SupplierRepository } from "../ports/purchasing-ports";
+import type { CanonicalMaterialRepository, ImageFetcher, SupplierProductRepository, SupplierRepository } from "../ports/purchasing-ports";
 
 /** Lo mínimo que se necesita del gestor de contenido (lo cumple ContentAdminService). */
 export interface ProductDraftPort {
   create(collection: "products", input: unknown, actor: string): Promise<{ id: string; status: string }>;
   get(collection: "products", id: string): Promise<{ id: string; status: string }>;
-  findDrafts(collection: "products", match: (draft: { internal?: { supplierUrl?: string } }) => boolean): Promise<{ id: string; status: string }[]>;
+  saveDraft(collection: "products", id: string, input: unknown, expectedRevision: number, actor: string): Promise<unknown>;
+  findDrafts(collection: "products", match: (draft: { internal?: { supplierUrl?: string } }) => boolean): Promise<{ id: string; status: string; revision: number; draft: Record<string, unknown> }[]>;
+}
+
+/** Copia de imágenes a la biblioteca de medios (la cumple MediaAdminService + SafeFetcher). */
+export interface OfferImageImport {
+  fetcherFor(hosts: string[]): ImageFetcher;
+  media: { upload(file: { bytes: Uint8Array; originalName: string; alt?: string }, actor: string): Promise<{ id: string }> };
 }
 
 export const MAX_OFFERS_PER_SEND = 200;
@@ -27,9 +35,13 @@ export const MAX_OFFERS_PER_SEND = 200;
 export interface OfferSendResult {
   offerId: string;
   name: string;
-  outcome: "created" | "existing" | "error";
+  outcome: "created" | "updated" | "existing" | "error";
   productId: string | null;
   message: string | null;
+  /** Se calculó precio de venta público (si no, queda «bajo consulta» y el coste va solo a la ficha interna). */
+  priced: boolean;
+  imagesSaved: number;
+  imagesFailed: number;
 }
 
 /** Lo mínimo que se necesita de Mi Taller (lo cumple BackofficeService). */
@@ -70,6 +82,7 @@ export class MaterialBridgeService {
     private readonly estimates: EstimateDraftPort,
     private readonly audit: AuditLog,
     private readonly clock: Clock,
+    private readonly images?: OfferImageImport,
   ) {}
 
   private log(actor: string, action: string, targetId: string, detail?: string) {
@@ -140,75 +153,106 @@ export class MaterialBridgeService {
   /**
    * Atajo nivel 1 → 3: manda ofertas del catálogo de proveedores a Productos como BORRADOR (nunca publica).
    * - Si la oferta ya está vinculada a un material APROBADO, se usa su flujo normal (precio de venta, SKU).
-   * - Si no, se crea el borrador directo con precio «bajo consulta»: el precio del proveedor nunca pasa a la web.
-   * - Idempotente: una oferta ya enviada (misma URL de proveedor en `internal.supplierUrl`) no se duplica.
-   * - Nada de texto ni fotos del proveedor en los campos públicos: la descripción y las imágenes las pone una persona.
+   * - Si no, se crea el borrador directo con todos los datos de la oferta (ver `offerToWebDraft`): descripción, especificaciones,
+   *   variantes, imágenes (copiadas a la biblioteca de medios) y precio de venta = coste × (1 + margen) solo si el coste es fiable.
+   *   El coste del proveedor va a `internal.purchaseCost` (nunca público).
+   * - Idempotente: una oferta ya enviada (misma URL de proveedor en `internal.supplierUrl`) no se duplica. Si su borrador sigue
+   *   sin tocar (revisión 1, nunca editado ni publicado) se COMPLETA con los datos nuevos; si una persona ya lo editó, no se pisa.
    */
-  async sendOffersToProducts(offerIds: string[], input: { categoryId: string; familyId?: string | null }, actor: string): Promise<OfferSendResult[]> {
+  async sendOffersToProducts(offerIds: string[], input: { categoryId: string; familyId?: string | null; marginPct?: number; assumeUnit?: string | null }, actor: string): Promise<OfferSendResult[]> {
     if (!input.categoryId) throw validation("Elige la categoría web de los productos.");
+    const marginPct = input.marginPct ?? DEFAULT_MARGIN_PCT;
+    if (marginToBasisPoints(marginPct) === null) throw validation("Margen no válido (entre 0 y 500 %).");
+    const assumeUnit = input.assumeUnit ? webPriceUnit(input.assumeUnit) : null;
+    if (input.assumeUnit && !assumeUnit) throw validation("Unidad de precio no válida.");
     const ids = [...new Set(offerIds)].slice(0, MAX_OFFERS_PER_SEND);
     if (ids.length === 0) throw validation("Selecciona al menos un producto.");
+    const fetchers = new Map<string, ImageFetcher>();
     const results: OfferSendResult[] = [];
     for (const id of ids) {
       const offer = await this.products.get(id);
       if (!offer) {
-        results.push({ offerId: id, name: id, outcome: "error", productId: null, message: "Producto no encontrado" });
+        results.push({ offerId: id, name: id, outcome: "error", productId: null, message: "Producto no encontrado", priced: false, imagesSaved: 0, imagesFailed: 0 });
         continue;
       }
+      const base = { offerId: id, name: offer.data.name, priced: false, imagesSaved: 0, imagesFailed: 0 };
       try {
         const material = offer.canonicalMaterialId ? await this.materials.get(offer.canonicalMaterialId) : null;
         if (material?.status === "approved") {
           const r = await this.createWebDraft(material.id, input, actor);
-          results.push({ offerId: id, name: offer.data.name, outcome: r.existing ? "existing" : "created", productId: r.productId, message: null });
+          results.push({ ...base, outcome: r.existing ? "existing" : "created", productId: r.productId, message: null });
           continue;
         }
         const existing = (await this.drafts.findDrafts("products", (d) => d.internal?.supplierUrl === offer.data.url))[0];
-        if (existing) {
-          results.push({ offerId: id, name: offer.data.name, outcome: "existing", productId: existing.id, message: null });
+        const untouched = existing && existing.status === "draft" && existing.revision === 1;
+        if (existing && !untouched) {
+          results.push({ ...base, outcome: "existing", productId: existing.id, message: null });
           continue;
         }
+
         const supplier = await this.suppliers.get(offer.supplierId);
-        const ref = offer.data.originalReference ?? offer.externalId;
+        const fields = offerToWebDraft(offer, { supplierName: supplier?.name ?? offer.data.supplier.name, woSku: material?.woSku ?? null, marginPct, assumeUnit });
+        const media = await this.importImages(offer, supplier, fields.imageUrls, fetchers, actor);
+        const content = {
+          name: fields.name,
+          description: fields.description,
+          specs: fields.specs,
+          variants: fields.variants,
+          price: fields.price,
+          heroImageId: media.ids[0] ?? null,
+          galleryIds: media.ids.slice(1),
+          internal: fields.internal,
+        };
+        const common = { ...base, priced: fields.price.kind === "exact", imagesSaved: media.ids.length, imagesFailed: media.failed };
+
+        if (existing) {
+          await this.drafts.saveDraft("products", existing.id, { ...existing.draft, ...content }, existing.revision, actor);
+          await this.log(actor, "offer.webdraft.update", offer.id, existing.id);
+          results.push({ ...common, outcome: "updated", productId: existing.id, message: null });
+          continue;
+        }
+
         const nameSlug = slugify(offer.data.name) || "producto";
-        const refSlug = slugify(ref);
+        const refSlug = slugify(fields.internal.supplierRef);
         const slugs = [nameSlug, `${nameSlug}-${refSlug}`.slice(0, 80), `${nameSlug}-${refSlug}-2`.slice(0, 80), `${nameSlug}-${refSlug}-3`.slice(0, 80)];
         let created: { id: string; status: string } | null = null;
         for (let i = 0; i < slugs.length && !created; i++) {
           try {
-            created = await this.drafts.create(
-              "products",
-              {
-                slug: slugs[i],
-                name: offer.data.name.slice(0, 100),
-                categoryId: input.categoryId,
-                familyId: input.familyId ?? null,
-                price: { kind: "on_request" },
-                internal: {
-                  internalCode: material?.woSku ?? "",
-                  supplierName: supplier?.name ?? offer.data.supplier.name,
-                  supplierRef: ref,
-                  supplierUrl: offer.data.url,
-                  purchaseCost: null,
-                  marginPct: null,
-                  privateNotes: "Borrador enviado desde Compras (catálogo de proveedores). Falta: descripción, fotos autorizadas y precio de venta antes de publicar.",
-                  internalReviewStatus: "pending",
-                  selectedForWeb: false,
-                },
-              },
-              actor,
-            );
+            created = await this.drafts.create("products", { slug: slugs[i], categoryId: input.categoryId, familyId: input.familyId ?? null, ...content }, actor);
           } catch (e) {
             if (!(isAppError(e) && e.code === "conflict") || i === slugs.length - 1) throw e;
           }
         }
         await this.log(actor, "offer.webdraft.create", offer.id, created!.id);
-        results.push({ offerId: id, name: offer.data.name, outcome: "created", productId: created!.id, message: null });
+        results.push({ ...common, outcome: "created", productId: created!.id, message: null });
       } catch (e) {
         if (!isAppError(e)) throw e;
-        results.push({ offerId: id, name: offer.data.name, outcome: "error", productId: null, message: e.message });
+        results.push({ ...base, outcome: "error", productId: null, message: e.message });
       }
     }
     return results;
+  }
+
+  /** Copia las imágenes de la oferta a la biblioteca de medios. Un fallo en una imagen no impide crear el borrador. */
+  private async importImages(offer: SupplierProduct, supplier: Supplier | null, urls: string[], fetchers: Map<string, ImageFetcher>, actor: string): Promise<{ ids: string[]; failed: number }> {
+    const out = { ids: [] as string[], failed: 0 };
+    if (!this.images || urls.length === 0 || !supplier) return out;
+    let fetcher = fetchers.get(supplier.id);
+    if (!fetcher) {
+      fetcher = this.images.fetcherFor([...supplier.allowedHosts, ...supplier.imageHosts]);
+      fetchers.set(supplier.id, fetcher);
+    }
+    for (const url of urls) {
+      try {
+        const img = await fetcher.getImage(url);
+        const alt = offer.data.images.find((i) => i.url === url)?.alt ?? offer.data.name;
+        const asset = await this.images.media.upload({ bytes: img.bytes, originalName: decodeURIComponent(new URL(img.url).pathname.split("/").pop() || "imagen"), alt: alt.slice(0, 200) }, actor);
+        out.ids.push(asset.id);
+      } catch {
+        out.failed++;
+      }
+    }
+    return out;
   }
 
   /* ───────────── Nivel 2 → Mi Taller: líneas de presupuesto ───────────── */
