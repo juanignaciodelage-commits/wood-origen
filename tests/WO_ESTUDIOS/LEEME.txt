@@ -1,0 +1,13 @@
+WOOD ORIGEN / ESTUDIOS COMERCIALES
+
+1. Descomprimir el ZIP externo. Colocar WO_ESTUDIOS dentro de tests (o en la raiz del proyecto).
+2. Desde la raiz wood-origen, ejecutar:
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\tests\WO_ESTUDIOS\INSTALAR.ps1"
+3. npm.cmd run typecheck
+4. Abrir http://localhost:3000/categorias/tarimas ; /revestimientos ; /vallas ; /celosias ; /cerramientos
+
+El payload interno es ZIP a proposito: no descomprimirlo manualmente dentro del proyecto; evita que TypeScript compile copias del codigo. El instalador lo extrae a TEMP.
+Integra los estudios en MasterCategory (tambien rutas de familias) sin modificar las categorias no incluidas. El instalador conserva la version anterior. Sustituye las paginas directas vallas/celosias/cerramientos/revestimientos si existen. Conserva rutas y catalogo publicado, filtros originales, ficha de producto original y API de solicitudes. No altera Prisma, Mi Taller, package.json, tsconfig.json ni la base de datos. No hace commits ni despliegues.
+Las fotos de portada y las tarjetas de tipos son recortes de los disenos conceptuales existentes de WOOD ORIGEN; no son obras realizadas. En fichas de materiales se usan fotos del catalogo si estan publicadas. Si no existen, se muestra un esquema identificado, no una textura que pretenda representar la especie. No hay precios inventados. Las alturas y acabados de los cerramientos son opciones de proyecto a confirmar; los calculos son geometricos, no estructurales. Las solicitudes sin un producto habilitado se envian por el formulario de contacto con la configuracion en el mensaje. La muestra exige variante publicada.
+Verificacion: sintaxis TSX comprobada con TypeScript transpileModule; no equivale a typecheck completo. No se pudo ejecutar Next.js ni PowerShell en el entorno de preparacion. Verificar en el equipo antes de publicar; no se ha enviado ninguna solicitud real.
+Para restaurar, usar RESTAURAR.ps1 con -Backup y la ruta que imprime INSTALAR.ps1. Ejemplo: powershell -NoProfile -ExecutionPolicy Bypass -File ".\tests\WO_ESTUDIOS\RESTAURAR.ps1" -Backup ".\.wo-backups\estudios-..."

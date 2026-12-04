@@ -4,28 +4,28 @@
  * los componentes consumen la capa semántica (semantic.css) y la de componentes (components.css).
  */
 :root {
-  /* Paleta */
-  --p-cream-50: #fdfcf7;
-  --p-cream-100: #faf8f1;
-  --p-cream-200: #f6f3e8;
-  --p-sand-100: #efe9db;
-  --p-sand-200: #e4dccb;
-  --p-sand-300: #cfc4ad;
-  --p-forest-50: #eef2e3;
-  --p-forest-100: #dfe8cc;
-  --p-forest-500: #5a7430;
-  --p-forest-600: #4a6228;
-  --p-forest-700: #3b501f;
-  --p-forest-900: #2a3516;
-  --p-wood-500: #b27a3a;
-  --p-wood-700: #7a4a22;
-  --p-bark-900: #2a1f14;
-  --p-bark-700: #4a3d30;
-  --p-bark-500: #6f6355;
-  --p-red-600: #b3261e;
+  /* Paleta — Identidad WOOD ORIGEN */
+  --p-cream-50: #fdfcf9;
+  --p-cream-100: #faf6ee;
+  --p-cream-200: #f5f1e9;
+  --p-sand-100: #ede8db;
+  --p-sand-200: #dfc9b2;
+  --p-sand-300: #d9bc99;
+  --p-forest-50: #f0ede8;
+  --p-forest-100: #e4dcd1;
+  --p-forest-500: #414125;
+  --p-forest-600: #3a3a1f;
+  --p-forest-700: #2d2d16;
+  --p-forest-900: #1e1e0d;
+  --p-wood-500: #d9bc99;
+  --p-wood-700: #b89968;
+  --p-bark-900: #414125;
+  --p-bark-700: #666650;
+  --p-bark-500: #8a8575;
+  --p-red-600: #c85a54;
   --p-red-50: #fbeceb;
-  --p-amber-600: #9a6a00;
-  --p-amber-50: #fff4d6;
+  --p-amber-600: #c99437;
+  --p-amber-50: #fff9f0;
   --p-white: #ffffff;
   --p-slate-50: #f4f5f7;
   --p-slate-100: #e8eaee;
@@ -51,9 +51,9 @@
   --radius-pill: 999px;
 
   /* Sombras */
-  --shadow-sm: 0 1px 2px rgb(42 31 20 / 6%);
-  --shadow-md: 0 4px 16px rgb(42 31 20 / 8%);
-  --shadow-lg: 0 14px 40px rgb(42 31 20 / 14%);
+  --shadow-sm: 0 1px 2px rgb(65 65 37 / 6%);
+  --shadow-md: 0 4px 16px rgb(65 65 37 / 8%);
+  --shadow-lg: 0 14px 40px rgb(65 65 37 / 14%);
 
   /* Tipografía */
   --font-size-xs: 0.75rem;

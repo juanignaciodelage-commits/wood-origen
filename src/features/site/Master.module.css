@@ -1,7 +1,7 @@
 .shell{max-width:1440px;margin:auto;padding:0 clamp(20px,4vw,64px)}
 .section{padding-block:clamp(48px,6vw,88px)}
 .hero{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);align-items:stretch;min-height:480px;background:linear-gradient(135deg, var(--color-surface) 0%, #f9f6f0 100%);border:0;border-radius:0;overflow:hidden;box-shadow:0 12px 32px rgba(65,65,37,0.08)}
-.heroCopy{padding:clamp(32px,5vw,72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
+.heroCopy{padding:clamp(32px,5vw,72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;width:100%;position:relative;z-index:10}
 .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--color-brand);text-rendering:optimizeLegibility}
 .hero h1{font-size:clamp(40px,4.5vw,72px);line-height:1.08;max-width:16ch;font-weight:700;color:var(--color-text)}.hero p{max-width:52ch;color:var(--color-text-muted);font-size:clamp(15px,1.1vw,16px);line-height:1.72}
 .heroMedia{position:relative;min-height:400px;overflow:hidden;background:linear-gradient(135deg, #2a2a1e 0%, #1a1a14 100%)}

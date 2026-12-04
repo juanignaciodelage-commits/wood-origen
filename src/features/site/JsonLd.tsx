@@ -9,8 +9,8 @@ export function OrganizationJsonLd({ company }: { company: PublicCompany }) {
     name: company.name,
     description: company.description || undefined,
     url: SITE_URL,
-    email: company.email || undefined,
-    telephone: company.phone || undefined,
+    email: company.email && !company.email.endsWith(".example") ? company.email : undefined,
+    telephone: company.phone && !/600\s*000\s*000/.test(company.phone) ? company.phone : undefined,
     address: company.address ? { "@type": "PostalAddress", streetAddress: company.address } : undefined,
     areaServed: company.serviceAreas.map((a) => a.name),
   };

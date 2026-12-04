@@ -1,0 +1,66 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf6ee;
+  z-index: 9999;
+  animation: fadeOut 0.6s ease-out 4.2s forwards;
+}
+
+.video {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: contain;
+  aspect-ratio: 1;
+}
+
+.skipButton {
+  position: absolute;
+  bottom: 32px;
+  right: 32px;
+  background: rgba(65, 65, 37, 0.1);
+  color: #414125;
+  border: 1px solid rgba(65, 65, 37, 0.2);
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.skipButton:hover {
+  background: rgba(65, 65, 37, 0.15);
+  border-color: rgba(65, 65, 37, 0.3);
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .skipButton {
+    bottom: 16px;
+    right: 16px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none;
+  }
+}

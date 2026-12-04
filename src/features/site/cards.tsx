@@ -10,9 +10,9 @@ import styles from "./cards.module.css";
 
 export function ProductCard({ product }: { product: PublicProductSummary }) {
   return (
-    <Card href={`/productos/${product.slug}`}>
+    <Card href={`/productos/${product.slug}`} className={styles.productCard} mediaRatio="4 / 3">
       <Card.Media>
-        <Media image={product.image} label={product.name} />
+        {product.image ? <Media image={product.image} label={product.name} /> : <div className={styles.missing}>Imagen pendiente<br/><small>Consultar material</small></div>}
       </Card.Media>
       <Card.Body>
         <div className={styles.titleRow}>

@@ -1,0 +1,2009 @@
+{
+  "formato": "wood-origen.pack-catalogo.v1",
+  "origen": "WOOD_ORIGEN_Catalogo_Maestro.xlsm",
+  "imagenes": "Conceptuales, no producto exacto",
+  "fichas": [
+    {
+      "codigo": "FC-CN-ADHESIVO",
+      "nombre": "Sellador adhesivo de poliuretano",
+      "categoria": "cat_accesorios",
+      "familia": null,
+      "id_existente_propuesto": null,
+      "imagen": "fc-cn-adhesivo-01-conceptual.webp",
+      "alt": "Imagen conceptual de Sellador adhesivo de poliuretano; aspecto y color orientativos.",
+      "descripcion_corta": "Un complemento para juntas y encuentros que requieren sellado.",
+      "descripcion": "Una solución de sellado para encuentros y remates del proyecto. La elección depende del soporte, la exposición y las instrucciones del fabricante. Confirma la compatibilidad antes de aplicar. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "sellador-adhesivo-de-poliuretano",
+        "name": "Sellador adhesivo de poliuretano",
+        "tagline": "Un complemento para juntas y encuentros que requieren sellado.",
+        "description": "Una solución de sellado para encuentros y remates del proyecto. La elección depende del soporte, la exposición y las instrucciones del fabricante. Confirma la compatibilidad antes de aplicar. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_accesorios",
+        "familyId": null,
+        "variants": [
+          {
+            "id": "wo_cn_0001",
+            "name": "Sellador adhesivo de poliuretano · 300 ml · Sikaflex 11 FC Purform · gris",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "CN-0001"
+              },
+              {
+                "label": "Material",
+                "value": "Sellador adhesivo de poliuretano"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "300 ml"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Sikaflex 11 FC Purform · gris"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply"
+        ],
+        "internal": {
+          "internalCode": "FC-CN-ADHESIVO",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Sellador adhesivo de poliuretano | Wood Origen",
+          "description": "Un complemento para juntas y encuentros que requieren sellado."
+        }
+      }
+    },
+    {
+      "codigo": "FC-ME-GL-ABETO",
+      "nombre": "Viga laminada de abeto",
+      "categoria": "cat_estructural",
+      "familia": "fam_estructural_laminada",
+      "id_existente_propuesto": "prd_viga",
+      "imagen": "fc-me-gl-abeto-01-conceptual.webp",
+      "alt": "Imagen conceptual de Viga laminada de abeto; aspecto y color orientativos.",
+      "descripcion_corta": "Madera laminada para diseñar estructuras con precisión.",
+      "descripcion": "La viga laminada permite plantear estructuras de madera con una estética limpia. El catálogo registra referencias GL24h de distintas secciones. El dimensionado, las uniones y la protección frente a la intemperie se deben definir para cada proyecto. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "viga-laminada-de-abeto",
+        "name": "Viga laminada de abeto",
+        "tagline": "Madera laminada para diseñar estructuras con precisión.",
+        "description": "La viga laminada permite plantear estructuras de madera con una estética limpia. El catálogo registra referencias GL24h de distintas secciones. El dimensionado, las uniones y la protección frente a la intemperie se deben definir para cada proyecto. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_estructural",
+        "familyId": "fam_estructural_laminada",
+        "variants": [
+          {
+            "id": "wo_ob_10894975",
+            "name": "Viga laminada de abeto · 100 × 200 × 6000 mm · Viga de abeto laminado GL24h sin ",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "OB-10894975"
+              },
+              {
+                "label": "Material",
+                "value": "Viga laminada de abeto"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "100 × 200 × 6000 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Viga de abeto laminado GL24h sin tratamiento · sin tratamiento"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_ob_10463110",
+            "name": "Viga laminada de abeto · 140 × 140 × 6000 mm · Viga de abeto laminado GL24h vist",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "OB-10463110"
+              },
+              {
+                "label": "Material",
+                "value": "Viga laminada de abeto"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "140 × 140 × 6000 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Viga de abeto laminado GL24h vista"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_ob_10895101",
+            "name": "Viga laminada de abeto · 200 × 200 × 6000 mm · Viga de abeto laminado GL24h vist",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "OB-10895101"
+              },
+              {
+                "label": "Material",
+                "value": "Viga laminada de abeto"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "200 × 200 × 6000 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Viga de abeto laminado GL24h vista"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply"
+        ],
+        "internal": {
+          "internalCode": "FC-ME-GL-ABETO",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Viga laminada de abeto | Wood Origen",
+          "description": "Madera laminada para diseñar estructuras con precisión."
+        }
+      }
+    },
+    {
+      "codigo": "FC-ME-RASTRELES",
+      "nombre": "Rastreles y perfiles de subestructura",
+      "categoria": "cat_estructural",
+      "familia": "fam_estructural_listones",
+      "id_existente_propuesto": null,
+      "imagen": "fc-me-rastreles-01-conceptual.webp",
+      "alt": "Imagen conceptual de Rastreles y perfiles de subestructura; aspecto y color orientativos.",
+      "descripcion_corta": "La base de una instalación bien resuelta.",
+      "descripcion": "Explora perfiles de subestructura en madera y composite. El soporte, la ventilación y la separación entre rastreles se determinan en función del pavimento y del sistema de fijación. Las referencias de esta familia no son intercambiables sin comprobar compatibilidad. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "rastreles-y-perfiles-de-subestructura",
+        "name": "Rastreles y perfiles de subestructura",
+        "tagline": "La base de una instalación bien resuelta.",
+        "description": "Explora perfiles de subestructura en madera y composite. El soporte, la ventilación y la separación entre rastreles se determinan en función del pavimento y del sistema de fijación. Las referencias de esta familia no son intercambiables sin comprobar compatibilidad. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_estructural",
+        "familyId": "fam_estructural_listones",
+        "variants": [
+          {
+            "id": "wo_gab_152930",
+            "name": "Rastrel composite · 30 × 40 × 2200 mm · Consultar ficha",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-152930"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel composite"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "30 × 40 × 2200 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Consultar ficha"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_152935",
+            "name": "Rastrel composite · 30 × 40 × 2200 mm · Consultar ficha",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-152935"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel composite"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "30 × 40 × 2200 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Consultar ficha"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_pram_cap_004",
+            "name": "Rastrel composite · 30 × 50 × 2200 mm · WPC negro · Negro",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "PRAM-CAP-004"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel composite"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "30 × 50 × 2200 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "WPC negro · Negro"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_vlm_0218",
+            "name": "Rastrel composite · 40 × 60 mm · Tecnológico",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "VLM-0218"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel composite"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "40 × 60 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Tecnológico"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_148163",
+            "name": "Rastrel de madera tropical · 21 × 50 mm · 4 cantos vivos; mecanizado 2 caras",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-148163"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel de madera tropical"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "21 × 50 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "4 cantos vivos; mecanizado 2 caras"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_148166",
+            "name": "Rastrel de madera tropical · 25 × 50 mm · 4 cantos vivos; mecanizado 2 caras",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-148166"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel de madera tropical"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "25 × 50 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "4 cantos vivos; mecanizado 2 caras"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_23372",
+            "name": "Rastrel de madera tropical · 28 × 40 mm · 4 cantos vivos; mecanizado 2 caras",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-23372"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel de madera tropical"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "28 × 40 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "4 cantos vivos; mecanizado 2 caras"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_148173",
+            "name": "Rastrel de madera tropical · 30 × 40 mm · 4 cantos vivos; mecanizado 2 caras",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-148173"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel de madera tropical"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "30 × 40 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "4 cantos vivos; mecanizado 2 caras"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_148184",
+            "name": "Rastrel de madera tropical · 35 × 40 mm · 4 cantos vivos; mecanizado 2 caras",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-148184"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel de madera tropical"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "35 × 40 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "4 cantos vivos; mecanizado 2 caras"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_ob_003",
+            "name": "Rastrel de pino · 40 × 60 mm · 3 m · autoclave",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "OB-003"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel de pino"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "40 × 60 mm · 3 m"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "autoclave"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_me_0001",
+            "name": "Rastrel de pino · 40 × 60 × 2500 mm · Tratado · Clase de uso III",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "ME-0001"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel de pino"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "40 × 60 × 2500 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Tratado · Clase de uso III"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_155825",
+            "name": "Rastrel de pino flandes · 25 × 50 mm · Autoclave clase IV",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-155825"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel de pino flandes"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "25 × 50 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Autoclave clase IV"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_155792",
+            "name": "Rastrel de pino flandes · 30 × 50 mm · Autoclave clase IV",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-155792"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel de pino flandes"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "30 × 50 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Autoclave clase IV"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_155790",
+            "name": "Rastrel de pino flandes · 46 × 46 mm · Autoclave clase IV",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-155790"
+              },
+              {
+                "label": "Material",
+                "value": "Rastrel de pino flandes"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "46 × 46 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Autoclave clase IV"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply"
+        ],
+        "internal": {
+          "internalCode": "FC-ME-RASTRELES",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Rastreles y perfiles de subestructura | Wood Origen",
+          "description": "La base de una instalación bien resuelta."
+        }
+      }
+    },
+    {
+      "codigo": "FC-MT-ACEITE",
+      "nombre": "Aceite de teca",
+      "categoria": "cat_proteccion",
+      "familia": "fam_proteccion_aceites",
+      "id_existente_propuesto": null,
+      "imagen": "fc-mt-aceite-01-conceptual.webp",
+      "alt": "Imagen conceptual de Aceite de teca; aspecto y color orientativos.",
+      "descripcion_corta": "Cuidado de la madera con un acabado de aspecto natural.",
+      "descripcion": "Una opción para el mantenimiento de superficies compatibles. El catálogo incluye dos formatos. Antes de aplicar, comprueba el acabado existente, la preparación de la superficie y las indicaciones del fabricante. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "aceite-de-teca",
+        "name": "Aceite de teca",
+        "tagline": "Cuidado de la madera con un acabado de aspecto natural.",
+        "description": "Una opción para el mantenimiento de superficies compatibles. El catálogo incluye dos formatos. Antes de aplicar, comprueba el acabado existente, la preparación de la superficie y las indicaciones del fabricante. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_proteccion",
+        "familyId": "fam_proteccion_aceites",
+        "variants": [
+          {
+            "id": "wo_mt_0002",
+            "name": "Aceite de teca · 4 L · Promade · teca",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "MT-0002"
+              },
+              {
+                "label": "Material",
+                "value": "Aceite de teca"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "4 L"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Promade · teca"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_mt_0001",
+            "name": "Aceite de teca · 750 ml · Promade · teca",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "MT-0001"
+              },
+              {
+                "label": "Material",
+                "value": "Aceite de teca"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "750 ml"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Promade · teca"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply"
+        ],
+        "internal": {
+          "internalCode": "FC-MT-ACEITE",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Aceite de teca | Wood Origen",
+          "description": "Cuidado de la madera con un acabado de aspecto natural."
+        }
+      }
+    },
+    {
+      "codigo": "FC-MT-LASUR",
+      "nombre": "Lasur acrílico exterior",
+      "categoria": "cat_proteccion",
+      "familia": "fam_proteccion_lasures",
+      "id_existente_propuesto": null,
+      "imagen": "fc-mt-lasur-01-conceptual.webp",
+      "alt": "Imagen conceptual de Lasur acrílico exterior; aspecto y color orientativos.",
+      "descripcion_corta": "Acabado protector para superficies de madera exterior compatibles.",
+      "descripcion": "El lasur permite tratar y renovar superficies siguiendo el sistema indicado por el fabricante. La referencia registrada es mate e incolora. Confirma el rendimiento y la compatibilidad con el tratamiento previo. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "lasur-acrilico-exterior",
+        "name": "Lasur acrílico exterior",
+        "tagline": "Acabado protector para superficies de madera exterior compatibles.",
+        "description": "El lasur permite tratar y renovar superficies siguiendo el sistema indicado por el fabricante. La referencia registrada es mate e incolora. Confirma el rendimiento y la compatibilidad con el tratamiento previo. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_proteccion",
+        "familyId": "fam_proteccion_lasures",
+        "variants": [
+          {
+            "id": "wo_mt_0003",
+            "name": "Lasur acrílico exterior · 4 L · Xylazel · mate · incoloro",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "MT-0003"
+              },
+              {
+                "label": "Material",
+                "value": "Lasur acrílico exterior"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "4 L"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Xylazel · mate · incoloro"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply"
+        ],
+        "internal": {
+          "internalCode": "FC-MT-LASUR",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Lasur acrílico exterior | Wood Origen",
+          "description": "Acabado protector para superficies de madera exterior compatibles."
+        }
+      }
+    },
+    {
+      "codigo": "FC-PG-POLICARB",
+      "nombre": "Policarbonato celular",
+      "categoria": "cat_accesorios",
+      "familia": "fam_accesorios_cubiertas",
+      "id_existente_propuesto": null,
+      "imagen": "fc-pg-policarb-01-conceptual.webp",
+      "alt": "Imagen conceptual de Policarbonato celular; aspecto y color orientativos.",
+      "descripcion_corta": "Una opción de cubierta translúcida para estudiar en tu proyecto.",
+      "descripcion": "Las placas celulares ofrecen una alternativa para plantear cubiertas ligeras con entrada de luz. El espesor, los perfiles, la pendiente y las fijaciones deben comprobarse con la documentación del sistema y las condiciones del emplazamiento. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "policarbonato-celular",
+        "name": "Policarbonato celular",
+        "tagline": "Una opción de cubierta translúcida para estudiar en tu proyecto.",
+        "description": "Las placas celulares ofrecen una alternativa para plantear cubiertas ligeras con entrada de luz. El espesor, los perfiles, la pendiente y las fijaciones deben comprobarse con la documentación del sistema y las condiciones del emplazamiento. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_accesorios",
+        "familyId": "fam_accesorios_cubiertas",
+        "variants": [
+          {
+            "id": "wo_ob_25036252",
+            "name": "Placa de policarbonato celular · 2000 × 980 × 10 mm · Consultar ficha",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "OB-25036252"
+              },
+              {
+                "label": "Material",
+                "value": "Placa de policarbonato celular"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "2000 × 980 × 10 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Consultar ficha"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_ob_25036250",
+            "name": "Placa de policarbonato celular · 2000 × 980 × 6 mm · Consultar ficha",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "OB-25036250"
+              },
+              {
+                "label": "Material",
+                "value": "Placa de policarbonato celular"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "2000 × 980 × 6 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Consultar ficha"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_ob_25036256",
+            "name": "Placa de policarbonato celular · 3000 × 980 × 16 mm · Consultar ficha",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "OB-25036256"
+              },
+              {
+                "label": "Material",
+                "value": "Placa de policarbonato celular"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "3000 × 980 × 16 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Consultar ficha"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply"
+        ],
+        "internal": {
+          "internalCode": "FC-PG-POLICARB",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Policarbonato celular | Wood Origen",
+          "description": "Una opción de cubierta translúcida para estudiar en tu proyecto."
+        }
+      }
+    },
+    {
+      "codigo": "FC-RV-INT-ACUSTICO",
+      "nombre": "Panel listonado acústico acabado roble",
+      "categoria": "cat_revestimientos",
+      "familia": null,
+      "id_existente_propuesto": null,
+      "imagen": "fc-rv-int-acustico-01-conceptual.webp",
+      "alt": "Imagen conceptual de Panel listonado acústico acabado roble; aspecto y color orientativos.",
+      "descripcion_corta": "Textura lineal y aspecto de roble para interiores.",
+      "descripcion": "Un panel decorativo de melamina acabado roble para aportar ritmo a paredes interiores. La prestación acústica debe verificarse en la ficha del fabricante; no se atribuyen valores de absorción sin documentación. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "panel-listonado-acustico-acabado-roble",
+        "name": "Panel listonado acústico acabado roble",
+        "tagline": "Textura lineal y aspecto de roble para interiores.",
+        "description": "Un panel decorativo de melamina acabado roble para aportar ritmo a paredes interiores. La prestación acústica debe verificarse en la ficha del fabricante; no se atribuyen valores de absorción sin documentación. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_revestimientos",
+        "familyId": null,
+        "variants": [
+          {
+            "id": "wo_ob_25037801",
+            "name": "Panel acústico listonado melamina roble · 2600 × 572 × 15 mm · Consultar ficha",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "OB-25037801"
+              },
+              {
+                "label": "Material",
+                "value": "Panel acústico listonado melamina roble"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "2600 × 572 × 15 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Consultar ficha"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply",
+          "supply_install"
+        ],
+        "internal": {
+          "internalCode": "FC-RV-INT-ACUSTICO",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Panel listonado acústico acabado roble | Wood Origen",
+          "description": "Textura lineal y aspecto de roble para interiores."
+        }
+      }
+    },
+    {
+      "codigo": "FC-RV-INT-PARED",
+      "nombre": "Panel decorativo interior acabado roble",
+      "categoria": "cat_revestimientos",
+      "familia": null,
+      "id_existente_propuesto": null,
+      "imagen": "fc-rv-int-pared-01-conceptual.webp",
+      "alt": "Imagen conceptual de Panel decorativo interior acabado roble; aspecto y color orientativos.",
+      "descripcion_corta": "Superficies listonadas para renovar paredes interiores.",
+      "descripcion": "Una familia de paneles decorativos de aspecto roble. Las referencias incluyen soluciones de MDF con lámina decorativa y sistemas listonados. Comprueba el soporte, las dimensiones y la instalación de cada modelo; no se ofrecen como revestimiento exterior. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "panel-decorativo-interior-acabado-roble",
+        "name": "Panel decorativo interior acabado roble",
+        "tagline": "Superficies listonadas para renovar paredes interiores.",
+        "description": "Una familia de paneles decorativos de aspecto roble. Las referencias incluyen soluciones de MDF con lámina decorativa y sistemas listonados. Comprueba el soporte, las dimensiones y la instalación de cada modelo; no se ofrecen como revestimiento exterior. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_revestimientos",
+        "familyId": null,
+        "variants": [
+          {
+            "id": "wo_pram_latt_pepper",
+            "name": "Panel decorativo MDF acabado roble Pepper Oak · 2770 × 287 × 20 mm · MDF con lám",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "PRAM-LATT-PEPPER"
+              },
+              {
+                "label": "Material",
+                "value": "Panel decorativo MDF acabado roble Pepper Oak"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "2770 × 287 × 20 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "MDF con lámina decorativa"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_ob_25073435",
+            "name": "Panel listonado acabado roble · 2500 × 600 × 18 mm · MDF foliado vinílico y base",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "OB-25073435"
+              },
+              {
+                "label": "Material",
+                "value": "Panel listonado acabado roble"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "2500 × 600 × 18 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "MDF foliado vinílico y base poliéster"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply",
+          "supply_install"
+        ],
+        "internal": {
+          "internalCode": "FC-RV-INT-PARED",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Panel decorativo interior acabado roble | Wood Origen",
+          "description": "Superficies listonadas para renovar paredes interiores."
+        }
+      }
+    },
+    {
+      "codigo": "FC-TB-OSB",
+      "nombre": "Tablero OSB/3",
+      "categoria": "cat_estructural",
+      "familia": null,
+      "id_existente_propuesto": null,
+      "imagen": "fc-tb-osb-01-conceptual.webp",
+      "alt": "Imagen conceptual de Tablero OSB/3; aspecto y color orientativos.",
+      "descripcion_corta": "Tablero de virutas orientadas para soluciones de carpintería.",
+      "descripcion": "El catálogo registra un tablero OSB/3 de 9 mm. La idoneidad para uso estructural, la exposición a humedad y las condiciones de montaje dependen de la ficha técnica y del diseño del proyecto. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "tablero-osb-3",
+        "name": "Tablero OSB/3",
+        "tagline": "Tablero de virutas orientadas para soluciones de carpintería.",
+        "description": "El catálogo registra un tablero OSB/3 de 9 mm. La idoneidad para uso estructural, la exposición a humedad y las condiciones de montaje dependen de la ficha técnica y del diseño del proyecto. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_estructural",
+        "familyId": null,
+        "variants": [
+          {
+            "id": "wo_tb_0001",
+            "name": "Tablero OSB/3 · 9 × 1250 × 2500 mm · Uso mobiliario según ficha comercial",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "TB-0001"
+              },
+              {
+                "label": "Material",
+                "value": "Tablero OSB/3"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "9 × 1250 × 2500 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Uso mobiliario según ficha comercial"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply"
+        ],
+        "internal": {
+          "internalCode": "FC-TB-OSB",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Tablero OSB/3 | Wood Origen",
+          "description": "Tablero de virutas orientadas para soluciones de carpintería."
+        }
+      }
+    },
+    {
+      "codigo": "FC-TM-BAMBU",
+      "nombre": "Tarima de bambú exterior",
+      "categoria": "cat_tarimas",
+      "familia": "fam_tarimas_bamboo",
+      "id_existente_propuesto": "prd_bambu_tech",
+      "imagen": "fc-tm-bambu-01-conceptual.webp",
+      "alt": "Imagen conceptual de Tarima de bambú exterior; aspecto y color orientativos.",
+      "descripcion_corta": "Una superficie de aspecto cálido con acabados café y caramelo.",
+      "descripcion": "Explora las referencias de bambú del catálogo, con acabados preaceitados y sin aceitar. Las distintas gamas requieren comprobar el perfil, las fijaciones y el mantenimiento recomendado. El tono mostrado es una referencia visual, no una muestra física. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "tarima-de-bambu-exterior",
+        "name": "Tarima de bambú exterior",
+        "tagline": "Una superficie de aspecto cálido con acabados café y caramelo.",
+        "description": "Explora las referencias de bambú del catálogo, con acabados preaceitados y sin aceitar. Las distintas gamas requieren comprobar el perfil, las fijaciones y el mantenimiento recomendado. El tono mostrado es una referencia visual, no una muestra física. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_tarimas",
+        "familyId": "fam_tarimas_bamboo",
+        "variants": [
+          {
+            "id": "wo_gab_166100",
+            "name": "Tarima de bambú · 20 × 137 × 1850 mm · Café XTR preaceitada · Pre-aceitada",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-166100"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de bambú"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "20 × 137 × 1850 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Café XTR preaceitada · Pre-aceitada"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_166570",
+            "name": "Tarima de bambú · 20 × 137 × 1850 mm · Caramelo CTECH preaceitada · Liso / ranur",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-166570"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de bambú"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "20 × 137 × 1850 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Caramelo CTECH preaceitada · Liso / ranurado V"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_21809",
+            "name": "Tarima de bambú · 20 × 137 × 1850 mm · Caramelo CTECH sin aceitar · Sin aceitar",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-21809"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de bambú"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "20 × 137 × 1850 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Caramelo CTECH sin aceitar · Sin aceitar"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_166575",
+            "name": "Tarima de bambú · 20 × 137 × 3050 mm · Caramelo CTECH preaceitada · Liso / ranur",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-166575"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de bambú"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "20 × 137 × 3050 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Caramelo CTECH preaceitada · Liso / ranurado V"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply",
+          "supply_install"
+        ],
+        "internal": {
+          "internalCode": "FC-TM-BAMBU",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Tarima de bambú exterior | Wood Origen",
+          "description": "Una superficie de aspecto cálido con acabados café y caramelo."
+        }
+      }
+    },
+    {
+      "codigo": "FC-TM-DOUGLAS",
+      "nombre": "Tarima de Douglas",
+      "categoria": "cat_tarimas",
+      "familia": "fam_tarimas_naturales",
+      "id_existente_propuesto": null,
+      "imagen": "fc-tm-douglas-01-conceptual.webp",
+      "alt": "Imagen conceptual de Tarima de Douglas; aspecto y color orientativos.",
+      "descripcion_corta": "Madera de aspecto cálido y veta expresiva.",
+      "descripcion": "La tarima de Douglas aporta una estética natural a proyectos de madera. El maestro registra dos anchos con perfil liso abombado. Confirma el tratamiento, la clase de uso, los largos y el sistema de instalación para cada emplazamiento. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "tarima-de-douglas",
+        "name": "Tarima de Douglas",
+        "tagline": "Madera de aspecto cálido y veta expresiva.",
+        "description": "La tarima de Douglas aporta una estética natural a proyectos de madera. El maestro registra dos anchos con perfil liso abombado. Confirma el tratamiento, la clase de uso, los largos y el sistema de instalación para cada emplazamiento. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_tarimas",
+        "familyId": "fam_tarimas_naturales",
+        "variants": [
+          {
+            "id": "wo_vlm_0013",
+            "name": "Tarima de Douglas · 28 × 110 mm · lisa abombada",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "VLM-0013"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de Douglas"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "28 × 110 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "lisa abombada"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_vlm_0014",
+            "name": "Tarima de Douglas · 28 × 200 mm · lisa abombada",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "VLM-0014"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de Douglas"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "28 × 200 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "lisa abombada"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply",
+          "supply_install"
+        ],
+        "internal": {
+          "internalCode": "FC-TM-DOUGLAS",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Tarima de Douglas | Wood Origen",
+          "description": "Madera de aspecto cálido y veta expresiva."
+        }
+      }
+    },
+    {
+      "codigo": "FC-TM-GARAPA",
+      "nombre": "Tarima de grapia (equivalencia pendiente)",
+      "categoria": "cat_tarimas",
+      "familia": "fam_tarimas_naturales",
+      "id_existente_propuesto": null,
+      "imagen": "fc-tm-garapa-01-conceptual.webp",
+      "alt": "Imagen conceptual de Tarima de grapia (equivalencia pendiente); aspecto y color orientativos.",
+      "descripcion_corta": "Una opción de madera natural registrada como grapia.",
+      "descripcion": "El maestro identifica el material como grapia, aunque lo relaciona con el código comercial Garapa. Es necesario verificar la denominación y especie con el proveedor antes de publicar o vincularlo a una ficha existente. La imagen es orientativa y no certifica la especie. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": "Confirmar grapia/garapa antes de vincular o publicar.",
+      "producto": {
+        "slug": "tarima-de-grapia-equivalencia-pendiente",
+        "name": "Tarima de grapia (equivalencia pendiente)",
+        "tagline": "Una opción de madera natural registrada como grapia.",
+        "description": "El maestro identifica el material como grapia, aunque lo relaciona con el código comercial Garapa. Es necesario verificar la denominación y especie con el proveedor antes de publicar o vincularlo a una ficha existente. La imagen es orientativa y no certifica la especie. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_tarimas",
+        "familyId": "fam_tarimas_naturales",
+        "variants": [
+          {
+            "id": "wo_gab_149960",
+            "name": "Tarima de grapia · 20 × 100 mm · Perfil 10",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-149960"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de grapia"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "20 × 100 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Perfil 10"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply",
+          "supply_install"
+        ],
+        "internal": {
+          "internalCode": "FC-TM-GARAPA",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Tarima de grapia (equivalencia pendiente) | Wood Origen",
+          "description": "Una opción de madera natural registrada como grapia."
+        }
+      }
+    },
+    {
+      "codigo": "FC-TM-IPE",
+      "nombre": "Tarima de ipé",
+      "categoria": "cat_tarimas",
+      "familia": "fam_tarimas_naturales",
+      "id_existente_propuesto": "prd_ipe",
+      "imagen": "fc-tm-ipe-01-conceptual.webp",
+      "alt": "Imagen conceptual de Tarima de ipé; aspecto y color orientativos.",
+      "descripcion_corta": "Una madera de aspecto intenso para proyectos exteriores.",
+      "descripcion": "El maestro incluye una referencia de ipé crudo. Su elección debe considerar la exposición, el perfil, la fijación y el mantenimiento. Solicita asesoramiento para valorar la solución completa, desde la subestructura hasta los remates. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "tarima-de-ipe",
+        "name": "Tarima de ipé",
+        "tagline": "Una madera de aspecto intenso para proyectos exteriores.",
+        "description": "El maestro incluye una referencia de ipé crudo. Su elección debe considerar la exposición, el perfil, la fijación y el mantenimiento. Solicita asesoramiento para valorar la solución completa, desde la subestructura hasta los remates. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_tarimas",
+        "familyId": "fam_tarimas_naturales",
+        "variants": [
+          {
+            "id": "wo_pram_cap_002",
+            "name": "Tarima de ipé · 22 × 100 × 1500 mm · crudo, 4 testas · Crudo",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "PRAM-CAP-002"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de ipé"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "22 × 100 × 1500 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "crudo, 4 testas · Crudo"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply",
+          "supply_install"
+        ],
+        "internal": {
+          "internalCode": "FC-TM-IPE",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Tarima de ipé | Wood Origen",
+          "description": "Una madera de aspecto intenso para proyectos exteriores."
+        }
+      }
+    },
+    {
+      "codigo": "FC-TM-IROKO",
+      "nombre": "Tarima de iroko",
+      "categoria": "cat_tarimas",
+      "familia": "fam_tarimas_naturales",
+      "id_existente_propuesto": "prd_iroko",
+      "imagen": "fc-tm-iroko-01-conceptual.webp",
+      "alt": "Imagen conceptual de Tarima de iroko; aspecto y color orientativos.",
+      "descripcion_corta": "Madera de tonos cálidos y aspecto natural.",
+      "descripcion": "El catálogo registra tres espesores de tarima de iroko en perfiles distintos. Cada pieza puede presentar variación de tono y veta. La instalación y el tratamiento se definen según el perfil, el soporte y las condiciones del espacio. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "tarima-de-iroko",
+        "name": "Tarima de iroko",
+        "tagline": "Madera de tonos cálidos y aspecto natural.",
+        "description": "El catálogo registra tres espesores de tarima de iroko en perfiles distintos. Cada pieza puede presentar variación de tono y veta. La instalación y el tratamiento se definen según el perfil, el soporte y las condiciones del espacio. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_tarimas",
+        "familyId": "fam_tarimas_naturales",
+        "variants": [
+          {
+            "id": "wo_gab_149803",
+            "name": "Tarima de iroko · 20 × 140 mm · Perfil 13",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-149803"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de iroko"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "20 × 140 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Perfil 13"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_149802",
+            "name": "Tarima de iroko · 22 × 140 mm · Perfil 13",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-149802"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de iroko"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "22 × 140 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "Perfil 13"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_149802a",
+            "name": "Tarima de iroko · 26 × 140 mm · perfil 14",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-149802A"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de iroko"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "26 × 140 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "perfil 14"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply",
+          "supply_install"
+        ],
+        "internal": {
+          "internalCode": "FC-TM-IROKO",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Tarima de iroko | Wood Origen",
+          "description": "Madera de tonos cálidos y aspecto natural."
+        }
+      }
+    },
+    {
+      "codigo": "FC-TM-PINO",
+      "nombre": "Tarimas de pino",
+      "categoria": "cat_tarimas",
+      "familia": "fam_tarimas_naturales",
+      "id_existente_propuesto": "prd_pino",
+      "imagen": "fc-tm-pino-01-conceptual.webp",
+      "alt": "Imagen conceptual de Tarimas de pino; aspecto y color orientativos.",
+      "descripcion_corta": "Perfiles lisos, estriados y ranurados para explorar distintas soluciones.",
+      "descripcion": "El catálogo reúne diferentes perfiles de pino, incluidos artículos de pino Flandes con autoclave. No todas las referencias tienen el mismo tratamiento. Seleccionamos el perfil y la protección adecuados tras comprobar el uso previsto, la ficha y las condiciones de montaje. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "tarimas-de-pino",
+        "name": "Tarimas de pino",
+        "tagline": "Perfiles lisos, estriados y ranurados para explorar distintas soluciones.",
+        "description": "El catálogo reúne diferentes perfiles de pino, incluidos artículos de pino Flandes con autoclave. No todas las referencias tienen el mismo tratamiento. Seleccionamos el perfil y la protección adecuados tras comprobar el uso previsto, la ficha y las condiciones de montaje. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_tarimas",
+        "familyId": "fam_tarimas_naturales",
+        "variants": [
+          {
+            "id": "wo_vlm_0005",
+            "name": "Tarima de pino · 22 × 120 mm · estriada",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "VLM-0005"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "22 × 120 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "estriada"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_vlm_0006",
+            "name": "Tarima de pino · 27 × 145 mm · estriada",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "VLM-0006"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "27 × 145 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "estriada"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_vlm_0003",
+            "name": "Tarima de pino · 28 × 120 mm · lisa abombada",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "VLM-0003"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "28 × 120 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "lisa abombada"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_vlm_0008",
+            "name": "Tarima de pino · 28 × 145 mm · ranurada",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "VLM-0008"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "28 × 145 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "ranurada"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_vlm_0001",
+            "name": "Tarima de pino · 28 × 165 mm · lisa abombada / reverso ranurado",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "VLM-0001"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "28 × 165 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "lisa abombada / reverso ranurado"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_vlm_0009",
+            "name": "Tarima de pino · 28 × 165 mm · ranurada",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "VLM-0009"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "28 × 165 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "ranurada"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_149829",
+            "name": "Tarima de pino flandes · 21 × 92 mm · autoclave perfil 10–11 · Autoclave; perfil",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-149829"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino flandes"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "21 × 92 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "autoclave perfil 10–11 · Autoclave; perfil 10-11"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_155846",
+            "name": "Tarima de pino flandes · 22 × 115 mm · autoclave perfil francés · Autoclave; per",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-155846"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino flandes"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "22 × 115 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "autoclave perfil francés · Autoclave; perfil francés"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_149795",
+            "name": "Tarima de pino flandes · 26 × 115 mm · autoclave perfil 10–11 · Autoclave; perfi",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-149795"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino flandes"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "26 × 115 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "autoclave perfil 10–11 · Autoclave; perfil 10-11"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_155849",
+            "name": "Tarima de pino flandes · 34 × 135 mm · autoclave ranurada · Autoclave; 1 cara ra",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-155849"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino flandes"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "34 × 135 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "autoclave ranurada · Autoclave; 1 cara ranurada"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_155841",
+            "name": "Tarima de pino flandes · 45 × 195 mm · autoclave perfil francés · Autoclave; per",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-155841"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino flandes"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "45 × 195 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "autoclave perfil francés · Autoclave; perfil francés"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply",
+          "supply_install"
+        ],
+        "internal": {
+          "internalCode": "FC-TM-PINO",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Tarimas de pino | Wood Origen",
+          "description": "Perfiles lisos, estriados y ranurados para explorar distintas soluciones."
+        }
+      }
+    },
+    {
+      "codigo": "FC-TM-TERMO",
+      "nombre": "Tarimas de madera termotratada",
+      "categoria": "cat_tarimas",
+      "familia": "fam_tarimas_modificadas",
+      "id_existente_propuesto": "prd_pino_termo",
+      "imagen": "fc-tm-termo-01-conceptual.webp",
+      "alt": "Imagen conceptual de Tarimas de madera termotratada; aspecto y color orientativos.",
+      "descripcion_corta": "Madera modificada térmicamente, con una estética cálida.",
+      "descripcion": "Las referencias del maestro incluyen pino Flandes y abeto termotratados. El proceso, el perfil y las prestaciones pueden variar por especie y producto. Confirma dimensiones, fijación y mantenimiento antes de elegir. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "tarimas-de-madera-termotratada",
+        "name": "Tarimas de madera termotratada",
+        "tagline": "Madera modificada térmicamente, con una estética cálida.",
+        "description": "Las referencias del maestro incluyen pino Flandes y abeto termotratados. El proceso, el perfil y las prestaciones pueden variar por especie y producto. Confirma dimensiones, fijación y mantenimiento antes de elegir. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_tarimas",
+        "familyId": "fam_tarimas_modificadas",
+        "variants": [
+          {
+            "id": "wo_gab_21158",
+            "name": "Tarima de abeto · 26 × 140 mm · termotratado cepillado · Termotratado; cepillado",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-21158"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de abeto"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "26 × 140 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "termotratado cepillado · Termotratado; cepillado"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_21434",
+            "name": "Tarima de pino flandes · 26 × 117 mm · termotratado",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-21434"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino flandes"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "26 × 117 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "termotratado"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_gab_21435",
+            "name": "Tarima de pino flandes · 26 × 140 mm · termotratado",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "GAB-21435"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima de pino flandes"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "26 × 140 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "termotratado"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply",
+          "supply_install"
+        ],
+        "internal": {
+          "internalCode": "FC-TM-TERMO",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Tarimas de madera termotratada | Wood Origen",
+          "description": "Madera modificada térmicamente, con una estética cálida."
+        }
+      }
+    },
+    {
+      "codigo": "FC-TM-WPC",
+      "nombre": "Tarima composite encapsulada",
+      "categoria": "cat_tarimas",
+      "familia": "fam_tarimas_composite",
+      "id_existente_propuesto": "prd_composite_cap",
+      "imagen": "fc-tm-wpc-01-conceptual.webp",
+      "alt": "Imagen conceptual de Tarima composite encapsulada; aspecto y color orientativos.",
+      "descripcion_corta": "Una alternativa de material compuesto para proyectos de pavimento exterior.",
+      "descripcion": "La referencia del catálogo corresponde a WPC encapsulado. Para una instalación correcta es necesario comprobar el sistema de clips, subestructura, dilataciones y condiciones del fabricante. El color de la imagen es conceptual, no una variante confirmada. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "tarima-composite-encapsulada",
+        "name": "Tarima composite encapsulada",
+        "tagline": "Una alternativa de material compuesto para proyectos de pavimento exterior.",
+        "description": "La referencia del catálogo corresponde a WPC encapsulado. Para una instalación correcta es necesario comprobar el sistema de clips, subestructura, dilataciones y condiciones del fabricante. El color de la imagen es conceptual, no una variante confirmada. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_tarimas",
+        "familyId": "fam_tarimas_composite",
+        "variants": [
+          {
+            "id": "wo_pram_cap_001",
+            "name": "Tarima composite · 23 × 143 × 2200 mm · WPC encapsulada · Encapsulada",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "PRAM-CAP-001"
+              },
+              {
+                "label": "Material",
+                "value": "Tarima composite"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "23 × 143 × 2200 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "WPC encapsulada · Encapsulada"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply",
+          "supply_install"
+        ],
+        "internal": {
+          "internalCode": "FC-TM-WPC",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Tarima composite encapsulada | Wood Origen",
+          "description": "Una alternativa de material compuesto para proyectos de pavimento exterior."
+        }
+      }
+    },
+    {
+      "codigo": "FC-TR-EXTERIOR",
+      "nombre": "Tornillería inoxidable para madera",
+      "categoria": "cat_accesorios",
+      "familia": "fam_accesorios_tornilleria",
+      "id_existente_propuesto": null,
+      "imagen": "fc-tr-exterior-01-conceptual.webp",
+      "alt": "Imagen conceptual de Tornillería inoxidable para madera; aspecto y color orientativos.",
+      "descripcion_corta": "Fijaciones para completar una instalación de madera.",
+      "descripcion": "El catálogo registra tornillos inoxidables A2 en dos presentaciones. La elección del tornillo depende de la madera, el soporte y el ambiente de exposición. Comprueba las exigencias de corrosión y fijación de cada sistema. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+      "estado": "revision_requerida",
+      "bloqueo": null,
+      "producto": {
+        "slug": "tornilleria-inoxidable-para-madera",
+        "name": "Tornillería inoxidable para madera",
+        "tagline": "Fijaciones para completar una instalación de madera.",
+        "description": "El catálogo registra tornillos inoxidables A2 en dos presentaciones. La elección del tornillo depende de la madera, el soporte y el ambiente de exposición. Comprueba las exigencias de corrosión y fijación de cada sistema. Imagen conceptual generada por IA; no representa una fotografía del producto exacto.",
+        "categoryId": "cat_accesorios",
+        "familyId": "fam_accesorios_tornilleria",
+        "variants": [
+          {
+            "id": "wo_tr_0002",
+            "name": "Tornillo para madera inoxidable · 5 × 60 mm · A2 · caja 50 uds",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "TR-0002"
+              },
+              {
+                "label": "Material",
+                "value": "Tornillo para madera inoxidable"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "5 × 60 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "A2 · caja 50 uds"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          },
+          {
+            "id": "wo_tr_0001",
+            "name": "Tornillo para tarima inoxidable · 5 × 60 mm · A2 · Torx · 400 uds",
+            "attributes": [
+              {
+                "label": "Referencia WO",
+                "value": "TR-0001"
+              },
+              {
+                "label": "Material",
+                "value": "Tornillo para tarima inoxidable"
+              },
+              {
+                "label": "Medidas registradas",
+                "value": "5 × 60 mm"
+              },
+              {
+                "label": "Acabado / perfil",
+                "value": "A2 · Torx · 400 uds"
+              }
+            ],
+            "availability": "on_request",
+            "published": false
+          }
+        ],
+        "availability": "on_request",
+        "contractModes": [
+          "supply"
+        ],
+        "internal": {
+          "internalCode": "FC-TR-EXTERIOR",
+          "internalReviewStatus": "pending",
+          "selectedForWeb": false
+        },
+        "seo": {
+          "title": "Tornillería inoxidable para madera | Wood Origen",
+          "description": "Fijaciones para completar una instalación de madera."
+        }
+      }
+    }
+  ]
+}

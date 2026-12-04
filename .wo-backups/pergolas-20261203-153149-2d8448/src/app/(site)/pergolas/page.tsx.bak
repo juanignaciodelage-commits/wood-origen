@@ -1,0 +1,27 @@
+import { getCatalog } from "@/lib/public";
+import { PergoleConfigurator } from "@/features/site/PergoleConfigurator";
+import styles from "./pergolas.module.css";
+
+export const metadata = {
+  title: "Pérgolas personalizadas | Wood Origen",
+  description: "Diseña tu pérgola: elige modelo, dimensiones, cobertura y acabados. Presupuesto inmediato.",
+};
+
+export default async function PergolasPage() {
+  const catalog = await getCatalog();
+
+  return (
+    <div className={styles.container}>
+      <header className={styles.header}>
+        <div className={styles.headerContent}>
+          <h1>Pérgolas personalizadas</h1>
+          <p>Diseña tu estructura a medida: elige modelo, dimensiones, cobertura y acabados.</p>
+        </div>
+      </header>
+
+      <main className={styles.main}>
+        <PergoleConfigurator />
+      </main>
+    </div>
+  );
+}

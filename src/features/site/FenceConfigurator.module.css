@@ -1,0 +1,50 @@
+.configurator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.mainContent {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.formSection {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.previewSection {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (max-width: 1050px) {
+  .configurator {
+    grid-template-columns: 1fr;
+  }
+
+  .previewSection {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .configurator {
+    gap: 1.5rem;
+  }
+
+  .mainContent {
+    gap: 1.5rem;
+  }
+
+  .previewSection {
+    gap: 1.5rem;
+  }
+}

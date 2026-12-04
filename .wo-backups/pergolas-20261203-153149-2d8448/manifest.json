@@ -1,0 +1,22 @@
+[
+    {
+        "path":  "src/app/(site)/pergolas/page.tsx",
+        "existed":  true
+    },
+    {
+        "path":  "src/features/site/PergolaStudio.tsx",
+        "existed":  false
+    },
+    {
+        "path":  "src/features/site/PergolaStudio.module.css",
+        "existed":  false
+    },
+    {
+        "path":  "public/images/wo-pergolas/concept.webp",
+        "existed":  false
+    },
+    {
+        "path":  "src/app/(site)/categorias/[slug]/page.tsx",
+        "existed":  true
+    }
+]

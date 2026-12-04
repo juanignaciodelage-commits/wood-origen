@@ -18,13 +18,13 @@ export default async function ContactPage() {
           <Stack gap={4}>
             <Heading size="md">Datos de contacto</Heading>
             <dl className={styles.facts}>
-              {company?.email && (
+              {company?.email && !company.email.endsWith(".example") && (
                 <div>
                   <dt>Email</dt>
                   <dd>{company.email}</dd>
                 </div>
               )}
-              {company?.phone && (
+              {company?.phone && !/600\s*000\s*000/.test(company.phone) && (
                 <div>
                   <dt>Teléfono</dt>
                   <dd>{company.phone}</dd>

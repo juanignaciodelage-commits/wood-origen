@@ -1,0 +1,632 @@
+@import "@/features/site/Master.module.css";
+
+/* SECCIÓN B: CATEGORÍAS COMERCIALES */
+.sectionTitle {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.sectionDesc {
+  color: var(--color-text-muted);
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 70ch;
+}
+
+.categoryCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 140px;
+  text-align: center;
+}
+
+.categoryCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(65, 65, 37, 0.14);
+  border-color: var(--color-brand);
+}
+
+.categoryCard h3 {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--color-text);
+}
+
+.categoryIcon {
+  font-size: 32px;
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* SECCIÓN C: PRODUCTOS */
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.productCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(65, 65, 37, 0.14);
+  border-color: var(--color-brand);
+}
+
+.productImage {
+  position: relative;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #f5f1ed 0%, #e8e4df 100%);
+  overflow: hidden;
+}
+
+.productImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.productInfo {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.productInfo h3 {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.family {
+  font-size: 12px;
+  color: var(--color-brand);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.description {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.link {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--color-brand);
+  text-decoration: none;
+  margin-top: 8px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.sectionCta {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.sectionCta .primary {
+  display: inline-flex;
+}
+
+/* SECCIÓN D: NECESIDADES DEL CLIENTE */
+.needsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.needCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(18px, 2vw, 24px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.needCard:hover {
+  transform: translateX(6px);
+  box-shadow: 0 8px 20px rgba(65, 65, 37, 0.1);
+  border-color: var(--color-brand);
+}
+
+.needCard h3 {
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 650;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.needAction {
+  font-size: 13px;
+  color: var(--color-brand);
+  font-weight: 650;
+  white-space: nowrap;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+/* SECCIÓN E: FLUJO DE PROCESO */
+.flowSteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  position: relative;
+}
+
+.step:hover {
+  box-shadow: 0 8px 20px rgba(65, 65, 37, 0.1);
+  border-color: var(--color-brand);
+}
+
+.stepNumber {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-brand);
+  line-height: 1;
+}
+
+.step h3 {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.step p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* SECCIÓN F: MANTENIMIENTO */
+.maintenanceCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.mainCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mainCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(65, 65, 37, 0.14);
+  border-color: var(--color-brand);
+}
+
+.mainCard h3 {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.mainCard p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+/* SECCIÓN G: CONFIGURADORES */
+.configuratorsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.configuratorCard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.configuratorCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(65, 65, 37, 0.14);
+  border-color: var(--color-brand);
+}
+
+.configImage {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg, #2a2a1e 0%, #1a1a14 100%);
+  overflow: hidden;
+}
+
+.configImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.configuratorCard h3 {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--color-text);
+  padding: 16px 16px 0 16px;
+  margin: 0;
+}
+
+.configuratorCard p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  padding: 0 16px;
+  margin: 4px 0 0 0;
+  line-height: 1.5;
+}
+
+.configuratorCard span {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--color-brand);
+  padding: 12px 16px 16px 16px;
+  display: inline-block;
+}
+
+/* SECCIÓN H: PROYECTOS */
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.projectCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(65, 65, 37, 0.14);
+  border-color: var(--color-brand);
+}
+
+.projectImage {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg, #f5f1ed 0%, #e8e4df 100%);
+  overflow: hidden;
+}
+
+.projectImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.projectInfo {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.projectInfo h3 {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.projectInfo p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* SECCIÓN I: IDENTIDAD */
+.identityPoints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.point {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-brand);
+}
+
+.point h4 {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.point p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* SECCIÓN J: CTA FINAL */
+.finalCta {
+  background: linear-gradient(135deg, var(--color-brand) 0%, #2d2d1f 100%);
+  color: white;
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.finalCta h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  margin-bottom: 12px;
+  color: white;
+  line-height: 1.1;
+}
+
+.finalCta p {
+  max-width: 66ch;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.72;
+  font-size: clamp(14px, 1vw, 16px);
+  margin: 0 auto 24px;
+}
+
+.finalCta .actions {
+  justify-content: center;
+  margin-top: 0;
+}
+
+.finalCta .primary,
+.finalCta .secondary {
+  background: white;
+  color: var(--color-brand);
+  border-color: white;
+}
+
+.finalCta .primary:hover,
+.finalCta .secondary:hover {
+  opacity: 0.88;
+}
+
+/* IMAGEN CAPTION */
+.imageCaption {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #333;
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+}
+
+.subtitle {
+  color: var(--color-text-muted) !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1050px) {
+  .categoriesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .productsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .needsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .flowSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .maintenanceCards {
+    grid-template-columns: 1fr;
+  }
+
+  .configuratorsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .identityPoints {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .categoriesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .productsGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .needsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .needCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .needAction {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+
+  .flowSteps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .step,
+  .mainCard {
+    padding: 16px;
+  }
+
+  .stepNumber {
+    font-size: 20px;
+  }
+
+  .step h3,
+  .mainCard h3 {
+    font-size: 15px;
+  }
+
+  .step p,
+  .mainCard p {
+    font-size: 13px;
+  }
+
+  .configuratorsGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .projectsGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .identityPoints {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .point {
+    padding: 16px;
+  }
+
+  .finalCta {
+    padding: 24px;
+  }
+
+  .sectionTitle {
+    font-size: 24px;
+  }
+
+  .sectionDesc {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .categoryCard {
+    padding: 16px;
+    min-height: 100px;
+  }
+
+  .categoryCard h3 {
+    font-size: 14px;
+  }
+
+  .categoryIcon {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 370px) {
+  .categoriesGrid,
+  .productsGrid,
+  .needsGrid,
+  .flowSteps,
+  .maintenanceCards,
+  .configuratorsGrid,
+  .projectsGrid,
+  .identityPoints {
+    grid-template-columns: 1fr;
+  }
+}

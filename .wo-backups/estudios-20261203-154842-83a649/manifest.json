@@ -1,0 +1,66 @@
+[
+    {
+        "path":  "public/images/wo-studios/cladding.webp",
+        "existed":  false
+    },
+    {
+        "path":  "public/images/wo-studios/deck.webp",
+        "existed":  false
+    },
+    {
+        "path":  "public/images/wo-studios/fence.webp",
+        "existed":  false
+    },
+    {
+        "path":  "public/images/wo-studios/grid.webp",
+        "existed":  false
+    },
+    {
+        "path":  "public/images/wo-studios/horizontal.webp",
+        "existed":  false
+    },
+    {
+        "path":  "public/images/wo-studios/lattice.webp",
+        "existed":  false
+    },
+    {
+        "path":  "public/images/wo-studios/solid.webp",
+        "existed":  false
+    },
+    {
+        "path":  "public/images/wo-studios/vertical.webp",
+        "existed":  false
+    },
+    {
+        "path":  "src/app/(site)/celosias/page.tsx",
+        "existed":  false
+    },
+    {
+        "path":  "src/app/(site)/cerramientos/page.tsx",
+        "existed":  false
+    },
+    {
+        "path":  "src/app/(site)/revestimientos/page.tsx",
+        "existed":  false
+    },
+    {
+        "path":  "src/app/(site)/vallas/page.tsx",
+        "existed":  true
+    },
+    {
+        "path":  "src/features/site/WoodStudios.module.css",
+        "existed":  false
+    },
+    {
+        "path":  "src/features/site/WoodStudios.tsx",
+        "existed":  false
+    },
+    {
+        "path":  "src/features/site/WoodWorkshop.tsx",
+        "existed":  false
+    },
+    {
+        "path":  "src/features/site/MasterCategory.tsx",
+        "existed":  true
+    }
+]

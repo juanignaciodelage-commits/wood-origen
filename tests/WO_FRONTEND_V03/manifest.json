@@ -1,0 +1,7 @@
+{
+  "src/features/site/TimberStudio.tsx": null,
+  "src/features/site/TimberStudio.module.css": null,
+  "src/features/site/MasterCategory.tsx": "80dd745c32931fd0586af5719cc2c0af034400ac17c92716d9467ee10a7ef69e",
+  "src/app/(site)/productos/[slug]/page.tsx": "22385aaab8b223696fc73cd0ada7fdfa2e4d426f3ae2712968d23ebdf235882b",
+  "src/features/site/ProductPanel.tsx": "a34ef94a6efd2018b8eff8c1a176789d99b5504ace70fd28abe78a2d8b818c9f"
+}

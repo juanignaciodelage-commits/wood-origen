@@ -1,0 +1,24 @@
+WOOD ORIGEN | FRONTEND V02
+
+Parche de archivos para el ZIP WOOD_ORIGEN_CODIGO.zip recibido el 3 de diciembre de 2026.
+
+1. Detener cualquier agente de Copilot que este editando archivos.
+2. Extraer la carpeta WO_FRONTEND_V02 dentro de la raiz de wood-origen.
+3. En la terminal de ese proyecto ejecutar:
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\WO_FRONTEND_V02\INSTALAR.ps1"
+   (La politica se aplica solo al proceso de PowerShell invocado.)
+4. Si aparece conflicto de versiones, no forzar. Compartir la salida. El instalador comprueba todos los archivos antes de modificar nada.
+5. Ejecutar npm.cmd run typecheck. Si hay errores, compartirlos. Si funciona, abrir http://localhost:3000 y actualizar Ctrl+F5.
+6. Revisar inicio, /categorias, /tarimas, una ficha individual y /mantenimiento. No enviar formularios reales de prueba sin acordar como limpiar los registros.
+7. El instalador guarda la copia de seguridad fuera del repositorio en LocalAppData\WoodOrigenBackups. No subas WO_FRONTEND_V02 a Git. Puedes moverla fuera del proyecto una vez instalada.
+8. Para revertir, ejecutar desde la raiz el RESTAURAR.ps1 guardado en la ruta de respaldo impresa por el instalador. No ejecutar el restaurador del ZIP.
+
+ALCANCE
+- Portada, megamenu, categorias, familias, listado, ficha individual y mantenimiento.
+- Conserva las rutas, catalogo publico, formularios API y datos existentes.
+- Imagenes conceptuales etiquetadas; no se usan como fotografias de productos especificos.
+- Oculta precios indicativos en PriceTag y contactos de ejemplo evidentes.
+- No incluye nuevos productos, configuradores avanzados ni cambios de backend.
+- Pendientes: recuperacion de jardinera, revision de variantes inventadas, datos y precios reales, imagenes de cada material, prueba de formularios, filtros por familia en endpoint API, auditoria de seguridad y despliegue.
+
+VALIDACION: transpileModule de TypeScript y parseo CSS realizados. No se ha ejecutado una compilacion integral de Next.js porque no se recibieron dependencias, Prisma ni configuracion completa del proyecto. El instalador PowerShell ha sido revisado pero no ejecutado en Windows.

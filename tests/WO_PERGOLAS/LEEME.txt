@@ -1,0 +1,5 @@
+WOOD ORIGEN / ESTUDIO DE PERGOLAS
+Instalacion: desde la raiz del proyecto, ejecutar INSTALAR.ps1 desde una carpeta externa (no copiar los TSX de este paquete dentro del proyecto sin instalar).
+Modifica solo la ruta /pergolas y agrega un componente y estilos propios; redirige /categorias/pergolas si la estructura coincide con la V02. No modifica datos, dependencias, Prisma ni Mi Taller.
+Imagen conceptual procedente del diseno previo de WOOD ORIGEN, no representa obra realizada. Vista axonometrica SVG, no motor CAD ni calculo estructural. Dimensiones y acabados son opciones orientativas, no oferta de stock. Envio reutiliza el formulario de contacto existente con resumen como messagePrefix. Validar en localhost sin enviar datos ficticios.
+Para restaurar: ejecutar RESTAURAR.ps1 -Backup con la ruta de respaldo indicada por instalador. No ejecutar restauracion si se han hecho cambios posteriores sin revisarlos.

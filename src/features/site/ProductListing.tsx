@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ProductListResult } from "@/core/application/public/dto";
-import { Grid } from "@/ui/primitives";
 import { ProductCard } from "./cards";
 import { ProductFilters } from "./ProductFilters";
 import styles from "./listing.module.css";
@@ -32,18 +31,18 @@ export function ProductListing({
   return (
     <div className={styles.layout}>
       <ProductFilters facets={facets} sort={sort} q={q} />
-      <div>
+      <div className={styles.content}>
         <p className={styles.results} style={{ marginBottom: "var(--space-4)" }}>
           {meta.total} {meta.total === 1 ? "resultado" : "resultados"}
         </p>
         {items.length === 0 ? (
           <div className={styles.empty}>No hay productos con estos filtros.</div>
         ) : (
-          <Grid cols={3} gap={4}>
+          <div className={styles.productGrid}>
             {items.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
-          </Grid>
+          </div>
         )}
         {meta.totalPages > 1 && (
           <nav className={styles.pager} aria-label="Paginación">

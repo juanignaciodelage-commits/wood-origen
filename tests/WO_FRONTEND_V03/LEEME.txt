@@ -1,0 +1,1 @@
+WOOD ORIGEN V03 — Integración sobre V02. Ejecutar INSTALAR.ps1 desde la raíz del proyecto. El instalador compara las huellas SHA256 y aborta antes de modificar archivos si detecta cambios. Guarda copia local y permite restauración. Sin base de datos ni dependencias nuevas. No colocar el paquete extraído dentro del proyecto: contiene copias TSX.

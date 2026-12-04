@@ -21,6 +21,7 @@ export interface RequestFormProps {
   quantity?: { value: number; unit: "m2" | "ml" | "unit" | "m3" } | null;
   submitLabel?: string;
   messagePlaceholder?: string;
+  messagePrefix?: string;
   showPhone?: boolean;
 }
 
@@ -28,7 +29,7 @@ export interface RequestFormProps {
  * Formulario público genérico. Solo envía datos de contacto, IDs y cantidades:
  * nunca precios ni totales (los resuelve el backend).
  */
-export function RequestForm({ type, productId, variantId, serviceId, quantity, submitLabel = "Enviar solicitud", messagePlaceholder, showPhone = true }: RequestFormProps) {
+export function RequestForm({ type, productId, variantId, serviceId, quantity, submitLabel = "Enviar solicitud", messagePlaceholder, messagePrefix, showPhone = true }: RequestFormProps) {
   const [key, setKey] = useState(() => crypto.randomUUID());
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [reference, setReference] = useState("");
@@ -48,7 +49,7 @@ export function RequestForm({ type, productId, variantId, serviceId, quantity, s
         body: JSON.stringify({
           type,
           contact: { name: form.get("name"), email: form.get("email"), phone: form.get("phone") ?? "" },
-          message: form.get("message") ?? "",
+          message: [messagePrefix, String(form.get("message") ?? "")].filter(Boolean).join("\n\n"),
           productId: productId ?? null,
           variantId: variantId ?? null,
           serviceId: serviceId ?? null,

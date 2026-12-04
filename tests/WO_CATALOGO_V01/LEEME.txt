@@ -1,0 +1,16 @@
+WOOD ORIGEN - PACK CATALOGO V01
+18 fichas propuestas, 56 referencias candidatas, 18 muestras conceptuales WEBP.
+278 referencias y 11 ofertas privadas en CATALOGO_PRIVADO_278.json (staging, no importador operativo de Mi Taller).
+
+1. Descomprime fuera del repositorio, por ejemplo en Descargas. NO subas el pack privado a public ni GitHub.
+2. Desde la terminal en la raiz wood-origen ejecuta:
+   powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\Downloads\WO_CATALOGO_V01\INSTALAR.ps1"
+3. Con localhost activo y sesion iniciada en /admin, abre /wo-catalogo-importar.html.
+4. Selecciona toda la carpeta WO_CATALOGO_V01, valida y revisa. Importa los borradores seleccionados.
+5. En el administrador, revisa y publica cada producto solo cuando los datos y las imagenes conceptuales sean adecuados. Los productos existentes conservan su publicacion anterior, variantes y datos internos.
+
+La herramienta utiliza las API de administracion de contenido y medios del codigo compartido. No modifica Prisma, Mi Taller, el backend ni las publicaciones; no requiere Copilot. La importacion puede ser parcial si alguna API rechaza una ficha. No elimina datos; puede quedar una imagen sin asignar si falla el guardado de una ficha. Reintentar valida coincidencias y reutiliza medios por nombre y alt.
+
+IMPORTANTE: el grupo FC-TM-GARAPA queda bloqueado por diferencia de denominacion grapia/garapa en el Excel. Los grupos de pino, termotratados, rastreles y bambu contienen referencias diferentes: no se presupone equivalencia tecnica. Las imagenes son IA, no fotografias de articulos exactos; revisar tonalidad y perfil. Las variantes nuevas estan desactivadas para publicacion hasta su aprobacion. Los productos preexistentes conservan variantes y medidas; no se reemplazan por las del Excel en esta pasada. Castaño y cumaru no forman parte de las 18 agrupaciones candidatas; no se modifican. Las 278 referencias privadas siguen pendientes de un importador de compras seguro. No hay precios ni stock confirmados en las fichas.
+
+Para quitar la herramienta tras usarla, elimina solamente public/wo-catalogo-importar.html (no elimina datos importados). No la despliegues en Vercel. No se ha probado contra el servidor Windows real; se ha contrastado la API con la copia del codigo disponible.

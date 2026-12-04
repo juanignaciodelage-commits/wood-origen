@@ -8,3 +8,5 @@
 .categoryCard { --card-media-ratio: 4 / 5; }
 .categoryCard h3 { font-size: var(--font-size-lg); }
 .wide { --card-media-ratio: 16 / 9; }
+
+.productCard{border-radius:10px;box-shadow:none}.productCard h3{font-size:clamp(19px,1.7vw,25px)}.missing{height:100%;min-height:140px;background:var(--color-surface-alt);display:grid;place-content:center;text-align:center;color:var(--color-text-muted);font-size:14px;gap:5px}.missing small{font-size:12px}.productCard .cta{white-space:normal}.productCard .swatch{width:22px;height:22px}.productCard .titleRow{align-items:flex-start}

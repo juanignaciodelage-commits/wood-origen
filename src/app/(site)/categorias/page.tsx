@@ -1,36 +1,7 @@
 import type { Metadata } from "next";
-import { Container } from "@/ui/primitives";
-import { PageHeader } from "@/features/site/PageHeader";
+import Link from "next/link";
 import { getCatalog } from "@/lib/public";
-import { CategoryCard } from "@/features/site/CategoryCard";
-
-export const metadata: Metadata = {
-  title: "Categorías",
-  description: "Explora todas nuestras categorías de productos de madera y derivados",
-};
-
-export default async function CategoriesPage() {
-  const catalog = await getCatalog();
-  const categories = catalog.listCategories();
-
-  return (
-    <>
-      <PageHeader
-        crumbs={[{ label: "Inicio", href: "/" }, { label: "Categorías" }]}
-        title="Categorías"
-        lead="Explora nuestras categorías de productos"
-      />
-      <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-8">
-          {categories.map((category) => (
-            <CategoryCard
-              key={category.id}
-              category={category}
-              href={`/categorias/${category.slug}`}
-            />
-          ))}
-        </div>
-      </Container>
-    </>
-  );
-}
+import { SolutionTile, ContactBand } from "@/features/site/MasterVisual";
+import styles from "@/features/site/Master.module.css";
+export const metadata:Metadata={title:"Soluciones en madera",description:"Explora materiales, estructuras y soluciones en madera."};
+export default async function CategoriesPage(){const categories=(await getCatalog()).listCategories();return <div className={styles.shell}><nav className={styles.crumb}><Link href="/">Inicio</Link><span>/</span><span>Soluciones</span></nav><section className={styles.section}><div className={styles.titleRow}><div><span className={styles.kicker}>WOOD ORIGEN</span><h1>Soluciones en madera</h1><p>Elige una categoría para descubrir materiales y sistemas.</p></div><Link href="/productos" className={styles.secondary}>Todos los productos →</Link></div><div className={styles.tiles}>{categories.map(c=><SolutionTile key={c.id} category={c}/>)}</div><ContactBand/></section></div>}

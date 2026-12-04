@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Container } from "@/ui/primitives";
-import { PageHeader } from "@/features/site/PageHeader";
-import { ProductListing } from "@/features/site/ProductListing";
+import { MasterCategory } from "@/features/site/MasterCategory";
 import { getCatalog, metadataFrom, orNotFound, redirectToCanonical } from "@/lib/public";
 import { parseProductQuery } from "@/lib/product-query";
 
@@ -37,26 +35,5 @@ export default async function FamilyPage({ params, searchParams }: Props) {
   const query = parseProductQuery(search);
   const result = catalog.listProducts({ ...query, category: category.id, family: familyData.id });
 
-  return (
-    <>
-      <PageHeader
-        crumbs={[
-          { label: "Inicio", href: "/" },
-          { label: "Categorías", href: "/categorias" },
-          { label: category.name, href: `/categorias/${category.slug}` },
-          { label: familyData.name },
-        ]}
-        title={familyData.name}
-        lead={familyData.description}
-      />
-      <Container>
-        <ProductListing
-          result={result}
-          basePath={`/categorias/${category.slug}/${familyData.slug}`}
-          search={search}
-          q={query.q ?? ""}
-        />
-      </Container>
-    </>
-  );
+  return <MasterCategory category={category} families={catalog.listFamiliesByCategory(category.id)} selected={familyData} result={result} basePath={`/categorias/${category.slug}/${familyData.slug}`} search={search} q={query.q ?? ""}/>;
 }

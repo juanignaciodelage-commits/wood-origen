@@ -1,0 +1,12 @@
+.swatches { display: flex; gap: 6px; }
+.swatch { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgb(0 0 0 / 15%); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.chip { padding: 2px 8px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); color: var(--color-text); background: var(--color-surface); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.cta { display: inline-flex; align-items: center; gap: 6px; font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--color-brand); white-space: nowrap; }
+.titleRow { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.categoryCard { --card-media-ratio: 4 / 5; }
+.categoryCard h3 { font-size: var(--font-size-lg); }
+.wide { --card-media-ratio: 16 / 9; }
+
+.productCard{border-radius:10px;box-shadow:none}.productCard h3{font-size:clamp(19px,1.7vw,25px)}.missing{height:100%;min-height:140px;background:var(--color-surface-alt);display:grid;place-content:center;text-align:center;color:var(--color-text-muted);font-size:14px;gap:5px}.missing small{font-size:12px}.productCard .cta{white-space:normal}.productCard .swatch{width:22px;height:22px}.productCard .titleRow{align-items:flex-start}

@@ -18,6 +18,9 @@ export interface RecordSummary {
   hasUnpublishedChanges: boolean;
   updatedAt: string;
   publishedAt: string | null;
+  heroImageId?: string;
+  categoryId?: string;
+  familyId?: string;
 }
 
 export type ContentAction = "publish" | "unpublish" | "archive" | "restore" | "validate";
@@ -38,6 +41,7 @@ export class ContentAdminService {
 
   summarize(r: ContentRecord): RecordSummary {
     const def = this.def(r.collection);
+    const draft = r.draft as any;
     return {
       id: r.id,
       title: def.titleOf(r.draft),
@@ -48,6 +52,9 @@ export class ContentAdminService {
       hasUnpublishedChanges: r.status === "published" && r.publishedRevision !== r.revision,
       updatedAt: r.updatedAt,
       publishedAt: r.publishedAt,
+      heroImageId: draft.heroImageId || draft.imageId,
+      categoryId: draft.categoryId,
+      familyId: draft.familyId,
     };
   }
 

@@ -1,0 +1,625 @@
+.section {
+  padding: clamp(56px, 7vw, 96px) 0;
+  border-bottom: 1px solid rgba(65, 65, 37, 0.08);
+}
+
+.sectionContent {
+  max-width: 1440px;
+  margin: auto;
+  padding: 0 clamp(20px, 4vw, 64px);
+}
+
+.sectionHeader {
+  margin-bottom: clamp(40px, 5vw, 64px);
+  max-width: 800px;
+}
+
+.kicker {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #414125;
+  margin-bottom: 16px;
+}
+
+.sectionHeader h2 {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.1;
+  margin-bottom: 16px;
+  color: #2a2a1e;
+}
+
+.sectionHeader p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #5a5a4a;
+}
+
+/* Grid de 3 tarjetas (Origen) */
+.gridThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.cardImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f5f1ed 0%, #e8e4df 100%);
+}
+
+.cardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2a2a1e;
+  line-height: 1.2;
+}
+
+.card p {
+  font-size: 14px;
+  color: #5a5a4a;
+  line-height: 1.6;
+}
+
+/* Craft Grid (El Oficio) */
+.craftGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.craftCard {
+  text-align: center;
+  padding: 32px;
+  background: #faf6ee;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.3s ease;
+}
+
+.craftCard:hover {
+  background: #f5f1ed;
+  transform: translateY(-2px);
+}
+
+.craftIcon {
+  font-size: 48px;
+  opacity: 0.6;
+}
+
+.craftCard h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2a2a1e;
+}
+
+.craftCard p {
+  font-size: 14px;
+  color: #5a5a4a;
+  line-height: 1.5;
+}
+
+/* Design Showcase (Del Plano a la Madera) */
+.designShowcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.designImage {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f5f1ed 0%, #e8e4df 100%);
+}
+
+.designImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.designInfo h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2a2a1e;
+  margin-bottom: 12px;
+}
+
+.designInfo p {
+  font-size: 15px;
+  color: #5a5a4a;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.designFeatures {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.designFeatures li {
+  font-size: 14px;
+  color: #2a2a1e;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.designFeatures li::before {
+  content: "✓";
+  color: #414125;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.designLink {
+  display: inline-block;
+  color: #414125;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 14px;
+  margin-top: 12px;
+  padding: 10px 0;
+  border-bottom: 2px solid #414125;
+  transition: all 0.3s;
+}
+
+.designLink:hover {
+  gap: 4px;
+  opacity: 0.8;
+}
+
+/* Editorial Grid (Nuestras Soluciones) */
+.editorialGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 240px;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.editorialItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.editorialItem.editorialLarge {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.editorialItem.editorialMedium {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.editorialItem.editorialSmall {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.editorialImage {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #f5f1ed 0%, #e8e4df 100%);
+}
+
+.editorialImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.editorialOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(42, 42, 30, 0.95) 60%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  color: white;
+  gap: 8px;
+  z-index: 1;
+  transition: all 0.3s;
+}
+
+.editorialItem:hover .editorialOverlay {
+  background: linear-gradient(
+    180deg,
+    rgba(65, 65, 37, 0.1) 0%,
+    rgba(42, 42, 30, 0.98) 50%
+  );
+}
+
+.editorialOverlay h3 {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  color: white;
+}
+
+.editorialOverlay p {
+  font-size: clamp(12px, 1vw, 14px);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+
+.editorialItem:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(42, 42, 30, 0.2);
+}
+
+/* Materials Grid (Biblioteca) */
+.materialsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.materialCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px;
+  background: white;
+  border: 1px solid rgba(65, 65, 37, 0.08);
+  border-radius: 8px;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.materialCard:hover {
+  border-color: #414125;
+  box-shadow: 0 12px 32px rgba(65, 65, 37, 0.1);
+  transform: translateY(-4px);
+}
+
+.materialIcon {
+  font-size: 36px;
+  opacity: 0.7;
+}
+
+.materialCard h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2a2a1e;
+}
+
+.materialCard p {
+  font-size: 13px;
+  color: #5a5a4a;
+  line-height: 1.5;
+}
+
+/* Maintenance Section */
+.maintenanceInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.maintenanceImage {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.maintenanceImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.maintenanceContent h2 {
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 700;
+  color: #2a2a1e;
+  margin-top: 12px;
+  margin-bottom: 16px;
+}
+
+.maintenanceContent p {
+  font-size: 15px;
+  color: #5a5a4a;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.maintenanceServices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.maintenanceServices div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.maintenanceServices strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2a2a1e;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.maintenanceServices span {
+  font-size: 13px;
+  color: #5a5a4a;
+  line-height: 1.4;
+}
+
+.primary {
+  display: inline-block;
+  background: #414125;
+  color: #faf6ee;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 14px;
+  transition: all 0.3s;
+  border: 1px solid #414125;
+}
+
+.primary:hover {
+  opacity: 0.9;
+  transform: translateX(2px);
+}
+
+/* Projects Grid */
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s;
+  background: white;
+  border: 1px solid rgba(65, 65, 37, 0.08);
+}
+
+.projectCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(65, 65, 37, 0.14);
+}
+
+.projectImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #f5f1ed 0%, #e8e4df 100%);
+  overflow: hidden;
+}
+
+.projectImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.projectInfo {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.projectInfo h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2a2a1e;
+}
+
+.projectInfo p {
+  font-size: 13px;
+  color: #5a5a4a;
+  line-height: 1.5;
+}
+
+.projectsFooter {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.secondary {
+  display: inline-block;
+  color: #414125;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 14px;
+  padding: 10px 20px;
+  border: 1px solid #414125;
+  border-radius: 6px;
+  transition: all 0.3s;
+  background: transparent;
+}
+
+.secondary:hover {
+  background: rgba(65, 65, 37, 0.05);
+}
+
+/* Philosophy Section */
+.philosophyInner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.philosophyContent h2 {
+  font-size: clamp(28px, 3.5vw, 48px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: #2a2a1e;
+}
+
+.philosophyContent p {
+  font-size: 15px;
+  color: #5a5a4a;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.philosophyPoints {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.philosophyPoints li {
+  font-size: 15px;
+  color: #2a2a1e;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.philosophyPoints li::before {
+  content: "→";
+  color: #414125;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .gridThree {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .craftGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .designShowcase {
+    grid-template-columns: 1fr;
+  }
+
+  .editorialGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 200px;
+  }
+
+  .editorialItem.editorialLarge,
+  .editorialItem.editorialMedium {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .materialsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .maintenanceInner {
+    grid-template-columns: 1fr;
+  }
+
+  .projectsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .maintenanceServices {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .section {
+    padding: clamp(40px, 5vw, 56px) 0;
+  }
+
+  .gridThree,
+  .crafGrid,
+  .materialsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorialGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 16px;
+  }
+
+  .editorialItem {
+    min-height: 180px;
+  }
+
+  .projectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .designShowcase {
+    gap: 24px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 24px;
+  }
+
+  .sectionHeader h2 {
+    font-size: 24px;
+  }
+}
