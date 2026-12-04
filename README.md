@@ -41,6 +41,7 @@
 21. [Mejoras propuestas (para que elijas)](#21-mejoras-propuestas-para-que-elijas)
 22. [Registro de cambios](#22-registro-de-cambios)
 23. [Glosario](#23-glosario)
+24. [Central de Compras multiproveedor (Admin › Compras)](#24-central-de-compras-multiproveedor-admin--compras)
 
 ---
 
@@ -96,6 +97,7 @@ La primera vez, el proyecto **se llena solo con datos de ejemplo** (productos, s
 | `npm run start` | Arranca la versión final (después de `build`). |
 | `npm test` | Ejecuta las pruebas automáticas. |
 | `npm run typecheck` | Revisa errores de tipos en el código. |
+| `npm run purchasing:sync -- <proveedor>` | Sincroniza a mano el catálogo de un proveedor (ver [sección 24](#24-central-de-compras-multiproveedor-admin--compras)). |
 | `npm run db:push` / `db:migrate` / `db:seed` / `db:studio` / `db:generate` | Comandos de la base de datos Prisma (ver [sección 13](#13-pasar-a-base-de-datos-prisma)). |
 
 > **En palabras simples:** instala Node, ejecuta `npm install` una vez, y después cada día solo `npm run dev` y abre `localhost:3000`.
@@ -124,7 +126,8 @@ nacho-page/
    │  │  ├─ ports/           ← "enchufes": qué necesita el cerebro del exterior
    │  │  ├─ public/          ← qué datos se muestran al público
    │  │  ├─ admin/           ← operaciones del panel
-   │  │  └─ requests/        ← envío de solicitudes
+   │  │  ├─ requests/        ← envío de solicitudes
+   │  │  └─ purchasing/      ← Central de Compras: sincronizar proveedores, catálogo del admin, tarifas
    │  └─ infrastructure/     ← los "aparatos" que se conectan a los enchufes
    │     ├─ persistence/     ← guardar en archivos JSON
    │     ├─ prisma/          ← guardar en base de datos
@@ -132,6 +135,7 @@ nacho-page/
    │     ├─ security/        ← sesión del admin y límite de envíos
    │     ├─ next/            ← avisar a la web de que se actualice
    │     ├─ mock/            ← ⚠ DATOS DE EJEMPLO (fáciles de borrar)
+   │     ├─ suppliers/       ← lectores de webs de proveedores (virutalia, generic) y lector HTTP seguro
    │     └─ container.ts     ← aquí se "conecta" todo
    ├─ app/                   ← las páginas y rutas (lo que Next.js sirve)
    │  ├─ (site)/             ← web pública
@@ -145,7 +149,7 @@ nacho-page/
    │  └─ composed/           ← piezas compuestas: Sección, Hero, Acordeón, Tabla, Galería…
    ├─ features/              ← funciones completas montadas con las piezas de ui/
    │  ├─ site/               ← de la web pública (tarjetas, filtros, formularios…)
-   │  └─ admin/              ← del panel (editor, biblioteca de imágenes, bandeja…)
+   │  └─ admin/              ← del panel (editor, biblioteca de imágenes, bandeja, Compras…)
    └─ lib/                   ← utilidades pequeñas (peticiones, helpers)
 ```
 
@@ -459,6 +463,8 @@ Se definen en `.env.local` (copia de `.env.example`). **Nunca** subas `.env.loca
 | `UPLOADS_DIR` | `./data/uploads` | Carpeta de las imágenes subidas. |
 | `DATABASE_URL` | `file:./dev.db` | Conexión a base de datos (solo con `prisma`). |
 | `USE_MOCK_DATA` | `true` / `false` | Cargar o no los datos de ejemplo. |
+| `CRON_SECRET` | (texto largo aleatorio) | Protege la ruta del cron de Compras (`/api/v1/cron/purchasing-sync`). Sin ella, el cron queda desactivado. Solo servidor, nunca en la web. |
+| `PURCHASING_SYNC_BUDGET_MS` | `50000` | Tiempo máximo (ms) de cada tanda de sincronización de Compras; se limita entre 3500 y 55000. Opcional. |
 
 ---
 
@@ -645,6 +651,11 @@ Pasos mínimos:
 - **Persistencia dual:** JSON (desarrollo) y Prisma (producción).
 - **Tests exhaustivos:** flujo completo verificado (cliente → presupuesto → proyecto → pago → persistencia tras reinicio).
 
+#### Central de Compras (Compras › Proveedores y Materiales)
+- Lectura de catálogos de proveedores web al formato común v1.0 (Virutalia piloto verificado en real; lector genérico para webs con schema.org), con historial de precios, favoritos, selección para presupuestos y exportación JSON.
+- Catálogo con buscador, filtros, **orden** (precio, nombre, novedades…) y **agrupación**; materiales canónicos, comparación de ofertas y aprobación explícita de SKU/FC.
+- Sincronización manual, por terminal y programada (Vercel Cron), por lotes y reanudable, con bloqueo y reintentos. Detalle en la [sección 24](#24-central-de-compras-multiproveedor-admin--compras).
+
 #### Infraestructura
 - Adaptadores JSON y Prisma intercambiables (`DATA_PROVIDER=json|prisma`).
 - Contenedor de inyección de dependencias (composition root).
@@ -705,6 +716,9 @@ Ordenadas por impacto. Dime los números que quieras y los hago.
 10. **Caché inteligente de la web** *(medio / bajo, tras tener base de datos).* La web carga más rápido y sigue actualizándose al publicar.
 11. **Importar productos desde Excel/CSV** *(medio / medio).* Subir un catálogo de proveedor de golpe como borradores.
 12. **Panel de estadísticas** *(bajo / medio).* Qué productos generan más solicitudes.
+13. **Crear el producto web desde un material canónico aprobado** *(alto / medio).* Un botón que genere el borrador del producto público (sin precios ni costes de proveedor) a partir del material y su SKU aprobado, para revisarlo y publicarlo por el flujo normal.
+14. **Avisos de cambios de precio de proveedor** *(medio / bajo).* Resumen diario (email o panel) con los productos favoritos o seleccionados cuyo precio ha subido o bajado.
+15. **Más adaptadores de proveedor** *(alto / medio por proveedor).* Importar el resto de proveedores de `Wood_Origen_Central_Compras_V01.xlsx` (p. ej. Vive la Madera) como proveedores, usando su tarifa o un adaptador específico, y vincularlos a materiales canónicos.
 
 ---
 
@@ -714,6 +728,10 @@ Ordenadas por impacto. Dime los números que quieras y los hago.
 
 | Fecha | Cambio |
 |---|---|
+| 2026-12-04 | **COMPRAS → PRODUCTOS: «Enviar a Productos».** En Admin › Compras › Catálogo, al seleccionar productos (multi-selección) aparece un selector de categoría web y el botón **Enviar a Productos**: crea un borrador por cada oferta en Admin › Productos para seguir el flujo normal (completar, validar, publicar). Nunca publica; precio «a consultar»; sin descripción ni fotos del proveedor; proveedor solo en campos internos; no duplica lo ya enviado. Nuevos: `MaterialBridgeService.sendOffersToProducts`, `ContentAdminService.findDrafts`, ruta `/api/v1/admin/purchasing/products/web-drafts`; la página de Compras ahora recibe las categorías web. Sin cambios en base de datos. Prueba nueva en `tests/purchasing-levels.test.ts`. Typecheck ✅ · pruebas de compras ✅. |
+| 2026-12-04 | **EXCEL MAESTRO VIGENTE (`WOOD_ORIGEN_Catalogo_Maestro.xlsm`) — importador adaptado e importado.** Reconoce las hojas reales Catálogo (principal), Materiales (subconjunto, no se cuenta dos veces) y Ofertas (alternativas; repetidas fusionadas; notas ignoradas); acepta `.xlsm`/`.xlsx`. **Enriquece productos ya existentes del scraper** (mismo código → misma referencia → mismo enlace) añadiendo FC, código de catálogo, SKU WO propuesto y tarifa de referencia en `identifiers.master` sin tocar su precio publicado, y sobrevive a nuevas lecturas; asignación manual de proveedor del Excel → proveedor existente (`supplierMap`). Unidad «Pendiente» ya no cuenta como unidad. Nuevo comando `npm run purchasing:import-master` (vista previa; `--apply` escribe). Ficha de producto con bloque *Excel maestro*. Importados 282 ofertas de 9 proveedores (en pausa) en la base local (copia de seguridad previa); repetir = 282 sin cambios. Sin migración nueva (`identifiers` ya era JSON). Typecheck ✅ · pruebas ✅ · Build ✅. |
+| 2026-12-04 | **CENTRAL DE COMPRAS — CONSOLIDACIÓN (turno 2).** (1) Descubrimiento de catálogo por proveedor: analizar URL, árbol de categorías/subcategorías con vista previa y estimación, selección y sincronización por categorías (`SupplierCategory`, migración aditiva `20261204170000_purchasing_catalog_levels`). (2) Ciclo de vida de proveedores: añadir, editar, pausar, archivar, restaurar, historial de incidencias, compatibilidad (compatible / necesita adaptador / bloqueado). (3) Tres niveles: catálogo general → materiales propios (aprobar, SKU/FC independientes) → borrador de producto web; puente a presupuesto borrador (`material-bridge-service`). (4) Reglas de preparación (`readiness.ts`): unidad, IVA o precio sin confirmar nunca calculan presupuestos. (5) Importación del Excel maestro con inspección y vista previa. (6) Seguridad: solo puerto 443, DNS protegido contra IPs internas, `Cache-Control: no-cache` hacia el proveedor, respuestas privadas `no-store`; **corregido un fallo grave** en `/api/v1/admin/catalog/import` (no exigía sesión de administrador); `npm audit` de 4 avisos altos a 0 con `overrides`. (7) Variable nueva `PURCHASING_SYNC_BUDGET_MS`. (8) Auditoría de producción: `docs/PRODUCCION_VERCEL.md` y baseline PostgreSQL `prisma/postgres/0001_baseline.sql` (NO ejecutado). Verificado en servidor real (ver sección 24.9). Typecheck ✅ · 117 pruebas ✅ · Build ✅. |
+| 2026-12-04 | **CENTRAL DE COMPRAS MULTIPROVEEDOR (turno 1):** motor de adaptadores (Virutalia + genérico schema.org), lector seguro (SSRF, robots.txt, límite de ritmo), formato normalizado v1.0, repositorios JSON y Prisma, sincronización por lotes con bloqueo y reanudación, cron, importación de tarifas y pantallas de Admin (sección 24). |
 | 2026-12-04 | **RECONSTRUCCIÓN DE PÁGINA PRINCIPAL — NUEVA DIRECCIÓN ARTÍSTICA (sesión actual):** Rediseño completo de la página de inicio con estructura editorial de 9 secciones y nueva identidad visual. **Nuevo concepto:** "Del Oficio a la Construcción" - transmite la evolución de WOOD ORIGEN desde carpintería artesanal hacia construcción con precisión técnica. **Cambios implementados:** (1) **Componente LogoIntro:** Animación de bienvenida con video (`public/brand/WO_despliegue_lineal_V03.mp4`), respeta preferencias de movimiento reducido (`prefers-reduced-motion`), se muestra una sola vez por sesión (sessionStorage). (2) **9 Secciones Editoriales Nuevas:** EL ORIGEN (especies, acabados, composite) | EL OFICIO (ensambles, mecanizado, acabado) | DEL PLANO A LA MADERA (configuradores, despieces, 3D) | NUESTRAS SOLUCIONES (grid editorial con tamaños variables: Tarimas/Revestimientos grandes, Pérgolas/Vallas medianos, Celosías pequeños) | BIBLIOTECA DE MATERIALES (4 tarjetas navegables: Especies, Tratamientos, Composite, Accesorios) | MANTENIMIENTO (diagnóstico, limpieza, protección, reparación) | PROYECTOS REALIZADOS (galería de trabajos reales) | FILOSOFÍA (5 puntos de identidad) | CTA FINAL. (3) **Componentes nuevos:** `HomeClientIntro.tsx` (overlay con video, sincronizado entre sesiones), `HomeEditorSections.tsx` (componentes reutilizables de secciones) con estilos en `HomeEditorSections.module.css`. (4) **Página principal actualizada:** `src/app/(site)/page.tsx` ahora Server Component que integra LogoIntro + 9 secciones. (5) **Estilo y Diseño:** Composiciones asimétricas con grids editoriales, tipografía jerárquica (clamp para escalabilidad), paleta original (Oliva #414125, Crema #FAF6EE, Madera #D9BC99), transiciones suaves sin excesos, responsive 100% (mobile, tablet, desktop). (6) **Reutilización de recursos:** Imágenes existentes en `public/images/wo-master/` y `public/images/wo-studios/`, APIs de catálogo (`getCatalog()`, `listCategories()`, `featuredProjects()`). (7) **Corrección de imports:** Arreglado error en `CollectionTableClient.tsx` (importación inválida de `Table` desde primitives). **Verificaciones realizadas:** ✅ Compilación TypeScript exitosa | Build Next.js exitoso sin errores | Página renderiza en navegador (localhost:3000) | Todas las secciones visibles en scroll | Responsive correcto en viewport 375px y 1440px | Logo intro con video se muestra una sola vez | Lienzo funcional en desktop y móvil. **URLs verificadas:** http://localhost:3000/ (Inicio) ✅ | Secciones todas visibles y navegables ✅ | Componentes interactivos funcionales ✅. **Diferencia visual:** Transformación completa vs página anterior: de estilo "genérico de catálogo" a "editorial de marca con carácter artesanal y técnico". Cada sección comunica un aspecto diferente de WOOD ORIGEN, no repite plantillas. |
 | 2026-12-03 | **RESOLUCIÓN DEL PROBLEMA DE IMÁGENES EN ADMINISTRADOR:** Resuelto problema crítico: 26 productos importados no mostraban imágenes en web pública. Raíz: 17 archivos en `data/uploads/` no registrados en BD, `ContentAdminService.summarize()` no exponía `heroImageId`. Soluciones: (1) Script `register-media-assets.ts` registra archivos en tabla `MediaAsset`, vincula con productos. (2) `ContentAdminService` expone `heroImageId`, `categoryId`, `familyId` en `RecordSummary`. (3) Configuración `remotePatterns` en `next.config.ts`. (4) Removidas query strings de URLs. (5) Endpoint `/api/v1/media/[id]/route.ts` sirve imágenes. (6) Importación correcta en `CollectionTableClient.tsx`. Verificación: Administrador `/admin/products` - contador "Sin imagen" = 0 ✅ | Web `/categorias/tarimas` - imágenes visibles ✅ | Endpoint `/api/v1/media/{id}` → 200 OK ✅ | TypeScript ✅ | Build ✅. |
 | 2026-12-03 | **GESTIÓN MASIVA DE CATÁLOGO:** Implementado sistema profesional en `/admin/products`: estadísticas rápidas, filtros dinámicos (Todos, Publicados, Borradores, Cambios pendientes, Archivados), selección masiva de productos, acciones (Publicar, Retirar, Archivar), endpoint POST `/admin/api/bulk-action`, componentes `CollectionListClient.tsx` + `CollectionTableClient.tsx`, validaciones de relaciones, control de errores por fila, barra de acciones flotante. TypeScript ✅ | Tests 17/17 ✅ | Build ✅ | URL funcional ✅. |
@@ -777,3 +795,165 @@ powershell -NoProfile -Command "Compress-Archive -Path 'src','package.json','tsc
 git status --short
 git log -5 --oneline
 git diff --stat
+
+---
+
+## 24. Central de Compras multiproveedor (Admin › Compras)
+
+> **En palabras simples:** es un "catálogo de catálogos". Un robot educado lee las webs públicas de tus proveedores (empezando por **Virutalia**), convierte lo que encuentra a **un único formato**, lo guarda y te lo enseña en el panel con buscador, filtros, orden y grupos. Tú decides qué productos "disponibilizas" para presupuestos y cuáles apruebas para la web. **Nada se publica solo y ningún precio de proveedor llega a la web pública.**
+
+### 24.1 Dónde está y cómo se usa
+
+En el menú del panel, grupo **Compras**:
+
+- **Proveedores** (`/admin/purchasing`)
+  - Pestaña **Catálogo**: tarjetas o tabla; buscador (nombre, referencia, categoría, especie, SKU); filtros (precio mín/máx, favoritos, disponibles para presupuestos, con cambio de precio, vinculado o no a un material, ausentes, aprobados para web, proveedor, categoría, especie, material, disponibilidad); **orden** por nombre, precio, última modificación, novedades, último cambio de precio o proveedor (ascendente/descendente; los productos sin precio siempre quedan al final); **agrupar** por proveedor, categoría, especie, material, material canónico o disponibilidad; selección múltiple (favoritos / disponibilizar en bloque); botón **Exportar JSON** (respeta los filtros activos).
+  - Al pulsar un producto se abre su **ficha**: fotos de consulta, los **tres precios separados** (precio público del proveedor · coste profesional confirmado · precio de venta Wood Origen), historial de precios con gráfica, material canónico, ofertas equivalentes de otros proveedores, datos normalizados, accesorios y avisos de validación.
+  - Pestaña **Proveedores y sincronización**: botón **Actualizar catálogo**, frecuencia automática, última ejecución (nuevos, actualizados, cambios de precio, errores, incidencias), categorías de arranque (con «Probar solo esta»), **Importar tarifa** y **Añadir proveedor desde una URL**.
+- **Materiales** (`/admin/purchasing/materials`): el **material canónico** de Wood Origen agrupa referencias equivalentes de distintos proveedores. Desde aquí comparas ofertas, eliges la preferida, fijas el precio de venta y **apruebas el SKU** Wood Origen y la referencia FC (nunca se generan solos).
+
+### 24.2 Cómo funciona por dentro
+
+```
+core/domain/purchasing/        formato normalizado v1.0, entidades, dinero, política de dominios (SSRF)
+core/application/purchasing/   SupplierSyncService (lotes, bloqueo, reanudación), PurchasingAdminService, importación de tarifas
+core/application/ports/purchasing-ports.ts   enchufes: repositorios, bloqueo, lector HTTP, interfaz SupplierAdapter
+core/infrastructure/suppliers/ adaptadores: virutalia/ (piloto), generic/ (cualquier web con schema.org), http/ (lector seguro + robots.txt)
+core/infrastructure/persistence/purchasing-json-repositories.ts   modo JSON
+core/infrastructure/prisma/purchasing-prisma-repositories.ts      modo Prisma (tablas nuevas, ver prisma/schema.prisma)
+features/admin/purchasing/     pantallas (catálogo, ficha, proveedores, materiales)
+app/api/v1/admin/purchasing/   API del panel      ·   app/api/v1/cron/purchasing-sync   cron
+```
+
+**Formato común (`schemaVersion: "1.0"`)** — `core/domain/purchasing/normalized-product.ts`. Incluye proveedor, id externo, referencia original, nombre, fabricante, descripción, categorías, material/especie/tratamiento/perfil/acabado, dimensiones, variantes, unidad comercial, precio publicado (importe, anterior, moneda, IVA, unidad), disponibilidad/stock/plazo, URL, imágenes, documentos, accesorios, fecha/fuente/estado de validación y, solo si se aprueban, `commercial.fcReference` y `commercial.woSku`. **Todo lo desconocido es `null`**: nunca se inventa. Los atributos de madera (especie, tratamiento…) solo se reconocen desde una lista cerrada de palabras que aparezcan en el texto del proveedor.
+
+**Base de datos (tablas nuevas, aditivas, sin tocar presupuestos/facturas):** `Supplier`, `SupplierProduct` (oferta; clave única proveedor + id externo ⇒ el *upsert* nunca duplica; las variantes viven dentro del JSON normalizado), `SupplierPriceHistory`, `SupplierSyncRun` (incluye el cursor para reanudar), `SupplierSyncLock`, `CanonicalMaterial`. Migración: `prisma/migrations/20261204150000_purchasing_central` (solo `CREATE TABLE`). Para aplicarla: `npx prisma migrate deploy` (en producción, tras revisar). En modo JSON los datos van a `data/purchasing/*.json`.
+
+**Garantías:**
+- No se duplican productos; el histórico de precios se conserva; los campos manuales (favorito, vínculo, coste, aprobaciones) sobreviven a las actualizaciones.
+- **Nunca se borra** nada. Un producto que no aparece solo se marca *ausente*, y **únicamente tras una extracción completa y sin errores** (una extracción incompleta o de prueba jamás marca ausentes).
+- Los **presupuestos emitidos conservan su propio precio**: la sincronización solo escribe en tablas de compras.
+- Cambios de precio al céntimo (los listados publican a veces 4 decimales): no se generan cambios falsos.
+
+**Seguridad y buen comportamiento con las webs:**
+- Solo **https** y solo **dominios autorizados** del proveedor; se rechazan IPs internas (127.x, 10.x, 192.168.x, 169.254.x…), *localhost* y redirecciones a otros dominios (se comprueba la IP resuelta y cada salto).
+- Respeta **robots.txt** y `Crawl-delay`; mínimo **1 segundo entre peticiones**; tiempo y tamaño máximos por respuesta.
+- Si el sitio **bloquea** (401/403, desafío CAPTCHA/anti-bot) o pide frenar (429): se **detiene, anota la incidencia y no insiste**. Nunca se elude CAPTCHA, autenticación ni protecciones. La alternativa es **importar la tarifa** (JSON, CSV o Excel).
+- Costes, notas y credenciales viven solo en el panel y en la API protegida: la web pública no tiene acceso a estas tablas.
+- Fotos: se muestran en el panel solo como **referencia interna** (no se descargan). `imagesAuthorizedForWeb` está en *no* hasta que el proveedor las autorice.
+
+### 24.3 Virutalia (proveedor piloto): qué se ha comprobado de verdad
+
+Estructura real observada (no se han inventado selectores ni endpoints):
+- `/catalogo/{slug}/{id}` → categoría con **subcategorías** (`.categorias-grid`).
+- `/catalogo/prod/{slug}/{id}` → listado: **todos** los productos van en un script `productData` (la paginación de 8 en 8 es solo visual del navegador).
+- `/articulo/{slug}/{id}` → ficha (precio, descripción, fotos, medidas, disponibilidad y accesorios). Virutalia publica cada medida como producto separado, por eso `variants` queda vacío.
+- Precios **con IVA incluido**; la unidad de precio solo se rellena si el texto lo dice (p. ej. «El precio corresponde a 1 m2»).
+- Prueba real sobre `https://virutalia.com/catalogo/prod/juego-infantil/26`: 17 productos, 18 peticiones (~20-27 s), 2.ª ejecución sin duplicados y con 1 sola petición.
+
+### 24.4 Ejecutar la sincronización a mano
+
+- **Desde el panel:** Compras › Proveedores › *Proveedores y sincronización* › **Actualizar catálogo**. Si queda trabajo, el panel continúa solo por lotes (cada lote cabe en 60 s).
+- **«Probar solo esta»** junto a una categoría: sincroniza solo esa URL (no cuenta como sincronización completa ni marca ausentes).
+- **Desde la terminal:**
+  ```powershell
+  npm run purchasing:sync -- virutalia
+  npm run purchasing:sync -- virutalia --only=https://virutalia.com/catalogo/prod/juego-infantil/26
+  npm run purchasing:sync -- --all      # solo los proveedores a los que les toca por frecuencia
+  npm run purchasing:import-master -- "C:\ruta\WOOD_ORIGEN_Catalogo_Maestro.xlsm" [--apply]   # Excel maestro (ver 24.10)
+  ```
+
+### 24.5 Programar la ejecución periódica
+
+1. En Vercel (proyecto → *Settings → Environment Variables*) crea **`CRON_SECRET`** (texto largo aleatorio). Sin esta variable el cron queda desactivado (solo funciona con sesión de administrador).
+2. `vercel.json` ya incluye la tarea: `{ "path": "/api/v1/cron/purchasing-sync", "schedule": "0 4 * * *" }` (todos los días a las 04:00 UTC). Vercel llama con `Authorization: Bearer <CRON_SECRET>`.
+3. La **frecuencia por proveedor** se cambia en el panel (Solo manual · Cada hora · Diaria · Semanal): el cron decide a quién le toca. «Cada hora» solo tiene efecto si cambias el `schedule` a una frecuencia mayor (los planes gratuitos de Vercel solo permiten 1 ejecución al día; consulta tu plan).
+4. Cada llamada procesa un lote de ~50 s y **guarda el cursor**; si el catálogo es grande, la siguiente llamada **reanuda** donde quedó. Para catálogos muy grandes (cientos de fichas por proveedor y frecuencia de un día) conviene un **worker o cola** (p. ej. un proceso aparte o Vercel Queues) que llame al mismo `SupplierSyncService`: ya está pensado para ello (misma clase, sin depender de Next).
+5. Bloqueo por proveedor: nunca corren dos sincronizaciones a la vez; reintentos limitados (3) en fallos transitorios.
+
+### 24.6 Incorporar el siguiente proveedor
+
+**Opción A — sin programar (web con datos estructurados schema.org / JSON-LD / microdatos / OpenGraph de producto):**
+1. Compras › Proveedores › *Proveedores y sincronización* › **Añadir otro proveedor desde una URL**.
+2. Pega la URL de su catálogo o categoría, marca la confirmación de que la web permite consultar su catálogo público (revisa antes sus términos y `robots.txt`) y pulsa **Añadir**.
+3. Pulsa **Actualizar catálogo**. Si la web no publica datos estructurados, el sistema **no adivina**: te lo dice en la incidencia y puedes usar la opción C.
+
+**Opción B — adaptador específico (web sin datos estructurados, como Virutalia):**
+1. Crear `src/core/infrastructure/suppliers/<nombre>/` con un `parser.ts` (funciones puras sobre el HTML, testeables con fixtures reales) y un `adapter.ts` que implemente `SupplierAdapter` (`detectKind`, `readCategory`, `readProduct`).
+2. Registrarlo en `suppliers/registry.ts` (`ADAPTERS`, `adapterKeyForUrl` y, si es fijo, `KNOWN_SUPPLIERS`).
+3. Añadir pruebas con HTML real guardado en `tests/fixtures/<nombre>/`.
+4. Actualizar este README (sección 24 y registro de cambios).
+
+**Opción C — tarifa (si la web bloquea o no tiene catálogo público):** *Ajustes, categorías y tarifa* › **Importar tarifa** con un `.json`, `.csv` o `.xlsx`. Reconoce columnas como Código/Referencia, Producto/Nombre, Precio (o *Precio sin IVA*, como en `Wood_Origen_Central_Compras_V01.xlsx`), Coste, Unidad, Familia/Categoría, Enlace, Especificación, Disponibilidad. Primero **revisa sin guardar** (filas nuevas, a actualizar, rechazadas) y luego aplicas. El «Coste» importado se guarda como **coste profesional confirmado** (nunca como precio público).
+
+### 24.7 Pruebas
+
+`tests/purchasing-core.test.ts` (dinero, SSRF, robots.txt, lector seguro, parser de Virutalia con HTML real, adaptador genérico, tarifas), `tests/purchasing-sync.test.ts` (sin duplicados, historial, ausentes, bloqueo, reintentos, reanudación, tiempo, concurrencia, frecuencia), `tests/purchasing-admin.test.ts` (filtros, orden, grupos, materiales, SKU, comparación, exportación, tarifas) y `tests/purchasing-prisma.test.ts` (el mismo escenario sobre SQLite real con las migraciones). Turno 2: `tests/purchasing-catalog.test.ts` (descubrimiento, categorías, ciclo de vida, reanudación), `tests/purchasing-levels.test.ts` (tres niveles, presupuesto, borrador web, privacidad), `tests/purchasing-master.test.ts` (Excel maestro) y `tests/purchasing-security.test.ts` (URLs hostiles, DNS, redirecciones).
+
+### 24.8 Descubrir el catálogo completo y elegir categorías (turno 2)
+
+1. **Proveedores y sincronización › Añadir proveedor** (o **Analizar URL**): pega la URL principal. El sistema comprueba `robots.txt`, lee la portada y dice si la web es **compatible** (adaptador genérico), **necesita adaptador específico** o está **bloqueada** (nunca se elude). Los bloqueados (p. ej. Leroy Merlin: desafío CAPTCHA/DataDome) se crean **en pausa** y solo admiten tarifa importada.
+2. **Descubrir catálogo**: lee solo páginas de categorías (profundidad máx. 3, 300 categorías) y muestra un **árbol con estimación** de productos y de peticiones. No extrae fichas todavía.
+3. Marca las categorías que quieras y pulsa **Sincronizar seleccionadas** (o **Probar solo esta**). Las sincronizaciones por categoría son *acotadas*: nunca marcan productos como ausentes.
+4. **Ciclo de vida**: *Activo → Pausado* (bloquea el cron, permite lanzar a mano) → *Archivado* (bloquea todo y se oculta del catálogo; **no se borra nada**; se puede restaurar).
+5. Cada proveedor muestra nº de productos, última sincronización, frecuencia, compatibilidad e **historial de incidencias**.
+
+### 24.9 Tres niveles y reglas de seguridad comercial
+
+| Nivel | Qué es | Dónde |
+|---|---|---|
+| 1. Catálogo general | Ofertas de proveedores, tal como las publican | Compras › Proveedores |
+| 2. Materiales propios | Material canónico Wood Origen, **aprobado** por una persona, con SKU WO propio | Compras › Materiales |
+| 3. Producto web | **Borrador** creado desde un material aprobado, o enviado directamente desde el catálogo («Enviar a Productos») | Admin › Productos |
+
+- **Identificadores independientes:** referencia del proveedor, referencia FC del dossier y SKU Wood Origen son campos distintos; SKU y FC son únicos y solo se asignan con aprobación.
+- **Oferta lista para presupuestar** solo si tiene precio, moneda, unidad e IVA conocidos **y** precio verificado (leído en vivo o confirmado por una persona). Si no, queda marcada («unidad sin confirmar», «IVA sin confirmar», «histórico»…) y **no se usa para calcular presupuestos**. La más barata solo se marca entre ofertas comparables (misma moneda, unidad e IVA).
+- **Línea de presupuesto** (`/materials/[id]/quote-line`, `/materials/quote-draft`): requiere material aprobado, «disponible para presupuestos», unidad y precio de venta. El coste solo aparece si la oferta preferida está lista y el coste profesional está confirmado en la misma unidad; si no, queda vacío (nunca se estima). Crea un presupuesto en **borrador**; los presupuestos emitidos no se tocan.
+- **Borrador web** (`/materials/[id]/web-draft`): se crea siempre como **borrador**, sin costes ni notas; en `internal.*` solo guarda proveedor/referencia/URL. El precio sale «a consultar» salvo que haya precio de venta y unidad equivalente exacta. Es idempotente. Publicar sigue exigiendo que una persona redacte la descripción.
+- **Enviar a Productos (atajo desde el catálogo):** al seleccionar ofertas en Compras › Catálogo, elige una categoría web y pulsa **Enviar a Productos** (`POST /api/v1/admin/purchasing/products/web-drafts`, `MaterialBridgeService.sendOffersToProducts`). Crea un **borrador** por oferta en Admin › Productos, con el nombre de la oferta, precio «a consultar» (el precio del proveedor nunca pasa a la web), sin descripción ni fotos (las pone una persona) y con proveedor/referencia/URL solo en `internal.*`. Si la oferta ya está vinculada a un material aprobado se usa el flujo de ese material (precio de venta y SKU). No duplica: una oferta ya enviada (misma URL de proveedor) devuelve el borrador existente. Máximo 200 por envío. Después se sigue el flujo normal: completar → validar → publicar.
+- **Acciones rápidas:** selección múltiple en el catálogo (favoritos, disponibilizar), **comparar** ofertas equivalentes (diálogo), vincular una oferta a un material existente o crear un material **pendiente de aprobación**.
+
+### 24.10 Excel maestro (`WOOD_ORIGEN_Catalogo_Maestro.xlsm`)
+
+**Cómo se usa:** panel *Excel maestro* (Compras › Proveedores) o terminal: `npm run purchasing:import-master -- "C:\ruta\WOOD_ORIGEN_Catalogo_Maestro.xlsm"` (solo vista previa) y, si todo es correcto, añadiendo `--apply`. Opciones: `--captures` (trae «Capturas nuevas»), `--map=slug-del-excel:id-proveedor` (asigna a mano un proveedor del Excel a uno existente). Acepta `.xlsm` y `.xlsx`; solo se leen las celdas (las macros **nunca** se ejecutan).
+
+**Hojas del archivo vigente (inspeccionado de verdad; se reconocen por sus cabeceras, no por su nombre):**
+| Hoja | Rol | Qué aporta |
+|---|---|---|
+| **Catálogo** (278 filas) | principal | una fila por material y proveedor: categoría/subcategoría, coste sin IVA, referencia del proveedor, **referencia FC** («Ref. web»), vínculo y página del dossier, código WO solicitado, favorito propuesto, estado del precio |
+| **Materiales** (268 filas) | histórica | es el subconjunto antiguo de Catálogo: si ambas existen **manda Catálogo** y no se cuentan dos veces |
+| **Ofertas** (11 filas) | alternativas | otros proveedores para un mismo material (equivalencia, disponibilidad, PVP con IVA). Una misma referencia repetida (p. ej. «oferta 3 uds») se fusiona como nota; las filas de instrucciones se ignoran |
+
+**Qué hace con lo que YA existe (leído por el scraper):** cada fila se busca primero entre los productos del proveedor, por este orden: mismo código (importación previa) → **misma referencia de proveedor** → **mismo enlace de producto** (una portada nunca vale). Si lo encuentra y lo leyó el scraper, lo **enriquece**: añade código de catálogo, FC, SKU WO propuesto y una «tarifa de referencia» del Excel (se ve en la ficha, apartado *Excel maestro*), **sin tocar su precio publicado, unidad, IVA ni historial**. Eso se guarda aparte de los datos del scraper, así que **sobrevive a las siguientes lecturas**. Si no existe, se crea como oferta importada (precio histórico o sin verificar). Repetir la importación no duplica nada.
+
+**Proveedores:** se emparejan con los existentes por nombre o dominio (p. ej. «Obramat» ↔ obramat.es); si no hay pareja, se pueden asignar **a mano** en la vista previa (lista desplegable) o se crean **en pausa**. Nunca se crea un proveedor activo.
+
+**Reglas que no cambian:** «Coste sin IVA» se guarda como precio público del proveedor sin IVA (no como coste profesional confirmado); «Histórico 2025» queda como histórico; unidades «Pendiente» no son unidad (la oferta queda marcada); favoritos y «Presupuestar» del Excel solo son **propuestas** (no se activa nada); no se crean materiales propios, SKU ni FC definitivos; no se importan fotos; nada se borra; ninguna de estas ofertas sirve para presupuestar hasta que alguien confirme precio, unidad e IVA.
+
+**Importación real realizada (4 dic 2026) sobre la base local `prisma/dev.db`:** 282 ofertas nuevas de 9 proveedores (Obramat 19, Vive la Madera 220, Gabarró 27, Fustes Pram 5, Brico Depôt 5, Leroy Merlin 3 + Marketplace 1, Maderas Bedia y Cabarga 1, Bauhaus 1; los 9 **en pausa**), 220 con tarifa histórica y 62 sin verificar, 30 sin precio, 10 sin unidad, 56+ con referencia FC. Los 634 productos de Virutalia que ya había **no se tocaron** (el Excel no trae filas de Virutalia, por eso hubo 0 enriquecidos). Repetir la importación: 282 «sin cambios». Copia de seguridad previa de la base fuera del repositorio.
+
+### 24.11 Validación real (servidor de producción local, datos temporales)
+
+- 24 rutas de Compras + cron + importación de catálogo → **401 sin sesión**.
+- Descubrimiento de Virutalia con reinicio del servidor en medio (misma ejecución, 11 invocaciones, 63 peticiones): 62 categorías, 51 hojas, 706 productos listados.
+- Sincronización de la categoría Tarimas: 15 productos en 20 peticiones (= estimación). Reanudación del cron tras **matar el proceso**: la misma ejecución terminó (17 productos).
+- **Segunda web (prueba técnica del adaptador genérico): IKEA** (su `robots.txt` permite `/cat/` y `/p/`): análisis compatible, 24 productos; una ficha dio 49,99 € en stock y marcó honestamente unidad/IVA «sin confirmar». La confirmación de los términos de uso de cada web sigue siendo responsabilidad tuya.
+- **Leroy Merlin:** bloqueado (403 + CAPTCHA) → proveedor en pausa; necesita tarifa o feed autorizado. Fustes Pram: sin datos estructurados y precios por calculadora → necesita adaptador específico. Gabarró: `Crawl-delay: 180`. Obramat: listados sin JSON-LD de producto.
+- URLs hostiles (http, IP interna, puerto distinto, redirección a otro dominio, credenciales) → rechazadas.
+- Circuito proveedor → material → presupuesto borrador → borrador web: cubierto por `tests/purchasing-levels.test.ts` (con comprobación de que el DTO público no filtra costes ni notas).
+
+### 24.12 Producción (Vercel) y `npm audit`
+
+Resumen (detalle en [`docs/PRODUCCION_VERCEL.md`](docs/PRODUCCION_VERCEL.md)): el disco de Vercel es de solo lectura/efímero, así que ni el modo JSON ni SQLite (`dev.db`) sirven allí; propuesta no destructiva: PostgreSQL gestionado + baseline `prisma/postgres/0001_baseline.sql` (**no ejecutado**). `npm audit`: 4 avisos altos (prisma → deepmerge-ts / effect) resueltos con `overrides` en `package.json` → 0 vulnerabilidades.
+**Fallo de seguridad corregido:** `/api/v1/admin/catalog/import` no verificaba la sesión (falta de `await` y nombre de cookie erróneo); ahora devuelve 401 sin sesión.
+
+### 24.13 Límites actuales (sin ocultar nada)
+
+- No se usa Playwright: Virutalia e IKEA no lo necesitan. Si una web futura carga todo por JavaScript, se añadirá solo si sus condiciones lo permiten.
+- El lector genérico solo entiende datos estructurados estándar; para el resto hace falta un adaptador (opción B) o una tarifa (opción C).
+- El catálogo se filtra en memoria (válido hasta unos pocos miles de productos); con volúmenes mayores se pasarán los filtros a SQL.
+- El modo JSON es para desarrollo: en producción usa Prisma/PostgreSQL.
+- La lista de clientes de Mi Taller es aún un marcador de posición: al crear un presupuesto borrador hay que indicar el ID del cliente a mano.
+- Falta pantalla para añadir líneas a un presupuesto existente (hoy se crea un presupuesto borrador nuevo).
+- Conviene revisar las condiciones de uso de cada proveedor antes de activar la sincronización diaria y pedirles permiso para usar sus fotos.
+- Tras actualizar: reinicia `npm run dev` (el cliente Prisma cambió) y aplica la migración local con `npx prisma migrate deploy` (**no en producción todavía**).

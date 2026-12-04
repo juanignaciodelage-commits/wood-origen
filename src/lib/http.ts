@@ -21,6 +21,12 @@ export async function respond(run: () => Promise<unknown | Response>, init?: Res
   }
 }
 
+/** Como `respond`, pero marcando la respuesta como privada: nunca en caché del navegador, de la CDN ni de intermediarios. */
+export async function respondPrivate(run: () => Promise<unknown | Response>, init?: ResponseInit): Promise<Response> {
+  const res = await respond(run, init);
+  res.headers.set("Cache-Control", "private, no-store");
+  return res;
+}
 const PUBLIC_CACHE = { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" };
 
 /** GET público: lee el catálogo publicado y responde con caché corta. */

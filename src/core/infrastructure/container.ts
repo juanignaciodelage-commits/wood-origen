@@ -44,6 +44,15 @@ import {
 import { LocalMediaStorage } from "./storage/local-media-storage";
 import { HmacSessionService, InMemoryRateLimiter } from "./security/security";
 import { NextCacheInvalidator } from "./next/cache-invalidator";
+import { PurchasingAdminService } from "../application/purchasing/purchasing-admin-service";
+import { SupplierSyncService } from "../application/purchasing/sync-service";
+import { MasterImportService } from "../application/purchasing/master-import-service";
+import { MaterialBridgeService } from "../application/purchasing/material-bridge-service";
+import { SupplierOnboardingService } from "../application/purchasing/supplier-onboarding-service";
+import type { CanonicalMaterialRepository, PriceHistoryRepository, SupplierCategoryRepository, SupplierProductRepository, SupplierRepository, SyncLock, SyncRunRepository } from "../application/ports/purchasing-ports";
+import { JsonCanonicalMaterialRepository, JsonSupplierCategoryRepository, JsonPriceHistoryRepository, JsonSupplierProductRepository, JsonSupplierRepository, JsonSyncLock, JsonSyncRunRepository } from "./persistence/purchasing-json-repositories";
+import { SafeFetcher } from "./suppliers/http/safe-fetcher";
+import { adapterKeyForUrl, getAdapter, KNOWN_SUPPLIERS } from "./suppliers/registry";
 import { seedMockContent } from "./mock/seed"; // MOCK: borrar esta línea y el bloque "MOCK" de abajo
 
 export const systemClock: Clock = { now: () => new Date() };
@@ -70,6 +79,13 @@ interface Repositories {
   estimate: EstimateRepository;
   estimateLineItem: EstimateLineItemRepository;
   payment: PaymentRepository;
+  suppliers: SupplierRepository;
+  supplierProducts: SupplierProductRepository;
+  priceHistory: PriceHistoryRepository;
+  syncRuns: SyncRunRepository;
+  syncLock: SyncLock;
+  materials: CanonicalMaterialRepository;
+  supplierCategories: SupplierCategoryRepository;
 }
 
 /**
@@ -82,6 +98,7 @@ async function createRepositories(): Promise<Repositories> {
     const { getPrisma } = await import("./prisma/client");
     const rCommon = await import("./prisma/prisma-repositories");
     const rBackoffice = await import("./prisma/backoffice-prisma-repositories");
+    const rPurchasing = await import("./prisma/purchasing-prisma-repositories");
     const db = getPrisma();
     return {
       content: new rCommon.PrismaContentRepository(db),
@@ -96,6 +113,13 @@ async function createRepositories(): Promise<Repositories> {
       estimate: new rBackoffice.PrismaEstimateRepository(db),
       estimateLineItem: new rBackoffice.PrismaEstimateLineItemRepository(db),
       payment: new rBackoffice.PrismaPaymentRepository(db),
+      suppliers: new rPurchasing.PrismaSupplierRepository(db),
+      supplierProducts: new rPurchasing.PrismaSupplierProductRepository(db),
+      priceHistory: new rPurchasing.PrismaPriceHistoryRepository(db),
+      syncRuns: new rPurchasing.PrismaSyncRunRepository(db),
+      syncLock: new rPurchasing.PrismaSyncLock(db),
+      materials: new rPurchasing.PrismaCanonicalMaterialRepository(db),
+      supplierCategories: new rPurchasing.PrismaSupplierCategoryRepository(db),
     };
   }
   const dataDir = path.resolve(/* turbopackIgnore: true */ process.env.DATA_DIR ?? "./data");
@@ -112,6 +136,13 @@ async function createRepositories(): Promise<Repositories> {
     estimate: new JsonEstimateRepository(dataDir),
     estimateLineItem: new JsonEstimateLineItemRepository(dataDir),
     payment: new JsonPaymentRepository(dataDir),
+    suppliers: new JsonSupplierRepository(dataDir),
+    supplierProducts: new JsonSupplierProductRepository(dataDir),
+    priceHistory: new JsonPriceHistoryRepository(dataDir),
+    syncRuns: new JsonSyncRunRepository(dataDir),
+    syncLock: new JsonSyncLock(dataDir),
+    materials: new JsonCanonicalMaterialRepository(dataDir),
+    supplierCategories: new JsonSupplierCategoryRepository(dataDir),
   };
 }
 
@@ -139,13 +170,35 @@ async function build() {
   const publicContent = new PublicContentService(content, media);
   const backoffice = new BackofficeService(customer, project, invoice, invoiceLineItem, expense, estimate, estimateLineItem, payment, audit, systemClock, randomIds);
   const catalogAdmin = new CatalogAdminService(content);
+  const contentAdmin = new ContentAdminService(content, media, audit, cache, systemClock, randomIds);
+  const purchasing = new PurchasingAdminService(repos.suppliers, repos.supplierProducts, repos.priceHistory, repos.syncRuns, repos.supplierCategories, repos.materials, audit, systemClock, randomIds, KNOWN_SUPPLIERS, adapterKeyForUrl);
+  const masterImport = new MasterImportService(repos.suppliers, repos.supplierProducts, repos.priceHistory, audit, systemClock, randomIds);
+  const materialBridge = new MaterialBridgeService(repos.materials, repos.supplierProducts, repos.suppliers, contentAdmin, backoffice, audit, systemClock);
+  const supplierOnboarding = new SupplierOnboardingService(purchasing, getAdapter, adapterKeyForUrl, (hosts) => new SafeFetcher({ allowedHosts: hosts }), () => new Date());
+  const purchasingSync = new SupplierSyncService(
+    repos.suppliers,
+    repos.supplierProducts,
+    repos.priceHistory,
+    repos.syncRuns,
+    repos.syncLock,
+    repos.supplierCategories,
+    getAdapter,
+    (supplier) => new SafeFetcher({ allowedHosts: supplier.allowedHosts }),
+    systemClock,
+    randomIds,
+  );
 
   return {
     session,
     publicContent,
     backoffice,
     catalogAdmin,
-    contentAdmin: new ContentAdminService(content, media, audit, cache, systemClock, randomIds),
+    purchasing,
+    purchasingSync,
+    masterImport,
+    materialBridge,
+    supplierOnboarding,
+    contentAdmin,
     mediaAdmin: new MediaAdminService(media, storage, content, audit, systemClock, randomIds),
     requestsAdmin: new RequestsAdminService(requests, audit, systemClock),
     dashboard: new DashboardService(content, requests, audit),

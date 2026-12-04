@@ -12,6 +12,9 @@
     "DATA_PROVIDER": "prisma",
     "USE_MOCK_DATA": "false"
   },
+  "crons": [
+    { "path": "/api/v1/cron/purchasing-sync", "schedule": "0 4 * * *" }
+  ],
   "git": {
     "deploymentEnabled": {
       "main": true

@@ -25,6 +25,13 @@ const NAV: { label: string; items: { href: string; label: string; icon: IconName
     ],
   },
   { label: "Gestión", items: [{ href: "/admin/requests", label: "Solicitudes", icon: "inbox" }] },
+  {
+    label: "Compras",
+    items: [
+      { href: "/admin/purchasing", label: "Proveedores", icon: "tools" },
+      { href: "/admin/purchasing/materials", label: "Materiales", icon: "layers" },
+    ],
+  },
 ];
 
 export function AdminShell({ newRequests, children }: { newRequests: number; children: ReactNode }) {

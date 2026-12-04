@@ -323,3 +323,167 @@ model Payment {
   @@index([date])
   @@index([status])
 }
+
+/* ════════════════════════════════════════════════════════════════
+   CENTRAL DE COMPRAS MULTIPROVEEDOR (Admin > Compras)
+   Tablas NUEVAS y aditivas: no tocan presupuestos, facturas ni contenido.
+   ════════════════════════════════════════════════════════════════ */
+
+model Supplier {
+  id                     String   @id
+  slug                   String   @unique
+  name                   String
+  baseUrl                String
+  adapterKey             String
+  allowedHosts           Json // string[]
+  imageHosts             Json // string[]
+  startUrls              Json // string[]
+  active                 Boolean  @default(true)
+  syncFrequency          String   @default("manual") // manual | hourly | daily | weekly
+  showImagesInAdmin      Boolean  @default(true)
+  imagesAuthorizedForWeb Boolean  @default(false)
+  notes                  String   @default("")
+  lastSyncAt             DateTime?
+  lastSyncStatus         String?
+  status                 String   @default("active") // active | paused | archived (el campo "active" queda como espejo)
+  archivedAt             DateTime?
+  discoveredAt           DateTime?
+  compatibility          Json? // { status, detail, checkedAt }
+  createdAt              DateTime
+  updatedAt              DateTime
+
+  products   SupplierProduct[]
+  runs       SupplierSyncRun[]
+  categories SupplierCategory[]
+}
+
+// Oferta de un proveedor. Clave natural (supplierId, externalId): el upsert nunca duplica.
+model SupplierProduct {
+  id                  String    @id
+  supplierId          String
+  supplier            Supplier  @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  externalId          String
+  data                Json // NormalizedProduct (formato común versionado)
+  contentHash         String
+  status              String    @default("active") // active | absent (nunca se borra)
+  absentSince         DateTime?
+  firstSeenAt         DateTime
+  lastSeenAt          DateTime
+  lastChangedAt       DateTime
+  lastDetailAt        DateTime?
+  lastPriceChangeAt   DateTime?
+  lastRunId           String?
+  favorite            Boolean   @default(false)
+  selectedForQuotes   Boolean   @default(false)
+  approvedForWeb      Boolean   @default(false)
+  canonicalMaterialId String?
+  canonicalMaterial   CanonicalMaterial? @relation(fields: [canonicalMaterialId], references: [id], onDelete: SetNull)
+  linkStatus          String    @default("unlinked")
+  professionalCost    Json? // coste profesional confirmado (solo interno)
+  priceStatus         String    @default("live") // live | historic | unverified
+  priceAsOf           DateTime?
+  priceConfirmation   Json? // unidad / IVA / vigencia confirmadas por una persona
+  identifiers         Json? // { catalogCode, fcReference, proposedWoSku }: independientes entre sí
+  origin              String    @default("web") // web | import
+  createdAt           DateTime
+  updatedAt           DateTime
+
+  history SupplierPriceHistory[]
+
+  @@unique([supplierId, externalId])
+  @@index([supplierId, status])
+  @@index([canonicalMaterialId])
+}
+
+model SupplierPriceHistory {
+  id                String   @id
+  supplierProductId String
+  supplierProduct   SupplierProduct @relation(fields: [supplierProductId], references: [id], onDelete: Cascade)
+  runId             String?
+  observedAt        DateTime
+  amount            String? // decimal string
+  previousAmount    String?
+  currency          String?
+  taxIncluded       Boolean?
+  priceUnit         String?
+  source            String   @default("sync") // sync | import | manual
+
+  @@index([supplierProductId, observedAt])
+}
+
+model SupplierSyncRun {
+  id           String    @id
+  supplierId   String
+  supplier     Supplier  @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  trigger      String // manual | cron | cli
+  status       String // running | paused | completed | partial | failed | blocked
+  startedAt    DateTime
+  heartbeatAt  DateTime
+  finishedAt   DateTime?
+  cursor       Json // cola pendiente (reanudación)
+  stats        Json
+  changes      Json
+  incidents    Json
+  invocations  Int       @default(0)
+  kind         String    @default("sync") // sync | discover
+
+  @@index([supplierId, startedAt])
+}
+
+// Categorías descubiertas de un proveedor (vista previa del catálogo y selección para importar).
+model SupplierCategory {
+  id            String    @id
+  supplierId    String
+  supplier      Supplier  @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  key           String // "id:<externo>" o URL
+  url           String
+  parentKey     String?
+  name          String
+  path          Json // string[]
+  depth         Int       @default(0)
+  kind          String    @default("unknown") // branch | leaf | unknown
+  productCount  Int?
+  selected      Boolean   @default(false)
+  discoveredAt  DateTime
+  lastSeenAt    DateTime
+  lastSyncAt    DateTime?
+  lastRunId     String?
+  lastRunStatus String?
+  createdAt     DateTime
+  updatedAt     DateTime
+
+  @@unique([supplierId, key])
+  @@index([supplierId, selected])
+}
+
+// Un único bloqueo por proveedor: impide ejecuciones simultáneas.
+model SupplierSyncLock {
+  supplierId String   @id
+  owner      String
+  expiresAt  DateTime
+}
+
+// Material canónico Wood Origen: agrupa referencias equivalentes de distintos proveedores.
+model CanonicalMaterial {
+  id               String   @id
+  name             String
+  status           String   @default("pending_approval") // pending_approval | approved | archived
+  approvedBy       String?
+  approvedAt       DateTime?
+  favorite         Boolean  @default(false)
+  selectedForQuotes Boolean @default(false)
+  webProductId     String? // borrador de producto web creado desde este material
+  category         String?
+  unit             String?
+  notes            String   @default("")
+  woSku            String?  @unique // solo por aprobación explícita
+  fcReference      String?
+  skuApprovedBy    String?
+  skuApprovedAt    DateTime?
+  salePrice        String? // precio de venta Wood Origen (decimal string)
+  preferredOfferId String?
+  createdAt        DateTime
+  updatedAt        DateTime
+
+  offers SupplierProduct[]
+}

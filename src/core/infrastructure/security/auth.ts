@@ -12,7 +12,7 @@ import { getContainer } from "../container";
 export async function requireAdmin(req: NextRequest) {
   try {
     const container = await getContainer();
-    const token = req.cookies.get("admin-session")?.value;
+    const token = req.cookies.get("wo_admin")?.value;
 
     const verified = container.session.verify(token);
     return verified ? { email: verified.subject } : null;

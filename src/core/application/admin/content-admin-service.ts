@@ -63,6 +63,11 @@ export class ContentAdminService {
     return records.map((r) => this.summarize(r)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }
 
+  /** Registros no archivados de una colección cuyo borrador cumple la condición (uso interno del admin). */
+  async findDrafts(collection: CollectionKey, match: (draft: any) => boolean): Promise<ContentRecord[]> {
+    return (await this.repo.list(collection)).filter((r) => r.status !== "archived" && match(r.draft));
+  }
+
   async get(collection: CollectionKey, id: string): Promise<ContentRecord> {
     const record = await this.repo.get(collection, id);
     if (!record) throw notFound("Registro");
