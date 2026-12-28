@@ -6,12 +6,12 @@ import type { PublicCategory } from "@/core/application/public/dto";
 import styles from "./SiteChrome.module.css";
 
 const solutionLinks = [
-  { label: "Pérgolas y estructuras", description: "Crear sombra junto a casa o en el jardín.", href: "/pergolas", image: "/images/wo-master/pergola.webp" },
-  { label: "Tarimas exteriores", description: "Instalar o renovar el suelo de tu terraza.", href: "/tarimas", image: "/images/wo-master/deck.webp" },
-  { label: "Vallas y cerramientos", description: "Ganar privacidad sin perder luz.", href: "/vallas", image: "/images/wo-studios/fence.webp" },
-  { label: "Celosías", description: "Filtrar luz y separar espacios.", href: "/celosias", image: "/images/wo-studios/lattice.webp" },
-  { label: "Revestimientos exteriores", description: "Vestir una fachada, una pared o un techo.", href: "/revestimientos", image: "/images/wo-master/cladding.webp" },
-  { label: "Mantenimiento y reparaciones", description: "Recuperar la madera que ya tienes.", href: "/mantenimiento", image: "/images/wo-master/restore.webp" },
+  { label: "Pérgolas", description: "Sombra y arquitectura exterior.", href: "/pergolas", image: "/images/wo-master/pergola.webp" },
+  { label: "Tarimas", description: "Terrazas, jardines y piscinas.", href: "/tarimas", image: "/images/wo-master/deck.webp" },
+  { label: "Vallas", description: "Privacidad y límites naturales.", href: "/vallas", image: "/images/wo-studios/fence.webp" },
+  { label: "Celosías", description: "Luz, sombra y separación.", href: "/celosias", image: "/images/wo-studios/lattice.webp" },
+  { label: "Revestimientos", description: "Fachadas y superficies exteriores.", href: "/revestimientos", image: "/images/wo-master/cladding.webp" },
+  { label: "Mantenimiento", description: "Recuperar y proteger la madera.", href: "/mantenimiento", image: "/images/wo-master/restore.webp" },
 ] as const;
 
 export function SiteNav({categories}:{categories:PublicCategory[]}){
@@ -125,7 +125,7 @@ export function SiteNav({categories}:{categories:PublicCategory[]}){
 
    {mobileOpen&&(
     <div id="mobile-navigation" className={styles.mobileMenu}>
-     <Link className={styles.mobileCta} href="/contacto" onClick={()=>setMobileOpen(false)}>Iniciar un proyecto</Link>
+     <Link className={styles.mobileCta} href="/contacto" onClick={()=>setMobileOpen(false)}>Contacto</Link>
      <button
       className={styles.mobileSolutionsButton}
       type="button"

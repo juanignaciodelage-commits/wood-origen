@@ -15,186 +15,206 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const solutions = [
+  {
+    title: "Pérgolas",
+    href: "/pergolas",
+    image: "/images/wo-master/pergola.webp",
+  },
+  {
+    title: "Tarimas",
+    href: "/tarimas",
+    image: "/images/wo-master/deck.webp",
+  },
+  {
+    title: "Vallas y celosías",
+    href: "/vallas",
+    image: "/images/wo-studios/fence.webp",
+  },
+  {
+    title: "Revestimientos",
+    href: "/revestimientos",
+    image: "/images/wo-master/cladding.webp",
+  },
+  {
+    title: "Mantenimiento",
+    href: "/mantenimiento",
+    image: "/images/wo-master/maintenance.webp",
+  },
+];
+
+const materials = [
+  {
+    title: "Maderas naturales",
+    href: "/productos",
+    image: "/images/wo-studios/horizontal.webp",
+  },
+  {
+    title: "Revestimientos",
+    href: "/revestimientos",
+    image: "/images/wo-studios/cladding.webp",
+  },
+  {
+    title: "Celosías",
+    href: "/celosias",
+    image: "/images/wo-studios/lattice.webp",
+  },
+];
+
 export default async function HomePage() {
-  const catalog = await getCatalog();
-  const featuredProducts = catalog.listProducts({ pageSize: 6 }).items.filter((product) => product.category?.id !== "cat_pergolas").filter((product) => product.image).slice(0, 3);
-  const featuredProjects = catalog.listProjects().filter((project) => project.image).slice(0, 2);
-
-  const families = [
-    { title: "Pérgolas", href: "/pergolas", image: "/images/wo-master/pergola.webp" },
-    { title: "Tarimas", href: "/tarimas", image: "/images/wo-master/deck.webp" },
-    { title: "Vallas y celosías", href: "/vallas", image: "/images/wo-studios/fence.webp" },
-    { title: "Revestimientos", href: "/revestimientos", image: "/images/wo-master/cladding.webp" },
-    { title: "Mantenimiento", href: "/mantenimiento", image: "/images/wo-master/maintenance.webp" },
-  ];
-
   return (
-    <>
-      <div className={`${styles.shell} ${homeStyles.homeShell}`}>
-        <section className={`${styles.section} ${homeStyles.homeIntro}`}>
-          <div className={`${styles.hero} ${homeStyles.homeHero}`}>
-            <div className={`${styles.heroCopy} ${homeStyles.homeHeroCopy}`}>
-              <span className={homeStyles.heroEyebrow}>El Masnou · Barcelona · Maresme</span>
-              <h1>Arquitectura exterior en madera</h1>
-              <p>Pérgolas, tarimas y revestimientos diseñados para vivir el exterior.</p>
-              <div className={`${styles.actions} ${homeStyles.homeHeroActions}`}>
-                <Link className={`${styles.primary} ${homeStyles.homePrimary}`} href="/contacto">Iniciar un proyecto</Link>
-              </div>
-            </div>
-            <div className={`${styles.heroMedia} ${homeStyles.homeHeroMedia}`}>
+    <div className={`${styles.shell} ${homeStyles.homeShell}`}>
+      <section className={homeStyles.hero}>
+        <Image
+          src={heroImage}
+          alt="Recreación IA de una vivienda mediterránea con pérgola y tarima de madera"
+          fill
+          priority
+          sizes="100vw"
+          className={homeStyles.heroImage}
+        />
+        <div className={homeStyles.heroShade} />
+        <div className={homeStyles.heroCopy}>
+          <span className={homeStyles.heroBrand}>WOOD ORIGEN</span>
+          <h1>El origen de<br />grandes espacios.</h1>
+          <p>Madera. Diseño. Construcción.</p>
+          <div className={homeStyles.heroActions}>
+            <Link className={homeStyles.heroPrimary} href="#soluciones">
+              Descubre nuestras soluciones
+            </Link>
+            <Link className={homeStyles.heroSecondary} href="/productos">
+              Explorar materiales
+            </Link>
+          </div>
+        </div>
+        <span className={homeStyles.imageCaption}>Recreación IA</span>
+      </section>
+
+      <section id="soluciones" className={homeStyles.solutions}>
+        <div className={homeStyles.sectionHeading}>
+          <span className={homeStyles.kicker}>Soluciones</span>
+          <h2>Otra forma de vivir el exterior.</h2>
+        </div>
+        <div className={homeStyles.solutionGrid}>
+          {solutions.map((solution, index) => (
+            <Link
+              key={solution.href}
+              href={solution.href}
+              className={`${homeStyles.solutionCard} ${homeStyles[`solutionCard${index + 1}`]}`}
+            >
               <Image
-                src={heroImage}
-                alt="Recreación IA de un espacio exterior con pérgola y tarima de madera"
+                src={solution.image}
+                alt=""
                 fill
-                priority
-                sizes="100vw"
+                sizes={index === 0 ? "(max-width:700px) 100vw, 50vw" : "(max-width:700px) 50vw, 25vw"}
               />
-              <span className={homeStyles.imageCaption}>Recreación IA</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="soluciones" className={`${styles.section} ${homeStyles.homeSection}`}>
-          <div className={homeStyles.sectionHeading}>
-            <div>
-              <span className={homeStyles.eyebrow}>Soluciones</span>
-              <h2 className={homeStyles.sectionTitle}>Construye el exterior que quieres</h2>
-            </div>
-            <Link className={homeStyles.textLink} href="/productos">Ver materiales →</Link>
-          </div>
-          <div className={homeStyles.familiesGrid}>
-            {families.map((family) => (
-              <Link key={family.href} href={family.href} className={homeStyles.familyCard}>
-                <div className={homeStyles.familyMedia}>
-                  <Image src={family.image} alt="" fill sizes="(max-width:700px) 50vw, 20vw" />
-                </div>
-                <div className={homeStyles.familyBody}>
-                  <h3>{family.title}</h3>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {featuredProducts.length > 0 && (
-          <section className={`${styles.section} ${homeStyles.homeSection}`}>
-            <div className={homeStyles.sectionHeading}>
-              <div>
-                <span className={homeStyles.eyebrow}>Materiales</span>
-                <h2 className={homeStyles.sectionTitle}>Maderas y acabados</h2>
-              </div>
-              <Link className={homeStyles.textLink} href="/productos">Ver todos →</Link>
-            </div>
-            <div className={homeStyles.materialGrid}>
-              {featuredProducts.map((product) => (
-                <Link key={product.id} href={`/productos/${product.slug}`} className={homeStyles.featuredCard}>
-                  <div className={homeStyles.featuredMedia}>
-                    {product.image
-                      ? <Image src={product.image.url} alt={product.image.alt || product.name} fill sizes="(max-width:700px) 100vw, 33vw" />
-                      : null}
-                  </div>
-                  <div className={homeStyles.featuredBody}>
-                    <h3>{product.name}</h3>
-                    {product.category?.name && <p>{product.category.name}</p>}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section className={`${styles.section} ${homeStyles.homeSection}`}>
-          <div className={homeStyles.pergolaFeature}>
-            <div className={homeStyles.pergolaCopy}>
-              <span className={homeStyles.eyebrow}>Pérgolas y estructuras</span>
-              <h2 className={homeStyles.sectionTitle}>Una pérgola para tu terraza</h2>
-              <p>¿Junto a la casa o en medio del jardín? Empieza por dónde quieres la sombra.</p>
-              <div className={homeStyles.modelNames}>
-                {[["Origen","origen"],["Adosada","adosada"],["Modular","modular"]].map(([name,model])=>(
-                  <Link key={model} href={`/pergolas?modelo=${model}`}>{name}<span aria-hidden="true">→</span></Link>
-                ))}
-              </div>
-              <Link className={styles.primary} href="/pergolas">Diseñar mi pérgola</Link>
-            </div>
-            <div className={homeStyles.pergolaMedia}>
-              <Image src="/images/wo-pergolas/concept.webp" alt="Recreación IA de una pérgola de madera junto a una vivienda" fill sizes="(max-width:700px) 100vw, 55vw" />
-              <span>Recreación IA</span>
-            </div>
-          </div>
-        </section>
-
-        <section className={`${styles.section} ${homeStyles.homeSection}`}>
-          <div className={homeStyles.inspirationHead}>
-            <div>
-              <span className={homeStyles.eyebrow}>Ideas para el exterior</span>
-              <h2 className={homeStyles.sectionTitle}>Cómo resolvemos los encuentros</h2>
-            </div>
-            <Link className={homeStyles.textLink} href="/inspiracion">Ver inspiración →</Link>
-          </div>
-          {featuredProjects.length > 0 ? (
-            <Link href={`/proyectos/${featuredProjects[0].slug}`} className={homeStyles.inspirationFeature}>
-              <div className={homeStyles.inspirationMain}>
-                {featuredProjects[0].image ? <Image src={featuredProjects[0].image.url} alt={featuredProjects[0].image.alt || featuredProjects[0].name} fill sizes="(max-width:700px) 100vw, 58vw" /> : null}
-              </div>
-              <div className={homeStyles.inspirationCopy}>
-                <span>{featuredProjects[0].conceptual ? "Idea conceptual" : "Proyecto"}</span>
-                <h3>{featuredProjects[0].name}</h3>
-                <p>{featuredProjects[0].summary}</p>
+              <div className={homeStyles.solutionShade} />
+              <div className={homeStyles.solutionTitle}>
+                <h3>{solution.title}</h3>
+                <span aria-hidden="true">→</span>
               </div>
             </Link>
-          ) : (
-            <div className={homeStyles.detailFeature}>
-              <span>Detalle constructivo</span>
-              <h3>El borde de una tarima</h3>
-              <p>Antes de colocar las tablas, revisamos cómo termina el suelo junto a la puerta y por dónde saldrá el agua.</p>
-              <Link className={homeStyles.textLink} href="/tarimas">Ver soluciones de tarima →</Link>
-            </div>
-          )}
-        </section>
+          ))}
+        </div>
+      </section>
 
-        <section className={`${styles.section} ${homeStyles.homeSection}`}>
-          <h2 className={homeStyles.sectionTitle}>Cómo trabajamos</h2>
-          <div className={homeStyles.flowSteps}>
-            <div className={homeStyles.step}>
-              <h3>Cuéntanos tu idea</h3>
-              <p>Una foto y el municipio nos ayudan a situarnos.</p>
-            </div>
-            <div className={homeStyles.step}>
-              <h3>Elegimos y medimos</h3>
-              <p>Revisamos el espacio y elegimos los materiales contigo.</p>
-            </div>
-            <div className={homeStyles.step}>
-              <h3>Presupuestamos e instalamos</h3>
-              <p>Con tu aprobación, acordamos el suministro y el montaje.</p>
-            </div>
+      <section className={homeStyles.materials}>
+        <div className={homeStyles.sectionHeading}>
+          <div>
+            <span className={homeStyles.kicker}>Maderera digital</span>
+            <h2>La materia prima de tus ideas.</h2>
           </div>
-        </section>
+          <Link className={homeStyles.textLink} href="/productos">
+            Ver la biblioteca completa
+          </Link>
+        </div>
+        <div className={homeStyles.materialGrid}>
+          {materials.map((material) => (
+            <Link key={material.title} href={material.href} className={homeStyles.materialCard}>
+              <div className={homeStyles.materialMedia}>
+                <Image
+                  src={material.image}
+                  alt=""
+                  fill
+                  sizes="(max-width:700px) 100vw, 33vw"
+                />
+              </div>
+              <div className={homeStyles.materialTitle}>
+                <h3>{material.title}</h3>
+                <span aria-hidden="true">→</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-        <section className={`${styles.section} ${homeStyles.homeSection}`}>
-          <div className={homeStyles.professionalFeature}>
-            <div>
-              <span className={homeStyles.eyebrow}>Profesionales</span>
-              <h2>¿Trabajas en un proyecto de exterior?</h2>
-            </div>
-            <p>Colaboramos con estudios de arquitectura y valoramos intervenciones en terrazas de restaurantes y hoteles.</p>
-            <Link className={homeStyles.textLink} href="/profesionales">Área de profesionales →</Link>
+      <section className={homeStyles.inspiration}>
+        <div className={homeStyles.sectionHeading}>
+          <div>
+            <span className={homeStyles.kicker}>Inspiración</span>
+            <h2>Espacios naturales.</h2>
           </div>
-        </section>
+          <Link className={homeStyles.textLink} href="/inspiracion">
+            Ver inspiración
+          </Link>
+        </div>
+        <div className={homeStyles.inspirationGrid}>
+          <Link href="/pergolas" className={`${homeStyles.inspirationCard} ${homeStyles.inspirationMain}`}>
+            <Image src="/images/wo-studios/solid.webp" alt="Referencia visual de un espacio exterior" fill sizes="(max-width:700px) 100vw, 58vw" />
+            <div className={homeStyles.inspirationLabel}>
+              <span>Referencia visual</span>
+              <h3>Pérgolas y sombra</h3>
+            </div>
+          </Link>
+          <Link href="/revestimientos" className={homeStyles.inspirationCard}>
+            <Image src="/images/wo-studios/cladding.webp" alt="Referencia visual de revestimiento exterior" fill sizes="(max-width:700px) 50vw, 25vw" />
+            <div className={homeStyles.inspirationLabel}>
+              <span>Referencia visual</span>
+              <h3>Revestimientos</h3>
+            </div>
+          </Link>
+          <Link href="/vallas" className={homeStyles.inspirationCard}>
+            <Image src="/images/wo-studios/fence.webp" alt="Referencia visual de cerramiento exterior" fill sizes="(max-width:700px) 50vw, 25vw" />
+            <div className={homeStyles.inspirationLabel}>
+              <span>Referencia visual</span>
+              <h3>Privacidad</h3>
+            </div>
+          </Link>
+        </div>
+      </section>
 
-        <section className={`${styles.section} ${homeStyles.homeSection}`}>
-          <div className={homeStyles.finalCta}>
-            <div>
-              <span className={homeStyles.eyebrow}>Cuéntanos qué tienes en mente</span>
-              <h2>Hablemos de tu próximo proyecto</h2>
-              <p>Asesoramiento, suministro e instalación en Barcelona y Maresme.</p>
-            </div>
-            <div className={homeStyles.finalActions}>
-              <Link href="/contacto" className={styles.primary}>Solicitar una visita</Link>
-              <Link href="/contacto" className={styles.secondary}>Contactar</Link>
-            </div>
-          </div>
-        </section>
-      </div>
-    </>
+      <section className={homeStyles.craft}>
+        <div className={homeStyles.craftMedia}>
+          <Image
+            src="/images/wo-master/replace.webp"
+            alt="Visualización de mantenimiento y sustitución de elementos exteriores"
+            fill
+            sizes="(max-width:700px) 100vw, 55vw"
+          />
+          <span className={homeStyles.craftImageLabel}>Visualización conceptual</span>
+        </div>
+        <div className={homeStyles.craftCopy}>
+          <span className={homeStyles.kicker}>Nuestro oficio</span>
+          <h2>Diseñamos.<br />Construimos.<br />Cuidamos.</h2>
+          <p>Acompañamos cada proyecto desde la elección de la madera hasta la instalación y el mantenimiento.</p>
+          <Link className={homeStyles.craftLink} href="/contacto">
+            Hablar de tu proyecto
+          </Link>
+        </div>
+      </section>
+
+      <section className={homeStyles.finalCta}>
+        <div>
+          <span className={homeStyles.kicker}>Wood Origen</span>
+          <h2>Construyamos algo natural.</h2>
+        </div>
+        <div className={homeStyles.finalActions}>
+          <Link className={homeStyles.finalPrimary} href="/contacto">
+            Iniciar un proyecto
+          </Link>
+          <span>Barcelona y Maresme</span>
+        </div>
+      </section>
+    </div>
   );
 }
