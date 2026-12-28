@@ -155,7 +155,7 @@ export default async function HomePage() {
             <h2>Espacios naturales.</h2>
           </div>
           <Link className={homeStyles.textLink} href="/inspiracion">
-            Ver inspiración
+            Explora todas las posibilidades
           </Link>
         </div>
         <div className={homeStyles.inspirationGrid}>

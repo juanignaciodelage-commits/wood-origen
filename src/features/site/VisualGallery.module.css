@@ -1,0 +1,289 @@
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 22px;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter,
+.filterActive {
+  flex: none;
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid #d9d7cc;
+  border-radius: 999px;
+  background: #faf9f5;
+  color: #40472c;
+  font-family: var(--font-manrope-loaded, "Manrope"), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filterActive {
+  border-color: #40472c;
+  background: #40472c;
+  color: #faf9f5;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 8px;
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+  min-height: 280px;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: #e9e4da;
+  color: white;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.tile1,
+.tile5 {
+  grid-column: span 2;
+  min-height: 360px;
+}
+
+.tileImage {
+  object-fit: cover;
+  transition: transform 320ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.tile:hover .tileImage,
+.tile:focus-visible .tileImage {
+  transform: scale(1.018);
+}
+
+.tileShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(24, 27, 20, .62) 100%);
+}
+
+.tileCaption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: grid;
+  gap: 4px;
+}
+
+.tileCaption > span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.tileCaption strong {
+  font-family: var(--font-heading-loaded, "Newsreader"), Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 58px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #171915;
+  color: #faf9f5;
+}
+
+.lightboxMedia {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lightboxImage {
+  object-fit: contain;
+}
+
+.close,
+.arrow {
+  position: absolute;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 50%;
+  background: rgba(23, 25, 21, .72);
+  color: white;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.close {
+  right: 18px;
+  top: 18px;
+}
+
+.arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.arrowPrevious {
+  left: 7px;
+}
+
+.arrowNext {
+  right: 7px;
+}
+
+.lightboxDetails {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 4px 24px;
+  padding: 16px 24px 20px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.lightboxDetails > span {
+  grid-column: 1;
+  color: #d9bc99;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.lightboxDetails h2 {
+  grid-column: 1;
+  margin: 0;
+  color: white;
+  font-family: var(--font-heading-loaded, "Newsreader"), Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.lightboxDetails p {
+  grid-column: 1;
+  margin: 0;
+  color: rgba(255, 255, 255, .72);
+  font-size: 13px;
+}
+
+.lightboxActions {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  display: flex;
+  gap: 8px;
+}
+
+.lightboxActions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: 4px;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lightboxActions a:last-child {
+  border-color: #faf9f5;
+  background: #faf9f5;
+  color: #24271f;
+}
+
+@media (max-width: 1100px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .filters {
+    padding-bottom: 16px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .tile,
+  .tile1,
+  .tile5 {
+    min-height: 210px;
+  }
+
+  .tile1,
+  .tile5 {
+    grid-column: span 2;
+  }
+
+  .tileCaption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .tileCaption strong {
+    font-size: 16px;
+  }
+
+  .lightbox {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+
+  .lightboxDetails {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding: 12px 16px 16px;
+  }
+
+  .lightboxDetails h2 {
+    font-size: 24px;
+  }
+
+  .lightboxActions {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 10px;
+  }
+
+  .lightboxActions a {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .arrowPrevious {
+    left: 2px;
+  }
+
+  .arrowNext {
+    right: 2px;
+  }
+}
