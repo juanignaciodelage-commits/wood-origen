@@ -42,6 +42,32 @@ export default async function TarimasPage({ searchParams }: { searchParams: Prom
       </section>
 
       <Container>
+        <section style={{ paddingBlock: "clamp(48px, 6vw, 88px) 24px" }}>
+          <div className={styles.sectionHeading}>
+            <div>
+              <span className={styles.kicker}>Aplicaciones reales</span>
+              <h2>La tarima en su contexto.</h2>
+            </div>
+          </div>
+          <div className={listingStyles.applicationGrid}>
+            {[
+              ["Pino tratado","/images/v8/realismo/tarimas/WO-ED-04-01.webp","Patio exterior"],
+              ["Iroko","/images/v8/realismo/tarimas/WO-ED-04-02.webp","Balcón"],
+              ["Bambú caramelo","/images/v8/realismo/tarimas/WO-ED-04-03.webp","Jardín"],
+              ["Composite","/images/v8/realismo/tarimas/WO-ED-04-04.webp","Ático"],
+              ["Elondo","/images/v8/realismo/tarimas/WO-ED-04-05.webp","Piscina"],
+              ["Detalle","/images/v8/realismo/detalles/WO-ED-04-14.webp","Instalación"],
+            ].map(([name,image,label],index)=>(
+              <article key={name} className={`${listingStyles.applicationCard} ${index < 2 ? listingStyles.applicationFeature : ""}`}>
+                <Image src={image} alt={`Visualización conceptual: ${name}`} fill sizes="(max-width:700px) 50vw, 25vw" style={{objectFit:"cover"}} />
+                <div style={{position:"absolute",left:12,right:12,bottom:12,color:"white",textShadow:"0 1px 12px rgba(0,0,0,.6)"}}>
+                  <small style={{display:"block",fontSize:10,textTransform:"uppercase",letterSpacing:".12em"}}>{label}</small>
+                  <strong style={{fontFamily:"var(--font-heading-loaded,Georgia)",fontSize:22,fontWeight:400}}>{name}</strong>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
         <section style={{ paddingBlock: "clamp(48px, 6vw, 88px)" }}>
           <div className={styles.sectionHeading}>
             <div>

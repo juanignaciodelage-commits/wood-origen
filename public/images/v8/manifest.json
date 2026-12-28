@@ -1,0 +1,160 @@
+{
+  "collection": "Wood Origen · Editorial 04 · Realismo cotidiano",
+  "version": 1,
+  "images": [
+    {
+      "id": "WO-ED-04-01",
+      "name": "Pino tratado · patio de vivienda",
+      "src": "/images/v8/realismo/tarimas/WO-ED-04-01.webp",
+      "family": "Tarimas",
+      "subfamily": "Aplicación",
+      "alt": "Pino tratado · patio de vivienda (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/tarimas",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-02",
+      "name": "Iroko · balcón reformado",
+      "src": "/images/v8/realismo/tarimas/WO-ED-04-02.webp",
+      "family": "Tarimas",
+      "subfamily": "Aplicación",
+      "alt": "Iroko · balcón reformado (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/tarimas",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-03",
+      "name": "Bambú termodensificado · caramelo",
+      "src": "/images/v8/realismo/tarimas/WO-ED-04-03.webp",
+      "family": "Tarimas",
+      "subfamily": "Aplicación",
+      "alt": "Bambú termodensificado · caramelo (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/tarimas",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-04",
+      "name": "Composite · tono roble claro",
+      "src": "/images/v8/realismo/tarimas/WO-ED-04-04.webp",
+      "family": "Tarimas",
+      "subfamily": "Aplicación",
+      "alt": "Composite · tono roble claro (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/tarimas",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-05",
+      "name": "Elondo · borde de piscina",
+      "src": "/images/v8/realismo/tarimas/WO-ED-04-05.webp",
+      "family": "Tarimas",
+      "subfamily": "Aplicación",
+      "alt": "Elondo · borde de piscina (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/tarimas",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-06",
+      "name": "Pino estriado · acceso de jardín",
+      "src": "/images/v8/realismo/tarimas/WO-ED-04-06.webp",
+      "family": "Tarimas",
+      "subfamily": "Aplicación",
+      "alt": "Pino estriado · acceso de jardín (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/tarimas",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-07",
+      "name": "Pino · revestimiento horizontal",
+      "src": "/images/v8/realismo/revestimientos/WO-ED-04-07.webp",
+      "family": "Revestimientos",
+      "subfamily": "Cladding",
+      "alt": "Pino · revestimiento horizontal (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/revestimientos",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-08",
+      "name": "Douglas · revestimiento horizontal",
+      "src": "/images/v8/realismo/revestimientos/WO-ED-04-08.webp",
+      "family": "Revestimientos",
+      "subfamily": "Cladding",
+      "alt": "Douglas · revestimiento horizontal (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/revestimientos",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-09",
+      "name": "Listones verticales · entrada de vivienda",
+      "src": "/images/v8/realismo/revestimientos/WO-ED-04-09.webp",
+      "family": "Revestimientos",
+      "subfamily": "Cladding",
+      "alt": "Listones verticales · entrada de vivienda (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/revestimientos",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-10",
+      "name": "Madera carbonizada · anexo de jardín",
+      "src": "/images/v8/realismo/revestimientos/WO-ED-04-10.webp",
+      "family": "Revestimientos",
+      "subfamily": "Cladding",
+      "alt": "Madera carbonizada · anexo de jardín (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/revestimientos",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-11",
+      "name": "Alerce · gris natural envejecido",
+      "src": "/images/v8/realismo/revestimientos/WO-ED-04-11.webp",
+      "family": "Revestimientos",
+      "subfamily": "Cladding",
+      "alt": "Alerce · gris natural envejecido (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/revestimientos",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-12",
+      "name": "Abeto · techo y pared interior",
+      "src": "/images/v8/realismo/revestimientos/WO-ED-04-12.webp",
+      "family": "Revestimientos",
+      "subfamily": "Cladding",
+      "alt": "Abeto · techo y pared interior (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/revestimientos",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-13",
+      "name": "Restauración · lijado de madera exterior",
+      "src": "/images/v8/realismo/mantenimiento/WO-ED-04-13.webp",
+      "family": "Mantenimiento",
+      "subfamily": "Proceso",
+      "alt": "Restauración · lijado de madera exterior (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/mantenimiento",
+      "focalPoint": "center"
+    },
+    {
+      "id": "WO-ED-04-14",
+      "name": "Tarima · detalle de instalación",
+      "src": "/images/v8/realismo/detalles/WO-ED-04-14.webp",
+      "family": "Detalles constructivos",
+      "subfamily": "Detalle",
+      "alt": "Tarima · detalle de instalación (visualización conceptual)",
+      "kind": "recreacion-ia",
+      "serviceHref": "/servicios",
+      "focalPoint": "center"
+    }
+  ]
+}

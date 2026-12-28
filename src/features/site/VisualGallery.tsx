@@ -13,13 +13,17 @@ type Props = {
 
 export function VisualGallery({ families, resources }: Props) {
   const [family, setFamily] = useState<VisualFamily>("Todas");
+  const [useFilter, setUseFilter] = useState<"Todas"|"Aplicación"|"Detalle"|"Proceso">("Todas");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const visibleResources =
-    family === "Todas"
-      ? resources
-      : resources.filter((resource) => resource.family === family);
+  const visibleResources = resources.filter((resource) =>
+    (family === "Todas" || resource.family === family) &&
+    (useFilter === "Todas" ||
+      (useFilter === "Aplicación" && (resource.subfamily === "Aplicación" || resource.subfamily?.includes("aplicación"))) ||
+      (useFilter === "Detalle" && (resource.subfamily === "Detalle" || resource.family === "Detalles constructivos")) ||
+      (useFilter === "Proceso" && resource.subfamily === "Proceso")),
+  );
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -68,6 +72,19 @@ export function VisualGallery({ families, resources }: Props) {
               setFamily(item);
               setSelectedIndex(null);
             }}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+      <div className={styles.filters} role="toolbar" aria-label="Filtrar inspiración por tipo de uso">
+        {(["Todas","Aplicación","Detalle","Proceso"] as const).map((item)=>(
+          <button
+            type="button"
+            key={item}
+            className={useFilter===item?styles.filterActive:styles.filter}
+            aria-pressed={useFilter===item}
+            onClick={()=>{setUseFilter(item);setSelectedIndex(null)}}
           >
             {item}
           </button>
