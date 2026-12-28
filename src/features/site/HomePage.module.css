@@ -13,7 +13,7 @@
 .homeHero {
   position: relative;
   display: block;
-  min-height: 68svh;
+  min-height: 72svh;
   box-shadow: none;
   isolation: isolate;
 }
@@ -39,7 +39,7 @@
   transform: translateX(-50%);
   z-index: 2;
   width: min(1680px, 100%);
-  min-height: 68svh;
+  min-height: 72svh;
   padding: clamp(32px, 6%, 100px);
   gap: 20px;
   align-items: flex-start;
@@ -239,6 +239,19 @@
   font-size: 14px;
   line-height: 1.55;
 }
+.sectionHeading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:24px;
+}
+.sectionHeading .sectionTitle { margin-top:8px; }
+.materialGrid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
 .pergolaFeature {
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -418,6 +431,8 @@
 .professionalGrid article > span { color:#62665c;font-size:12px;text-transform:uppercase;letter-spacing:.08em; }
 .professionalGrid article p { max-width:44ch;color:#62665c; }
 @media (max-width: 700px) {
+  .sectionHeading { align-items:flex-start; flex-direction:column; gap:12px; }
+  .materialGrid { grid-template-columns:1fr; }
   .homeHero {
     min-height: 68svh;
   }

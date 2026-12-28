@@ -6,7 +6,7 @@ import { Container } from "@/ui/primitives";
 import { SiteNav } from "./SiteNav";
 import { getCommercialFooterLinks } from "./commercial-launch";
 import styles from "./SiteChrome.module.css";
-export function SiteHeader({company,categories}:{company:PublicCompany;categories:PublicCategory[]}){return <header className={styles.header}><div className={styles.bar}><Link href="/" className={styles.brand} aria-label="Wood Origen · Inicio"><Image src="/images/wo-master/logo-horizontal.svg" alt={company.name} width={244} height={32} unoptimized priority style={{width:"100%",height:"auto"}}/></Link><SiteNav categories={categories}/><Link className={styles.cta} href="/contacto">Iniciar un proyecto</Link></div></header>}
+export function SiteHeader({company,categories}:{company:PublicCompany;categories:PublicCategory[]}){return <header className={styles.header}><div className={styles.bar}><Link href="/" className={styles.brand} aria-label="Wood Origen · Inicio"><Image src="/images/wo-master/logo-horizontal.svg" alt={company.name} width={200} height={26} unoptimized priority style={{width:"200px",height:"auto"}}/></Link><SiteNav categories={categories}/><Link className={styles.cta} href="/contacto">Contacto</Link></div></header>}
 export function SiteFooter({ company, pages, categories }: { company: PublicCompany; pages: { slug: string; title: string }[]; categories: PublicCategory[] }) {
   const navigation = getCommercialFooterLinks(categories, company.navigation);
   const footerNote = /precio[s]?\s+simulad|no\s+son\s+ofertas/i.test(company.footerNote) ? "" : company.footerNote;

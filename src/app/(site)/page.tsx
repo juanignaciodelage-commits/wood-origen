@@ -17,15 +17,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const catalog = await getCatalog();
-  const featuredProducts = catalog.listProducts({ pageSize: 6 }).items.filter((product) => product.image).slice(0, 3);
+  const featuredProducts = catalog.listProducts({ pageSize: 6 }).items.filter((product) => product.category?.id !== "cat_pergolas").filter((product) => product.image).slice(0, 3);
   const featuredProjects = catalog.listProjects().filter((project) => project.image).slice(0, 2);
 
   const families = [
-    { title: "Pérgolas y estructuras", description: "Crear sombra junto a casa o en el jardín.", href: "/pergolas", image: "/images/wo-master/pergola.webp" },
-    { title: "Tarimas exteriores", description: "Instalar o renovar el suelo de tu terraza.", href: "/tarimas", image: "/images/wo-master/deck.webp" },
-    { title: "Vallas y cerramientos", description: "Ganar privacidad sin perder luz.", href: "/vallas", image: "/images/wo-studios/fence.webp" },
-    { title: "Revestimientos exteriores", description: "Vestir una fachada, una pared o un techo.", href: "/revestimientos", image: "/images/wo-master/cladding.webp" },
-    { title: "Mantenimiento y reparaciones", description: "Recuperar la madera que ya tienes.", href: "/mantenimiento", image: "/images/wo-master/maintenance.webp" },
+    { title: "Pérgolas", href: "/pergolas", image: "/images/wo-master/pergola.webp" },
+    { title: "Tarimas", href: "/tarimas", image: "/images/wo-master/deck.webp" },
+    { title: "Vallas y celosías", href: "/vallas", image: "/images/wo-studios/fence.webp" },
+    { title: "Revestimientos", href: "/revestimientos", image: "/images/wo-master/cladding.webp" },
+    { title: "Mantenimiento", href: "/mantenimiento", image: "/images/wo-master/maintenance.webp" },
   ];
 
   return (
@@ -34,12 +34,11 @@ export default async function HomePage() {
         <section className={`${styles.section} ${homeStyles.homeIntro}`}>
           <div className={`${styles.hero} ${homeStyles.homeHero}`}>
             <div className={`${styles.heroCopy} ${homeStyles.homeHeroCopy}`}>
-              <span className={homeStyles.heroEyebrow}>Carpintería exterior · Barcelona y el Maresme</span>
-              <h1>Pérgolas, tarimas y exteriores en madera</h1>
-              <p>Elige cómo quieres vivir tu terraza. Te ayudamos a escoger la madera y nos encargamos de instalarla.</p>
+              <span className={homeStyles.heroEyebrow}>El Masnou · Barcelona · Maresme</span>
+              <h1>Arquitectura exterior en madera</h1>
+              <p>Pérgolas, tarimas y revestimientos diseñados para vivir el exterior.</p>
               <div className={`${styles.actions} ${homeStyles.homeHeroActions}`}>
                 <Link className={`${styles.primary} ${homeStyles.homePrimary}`} href="/contacto">Iniciar un proyecto</Link>
-                <Link className={`${styles.secondary} ${homeStyles.homeSecondary}`} href="#soluciones">Explorar soluciones</Link>
               </div>
             </div>
             <div className={`${styles.heroMedia} ${homeStyles.homeHeroMedia}`}>
@@ -56,7 +55,13 @@ export default async function HomePage() {
         </section>
 
         <section id="soluciones" className={`${styles.section} ${homeStyles.homeSection}`}>
-          <h2 className={homeStyles.sectionTitle}>¿Qué quieres construir o renovar?</h2>
+          <div className={homeStyles.sectionHeading}>
+            <div>
+              <span className={homeStyles.eyebrow}>Soluciones</span>
+              <h2 className={homeStyles.sectionTitle}>Construye el exterior que quieres</h2>
+            </div>
+            <Link className={homeStyles.textLink} href="/productos">Ver materiales →</Link>
+          </div>
           <div className={homeStyles.familiesGrid}>
             {families.map((family) => (
               <Link key={family.href} href={family.href} className={homeStyles.familyCard}>
@@ -65,56 +70,32 @@ export default async function HomePage() {
                 </div>
                 <div className={homeStyles.familyBody}>
                   <h3>{family.title}</h3>
-                  <p>{family.description}</p>
                 </div>
               </Link>
             ))}
           </div>
         </section>
 
-        <section className={`${styles.section} ${homeStyles.homeSection}`}>
-          <div className={homeStyles.maintenanceFeature}>
-            <div className={homeStyles.campaignMedia}>
-              <Image src="/images/wo-master/restore.webp" alt="Reparación y puesta a punto de una tarima exterior" fill sizes="(max-width:700px) 100vw, 50vw" />
-            </div>
-            <div className={homeStyles.campaignCopy}>
-              <span className={homeStyles.eyebrow}>Mantenimiento</span>
-              <h2 className={homeStyles.sectionTitle}>Prepara tu tarima para el verano.</h2>
-              <p>Si la madera ha perdido color, hay tablas sueltas o el acabado está deteriorado, podemos ayudarte a recuperar tu terraza.</p>
-              <Link className={styles.primary} href="/mantenimiento?elemento=tarima">Consultar por mi tarima</Link>
-            </div>
-          </div>
-        </section>
-
-        {(featuredProducts.length > 0 || featuredProjects.length > 0) && (
+        {featuredProducts.length > 0 && (
           <section className={`${styles.section} ${homeStyles.homeSection}`}>
-            <h2 className={homeStyles.sectionTitle}>La madera, de cerca</h2>
-            <div className={homeStyles.featuredGrid}>
+            <div className={homeStyles.sectionHeading}>
+              <div>
+                <span className={homeStyles.eyebrow}>Materiales</span>
+                <h2 className={homeStyles.sectionTitle}>Maderas y acabados</h2>
+              </div>
+              <Link className={homeStyles.textLink} href="/productos">Ver todos →</Link>
+            </div>
+            <div className={homeStyles.materialGrid}>
               {featuredProducts.map((product) => (
                 <Link key={product.id} href={`/productos/${product.slug}`} className={homeStyles.featuredCard}>
                   <div className={homeStyles.featuredMedia}>
                     {product.image
                       ? <Image src={product.image.url} alt={product.image.alt || product.name} fill sizes="(max-width:700px) 100vw, 33vw" />
-                      : <span>Imagen pendiente</span>}
+                      : null}
                   </div>
                   <div className={homeStyles.featuredBody}>
-                    <span>{/^(Origen|Adosada|Modular)$/i.test(product.name) ? "Modelo constructivo" : "Material"}</span>
                     <h3>{product.name}</h3>
-                    {product.tagline && <p>{product.tagline}</p>}
-                  </div>
-                </Link>
-              ))}
-              {featuredProjects.map((project) => (
-                <Link key={project.id} href={`/proyectos/${project.slug}`} className={homeStyles.featuredCard}>
-                  <div className={homeStyles.featuredMedia}>
-                    {project.image
-                      ? <Image src={project.image.url} alt={project.image.alt || project.name} fill sizes="(max-width:700px) 100vw, 33vw" />
-                      : <span>Proyecto publicado</span>}
-                  </div>
-                  <div className={homeStyles.featuredBody}>
-                    <span>{project.conceptual ? "Idea conceptual" : "Proyecto"}</span>
-                    <h3>{project.name}</h3>
-                    {project.summary && <p>{project.summary}</p>}
+                    {product.category?.name && <p>{product.category.name}</p>}
                   </div>
                 </Link>
               ))}

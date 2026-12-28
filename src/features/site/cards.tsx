@@ -19,6 +19,7 @@ export function ProductCard({ product, returnTo }: { product: PublicProductSumma
         {product.image ? <Media image={{ ...product.image, alt: publicImageAlt(product.image.alt, product.name) }} label={product.name} /> : <div className={styles.missing}>Material disponible<br/><small>Consultar formatos y acabado</small></div>}
       </Card.Media>
       <Card.Body>
+        {product.category?.name && <span className={styles.familyName}>{product.category.name}</span>}
         <div className={styles.titleRow}>
           <Card.Title>{product.name}</Card.Title>
           {product.badge ? <Badge tone="brand">{product.badge}</Badge> : null}

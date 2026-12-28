@@ -24,6 +24,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       totalPages: items.length > 0 ? 1 : 0,
     },
   };
+  const categories = catalog.listCategories();
+  const families = catalog.listFamilies();
   return (
     <>
       <PageHeader
@@ -32,13 +34,40 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         lead="Explora maderas y acabados por aplicación. Elige una muestra como punto de partida y revisaremos la variante contigo."
       />
       <Container>
-        <nav className={listingStyles.catalogNav} aria-label="Familias de materiales">
-          <Link href="/productos">Todos los materiales</Link>
-          <Link href="/categorias/tarimas">Tarimas</Link>
-          <Link href="/revestimientos">Revestimientos</Link>
-          <Link href="/vallas">Vallas y cerramientos</Link>
-        </nav>
+        <div className={listingStyles.catalogShell}>
+          <aside className={listingStyles.categoryRail} aria-label="Categorías">
+            <h2>Familias</h2>
+            <Link href="/productos" className={!query.category ? listingStyles.categoryActive : undefined}>
+              <span>Todos</span>
+              <small>{result.meta.total}</small>
+            </Link>
+            {categories.map((category) => (
+              <Link
+                key={category.id}
+                href={`/productos?category=${encodeURIComponent(category.slug)}`}
+                className={query.category === category.slug ? listingStyles.categoryActive : undefined}
+              >
+                <span>{category.name}</span>
+                <small>{category.productCount}</small>
+              </Link>
+            ))}
+          </aside>
+          <div className={listingStyles.catalogMain}>
+            <nav className={listingStyles.catalogNav} aria-label="Familias de materiales">
+              <Link href="/productos" className={!query.family ? listingStyles.familyActive : undefined}>Todas las familias</Link>
+              {families.slice(0, 8).map((family) => (
+                <Link
+                  key={family.id}
+                  href={`/productos?family=${encodeURIComponent(family.slug)}`}
+                  className={query.family === family.slug ? listingStyles.familyActive : undefined}
+                >
+                  {family.name}
+                </Link>
+              ))}
+            </nav>
         <ProductListing result={result} basePath="/productos" search={search} q={query.q ?? ""} />
+          </div>
+        </div>
       </Container>
     </>
   );

@@ -9,6 +9,7 @@ const solutionLinks = [
   { label: "Pérgolas y estructuras", description: "Crear sombra junto a casa o en el jardín.", href: "/pergolas", image: "/images/wo-master/pergola.webp" },
   { label: "Tarimas exteriores", description: "Instalar o renovar el suelo de tu terraza.", href: "/tarimas", image: "/images/wo-master/deck.webp" },
   { label: "Vallas y cerramientos", description: "Ganar privacidad sin perder luz.", href: "/vallas", image: "/images/wo-studios/fence.webp" },
+  { label: "Celosías", description: "Filtrar luz y separar espacios.", href: "/celosias", image: "/images/wo-studios/lattice.webp" },
   { label: "Revestimientos exteriores", description: "Vestir una fachada, una pared o un techo.", href: "/revestimientos", image: "/images/wo-master/cladding.webp" },
   { label: "Mantenimiento y reparaciones", description: "Recuperar la madera que ya tienes.", href: "/mantenimiento", image: "/images/wo-master/restore.webp" },
 ] as const;
