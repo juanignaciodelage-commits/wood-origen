@@ -13,7 +13,7 @@
 .homeHero {
   position: relative;
   display: block;
-  min-height: 70svh;
+  min-height: 68svh;
   box-shadow: none;
   isolation: isolate;
 }
@@ -39,7 +39,7 @@
   transform: translateX(-50%);
   z-index: 2;
   width: min(1680px, 100%);
-  min-height: 70svh;
+  min-height: 68svh;
   padding: clamp(32px, 6%, 100px);
   gap: 20px;
   align-items: flex-start;

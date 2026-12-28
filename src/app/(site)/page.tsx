@@ -25,7 +25,7 @@ export default async function HomePage() {
     { title: "Tarimas exteriores", description: "Instalar o renovar el suelo de tu terraza.", href: "/tarimas", image: "/images/wo-master/deck.webp" },
     { title: "Vallas y cerramientos", description: "Ganar privacidad sin perder luz.", href: "/vallas", image: "/images/wo-studios/fence.webp" },
     { title: "Revestimientos exteriores", description: "Vestir una fachada, una pared o un techo.", href: "/revestimientos", image: "/images/wo-master/cladding.webp" },
-    { title: "Mantenimiento y reparaciones", description: "Recuperar la madera que ya tienes.", href: "/mantenimiento", image: "/images/wo-master/restore.webp" },
+    { title: "Mantenimiento y reparaciones", description: "Recuperar la madera que ya tienes.", href: "/mantenimiento", image: "/images/wo-master/maintenance.webp" },
   ];
 
   return (
