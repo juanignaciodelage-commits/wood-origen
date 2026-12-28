@@ -28,7 +28,7 @@ export function ProductCard({ product, returnTo }: { product: PublicProductSumma
       <Card.Footer>
         <PriceTag price={product.price} />
         <span className={styles.cta}>
-          Ver producto <Icon name="arrow" size={16} />
+          Ver material <Icon name="arrow" size={16} />
         </span>
       </Card.Footer>
     </Card>

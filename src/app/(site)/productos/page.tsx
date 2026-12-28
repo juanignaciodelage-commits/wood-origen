@@ -37,7 +37,6 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           <Link href="/categorias/tarimas">Tarimas</Link>
           <Link href="/revestimientos">Revestimientos</Link>
           <Link href="/vallas">Vallas y cerramientos</Link>
-          <Link href="/pergolas">Pérgolas y estructuras</Link>
         </nav>
         <ProductListing result={result} basePath="/productos" search={search} q={query.q ?? ""} />
       </Container>
