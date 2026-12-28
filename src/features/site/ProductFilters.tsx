@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Facet, ProductSort } from "@/core/application/public/dto";
 import { Icon } from "@/ui/primitives";
@@ -14,7 +15,8 @@ const SORTS: { value: ProductSort; label: string }[] = [
 ];
 
 /** Estado de filtros en la URL (compartible, indexable y sin JS de estado global). */
-export function ProductFilters({ facets, sort, q }: { facets: Facet[]; sort: ProductSort; q: string }) {
+export function ProductFilters({ facets, sort, q, allowPriceSort = true }: { facets: Facet[]; sort: ProductSort; q: string; allowPriceSort?: boolean }) {
+  const [open,setOpen]=useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -37,7 +39,11 @@ export function ProductFilters({ facets, sort, q }: { facets: Facet[]; sort: Pro
   const hasFilters = [...params.keys()].some((k) => k.startsWith("attr.") || k === "q");
 
   return (
-    <aside className={styles.sidebar} aria-label="Filtros">
+    <aside className={`${styles.sidebar} ${open ? styles.sidebarOpen : ""}`} aria-label="Filtros">
+      <button type="button" className={styles.filterToggle} aria-expanded={open} onClick={()=>setOpen(!open)}>
+        Filtros
+      </button>
+      <div className={styles.filterBody}>
       <form
         className={styles.search}
         role="search"
@@ -87,13 +93,17 @@ export function ProductFilters({ facets, sort, q }: { facets: Facet[]; sort: Pro
             push(next);
           }}
         >
-          {SORTS.map((s) => (
+          {!allowPriceSort && (sort === "price_asc" || sort === "price_desc") && (
+            <option value={sort} disabled>Orden por precio no disponible</option>
+          )}
+          {SORTS.filter((s) => allowPriceSort || (s.value !== "price_asc" && s.value !== "price_desc")).map((s) => (
             <option key={s.value} value={s.value}>
               {s.label}
             </option>
           ))}
         </select>
       </label>
+      </div>
     </aside>
   );
 }

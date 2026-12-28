@@ -16,3 +16,8 @@
 .prose { max-width: 70ch; display: flex; flex-direction: column; gap: var(--space-3); white-space: pre-line; }
 .empty { padding: var(--space-8) 0; text-align: center; color: var(--color-text-muted); }
 .notice { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px; margin-bottom:24px;padding:20px;border:1px solid #d9d7cc;background:#f8f7f2;border-radius:6px; }
+.summary strong { grid-column:1/-1;font-family:var(--font-heading-loaded,"Newsreader"),Georgia,serif;font-size:22px;font-weight:400 }
+.summary span { color:#62665c;font-size:14px }
+.summaryReset { grid-column:1/-1;width:max-content;color:#40472c;font-size:14px;font-weight:650;text-underline-offset:4px }
+@media(max-width:700px){.summary{grid-template-columns:1fr}}

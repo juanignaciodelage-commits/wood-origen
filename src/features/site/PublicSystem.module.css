@@ -1,0 +1,125 @@
+.publicSite {
+  --public-natural: #faf9f5;
+  --public-warm: #f8f7f2;
+  --public-secondary: #f1f0e9;
+  --public-olive: #40472c;
+  --public-olive-dark: #292f20;
+  --public-text: #24271f;
+  --public-muted: #62665c;
+  --public-line: #d9d7cc;
+  --container-max: 1440px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: var(--public-natural);
+  color: var(--public-text);
+  font-family: var(--font-manrope-loaded, "Manrope"), system-ui, sans-serif;
+}
+
+.publicSite main {
+  min-width: 0;
+  background: var(--public-natural);
+}
+
+.publicSite h1,
+.publicSite h2,
+.publicSite h3 {
+  font-family: var(--font-heading-loaded, "Newsreader"), Georgia, serif;
+  color: var(--public-text);
+}
+
+.publicSite h1 {
+  font-size: clamp(56px, 5vw, 80px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.publicSite h2 {
+  font-size: clamp(38px, 3.2vw, 50px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.publicSite h3 {
+  font-size: clamp(24px, 1.8vw, 30px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.publicSite p,
+.publicSite li,
+.publicSite input,
+.publicSite select,
+.publicSite textarea,
+.publicSite button {
+  font-family: var(--font-manrope-loaded, "Manrope"), system-ui, sans-serif;
+}
+
+.publicSite p,
+.publicSite li {
+  line-height: 1.6;
+}
+
+.publicSite [class*="container"] {
+  max-width: 1440px;
+  padding-inline: 5%;
+}
+
+.publicSite [class*="head"] h1 {
+  font-size: clamp(38px, 4.5vw, 72px);
+}
+
+.publicSite [class*="primary"],
+.publicSite [class*="secondary"],
+.publicSite [class*="cta"] {
+  min-height: 48px;
+  border-radius: 6px;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.publicSite [class*="button"] {
+  border-radius: 6px;
+}
+
+.publicSite [class*="card"] {
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.publicSite [class*="tile"] {
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.publicSite [class*="tile"]:hover,
+.publicSite [class*="card"]:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.publicSite [class*="grid"] {
+  min-width: 0;
+}
+
+.publicSite [class*="grid"] > * {
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .publicSite [class*="container"] {
+    padding-inline: 20px;
+  }
+
+  .publicSite h1 {
+    font-size: clamp(38px, 12vw, 52px);
+  }
+
+  .publicSite h2 {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .publicSite h3 {
+    font-size: clamp(20px, 6vw, 24px);
+  }
+}

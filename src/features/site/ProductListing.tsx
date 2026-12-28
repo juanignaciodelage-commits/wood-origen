@@ -21,29 +21,34 @@ export function ProductListing({
   basePath,
   search,
   q,
+  showProducts = true,
+  allowPriceSort = true,
 }: {
   result: ProductListResult;
   basePath: string;
   search: Record<string, string | string[] | undefined>;
   q: string;
+  showProducts?: boolean;
+  allowPriceSort?: boolean;
 }) {
   const { items, meta, facets, sort } = result;
+  const currentUrl = pageHref(basePath, search, meta.page);
   return (
     <div className={styles.layout}>
-      <ProductFilters facets={facets} sort={sort} q={q} />
+      <ProductFilters facets={facets} sort={sort} q={q} allowPriceSort={allowPriceSort} />
       <div className={styles.content}>
         <p className={styles.results} style={{ marginBottom: "var(--space-4)" }}>
           {meta.total} {meta.total === 1 ? "resultado" : "resultados"}
         </p>
         {items.length === 0 ? (
           <div className={styles.empty}>No hay productos con estos filtros.</div>
-        ) : (
+        ) : showProducts ? (
           <div className={styles.productGrid}>
             {items.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} returnTo={currentUrl} />
             ))}
           </div>
-        )}
+        ) : null}
         {meta.totalPages > 1 && (
           <nav className={styles.pager} aria-label="Paginación">
             {Array.from({ length: meta.totalPages }, (_, i) => i + 1).map((n) =>

@@ -4,9 +4,151 @@ import {useEffect,useRef,useState} from "react";
 import {usePathname} from "next/navigation";
 import type { PublicCategory } from "@/core/application/public/dto";
 import styles from "./SiteChrome.module.css";
+
+const solutionLinks = [
+  { label: "Pérgolas y estructuras", description: "Crear sombra junto a casa o en el jardín.", href: "/pergolas", image: "/images/wo-master/pergola.webp" },
+  { label: "Tarimas exteriores", description: "Instalar o renovar el suelo de tu terraza.", href: "/tarimas", image: "/images/wo-master/deck.webp" },
+  { label: "Vallas y cerramientos", description: "Ganar privacidad sin perder luz.", href: "/vallas", image: "/images/wo-studios/fence.webp" },
+  { label: "Revestimientos exteriores", description: "Vestir una fachada, una pared o un techo.", href: "/revestimientos", image: "/images/wo-master/cladding.webp" },
+  { label: "Mantenimiento y reparaciones", description: "Recuperar la madera que ya tienes.", href: "/mantenimiento", image: "/images/wo-master/restore.webp" },
+] as const;
+
 export function SiteNav({categories}:{categories:PublicCategory[]}){
- const [open,setOpen]=useState(false);const root=useRef<HTMLDivElement>(null);const trigger=useRef<HTMLButtonElement>(null);const pathname=usePathname();
- useEffect(()=>{setOpen(false)},[pathname]);
- useEffect(()=>{if(!open)return;function outside(e:PointerEvent){if(!root.current?.contains(e.target as Node))setOpen(false)}function key(e:KeyboardEvent){if(e.key==="Escape"){setOpen(false);trigger.current?.focus()}}document.addEventListener("pointerdown",outside);document.addEventListener("keydown",key);return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",key)}},[open]);
- return <div className={styles.navRoot} ref={root}><button ref={trigger} className={styles.menuButton} type="button" aria-expanded={open} aria-controls="wood-solutions" onClick={()=>setOpen(!open)}><span className={styles.desktopLabel}>Soluciones</span><span className={styles.mobileLabel}>Menú</span> <span aria-hidden="true">▾</span></button><nav className={styles.nav} aria-label="Principal"><Link href="/servicios">Servicios</Link><Link href="/mantenimiento">Mantenimiento</Link><Link href="/proyectos">Proyectos</Link></nav>{open&&<div id="wood-solutions" className={styles.mega}><div><p className={styles.megaLabel}>Materiales y estructuras</p><div className={styles.megaLinks}>{categories.map(c=><Link key={c.id} href={`/categorias/${c.slug}`} onClick={()=>setOpen(false)}><strong>{c.name}</strong><span>{c.description}</span></Link>)}</div></div><div><p className={styles.megaLabel}>Explorar y asesorarse</p><div className={styles.megaLinks}>{[["Todo el catálogo","/productos"],["Servicios","/servicios"],["Mantenimiento","/mantenimiento"],["Proyectos","/proyectos"],["Contacto y presupuesto","/contacto"]].map(([a,b])=><Link key={b} href={b} onClick={()=>setOpen(false)}><strong>{a}</strong></Link>)}</div></div></div>}</div>;
+ void categories;
+ const [solutionsOpen,setSolutionsOpen]=useState(false);
+ const [mobileOpen,setMobileOpen]=useState(false);
+ const [mobileSolutionsOpen,setMobileSolutionsOpen]=useState(false);
+ const [activeSolution,setActiveSolution]=useState(0);
+ const root=useRef<HTMLDivElement>(null);
+ const solutionsTrigger=useRef<HTMLButtonElement>(null);
+ const mobileTrigger=useRef<HTMLButtonElement>(null);
+ const pathname=usePathname();
+
+ useEffect(()=>{
+  setSolutionsOpen(false);
+  setMobileOpen(false);
+  setMobileSolutionsOpen(false);
+ },[pathname]);
+
+ useEffect(()=>{
+  if(!solutionsOpen&&!mobileOpen)return;
+  function outside(e:PointerEvent){
+   if(!root.current?.contains(e.target as Node)){
+    setSolutionsOpen(false);
+    setMobileOpen(false);
+   }
+  }
+  function key(e:KeyboardEvent){
+   if(e.key==="Escape"){
+    if(mobileOpen){
+     setMobileOpen(false);
+     setMobileSolutionsOpen(false);
+     mobileTrigger.current?.focus();
+    }else if(solutionsOpen){
+     setSolutionsOpen(false);
+     solutionsTrigger.current?.focus();
+    }
+   }
+  }
+  document.addEventListener("pointerdown",outside);
+  document.addEventListener("keydown",key);
+  return()=>{
+   document.removeEventListener("pointerdown",outside);
+   document.removeEventListener("keydown",key);
+  }
+ },[solutionsOpen,mobileOpen]);
+
+ const closeDesktop=()=>{
+  setSolutionsOpen(false);
+ };
+
+ return (
+  <div className={styles.navRoot} ref={root}>
+   <nav className={styles.nav} aria-label="Principal">
+    <button
+     ref={solutionsTrigger}
+     className={`${styles.navButton} ${pathname.startsWith("/pergolas")||pathname.startsWith("/tarimas")||pathname.startsWith("/vallas")||pathname.startsWith("/cerramientos")||pathname.startsWith("/celosias")||pathname.startsWith("/revestimientos")||pathname.startsWith("/mantenimiento")?styles.navActive:""}`}
+     type="button"
+     aria-expanded={solutionsOpen}
+     aria-controls="solutions-menu"
+     onClick={()=>{
+      setSolutionsOpen(!solutionsOpen);
+     }}
+    >
+     Soluciones <span aria-hidden="true">▾</span>
+    </button>
+    <Link href="/productos">Materiales</Link>
+    <Link className={pathname.startsWith("/inspiracion")||pathname.startsWith("/proyectos")?styles.navActive:undefined} href="/inspiracion">Inspiración</Link>
+    <Link className={pathname.startsWith("/profesionales")?styles.navActive:undefined} href="/profesionales">Profesionales</Link>
+   </nav>
+
+   {solutionsOpen&&(
+    <div id="solutions-menu" className={styles.solutionsMenu}>
+     <div className={styles.solutionsList}>
+      {solutionLinks.map((link,index)=>(
+       <Link
+        key={link.href}
+        href={link.href}
+        onMouseEnter={()=>setActiveSolution(index)}
+        onFocus={()=>setActiveSolution(index)}
+        className={pathname===link.href||pathname.startsWith(`${link.href}/`)?styles.menuLinkActive:undefined}
+        aria-current={pathname===link.href||pathname.startsWith(`${link.href}/`)?"page":undefined}
+        onClick={closeDesktop}
+       >
+        <strong>{link.label}</strong>
+        <span>{link.description}</span>
+       </Link>
+      ))}
+     </div>
+     <div className={styles.solutionPreview} aria-hidden="true">
+      <img src={solutionLinks[activeSolution].image} alt="" />
+      <Link href="/#soluciones" onClick={closeDesktop}>Ver todas las soluciones →</Link>
+     </div>
+    </div>
+   )}
+
+   <button
+    ref={mobileTrigger}
+    className={styles.menuButton}
+    type="button"
+    aria-expanded={mobileOpen}
+    aria-controls="mobile-navigation"
+    onClick={()=>{
+     setMobileOpen(!mobileOpen);
+     setSolutionsOpen(false);
+    }}
+   >
+    <span className={styles.mobileLabel}>Menú</span>
+    <span aria-hidden="true">▾</span>
+   </button>
+
+   {mobileOpen&&(
+    <div id="mobile-navigation" className={styles.mobileMenu}>
+     <Link className={styles.mobileCta} href="/contacto" onClick={()=>setMobileOpen(false)}>Iniciar un proyecto</Link>
+     <button
+      className={styles.mobileSolutionsButton}
+      type="button"
+      aria-expanded={mobileSolutionsOpen}
+      aria-controls="mobile-solutions"
+      onClick={()=>setMobileSolutionsOpen(!mobileSolutionsOpen)}
+     >
+      Soluciones <span aria-hidden="true">▾</span>
+     </button>
+     {mobileSolutionsOpen&&(
+      <div id="mobile-solutions" className={styles.mobileSolutions}>
+       {solutionLinks.map((link)=>(
+        <Link key={link.href} href={link.href} onClick={()=>setMobileOpen(false)} aria-current={pathname===link.href?"page":undefined}>
+         {link.label}
+        </Link>
+       ))}
+      </div>
+     )}
+     <Link href="/productos" onClick={()=>setMobileOpen(false)}>Materiales</Link>
+     <Link href="/inspiracion" onClick={()=>setMobileOpen(false)}>Inspiración</Link>
+     <Link href="/profesionales" onClick={()=>setMobileOpen(false)}>Profesionales</Link>
+     <Link href="/servicios" onClick={()=>setMobileOpen(false)}>Servicios</Link>
+    </div>
+   )}
+  </div>
+ );
 }

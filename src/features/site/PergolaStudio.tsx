@@ -21,7 +21,7 @@ const ROOFS = [
 type Roof = typeof ROOFS[number]["id"];
 const FINISHES = [{name:"Natural",color:"#c39a66"},{name:"Miel",color:"#aa7845"},{name:"Nogal",color:"#76543d"},{name:"Gris",color:"#96958a"}];
 const ADDONS = ["Celosía lateral", "Iluminación", "Canalización de agua", "Protección y tratamiento"];
-const SERVICES = ["Suministro + instalación", "Solo suministro", "Diseño y asesoramiento"];
+const SERVICES = ["Suministro + instalación", "Diseño y asesoramiento"];
 type P = [number,number,number];
 type Face = {p:P[];fill:string;depth:number};
 function tone(hex:string,f:number){const n=parseInt(hex.slice(1),16);return `rgb(${[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*f)))).join(",")})`;}
@@ -55,8 +55,8 @@ function Diagram({model,w,d,h,roof,wood,angle=35,compact=false}:{model:Model;w:n
  return <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Esquema de pérgola ${model}, ${w} por ${d} metros`}><polygon points={points(ground)} fill="#e2dece" stroke="#d7d0bc" strokeWidth="1"/>{faces.sort((a,b)=>a.depth-b.depth).map((f,i)=><polygon key={i} points={points(f.p)} fill={f.fill} stroke={tone(f.fill.startsWith("#")?f.fill:wood,.73)} strokeWidth=".32" strokeLinejoin="round"/>)}{!compact&&<>{dim([0,d+.45,0],[w,d+.45,0],`${w.toFixed(2)} m`)}{dim([w+.5,0,0],[w+.5,d,0],`${d.toFixed(2)} m`)}{dim([-.45,0,0],[-.45,0,h],`${h.toFixed(2)} m`)}</>}</svg>;
 }
 function Meter({label,value,min,max,onChange}:{label:string;value:number;min:number;max:number;onChange:(n:number)=>void}){return <label className={s.meter}><span>{label}</span><strong>{value.toFixed(2).replace(".",",")} m</strong><input type="range" aria-label={label} min={min} max={max} step=".1" value={value} onChange={e=>onChange(Number(e.target.value))}/><small>{min} m <span>{max} m</span></small></label>}
-export function PergolaStudio(){
- const [model,setModel]=useState<Model>("origen"),[w,setW]=useState(4),[d,setD]=useState(3),[h,setH]=useState(2.5),[roof,setRoof]=useState<Roof>("slats"),[finish,setFinish]=useState(0),[angle,setAngle]=useState(35),[extras,setExtras]=useState<string[]>([]),[service,setService]=useState(SERVICES[0]),[form,setForm]=useState(false);
+export function PergolaStudio({initialModel="origen"}:{initialModel?:Model}){
+ const [model,setModel]=useState<Model>(initialModel),[w,setW]=useState(initialModel==="modular"?6:4),[d,setD]=useState(3),[h,setH]=useState(2.5),[roof,setRoof]=useState<Roof>("slats"),[finish,setFinish]=useState(0),[angle,setAngle]=useState(35),[extras,setExtras]=useState<string[]>([]),[service,setService]=useState(SERVICES[0]),[form,setForm]=useState(false);
  const current=MODELS.find(m=>m.id===model)!;const area=(w*d).toLocaleString("es-ES",{maximumFractionDigits:2});const cover=ROOFS.find(r=>r.id===roof)!;
  const summary=`Proyecto de pérgola ${current.name}\nDimensiones orientativas: ${w} × ${d} × ${h} m. Superficie: ${area} m².\nMaterial propuesto: madera laminada de pino, pendiente de confirmación.\nAcabado: ${FINISHES[finish].name}\nCubierta: ${cover.name}\nComplementos: ${extras.join(", ")||"Por definir"}\nServicio: ${service}\nConfiguración conceptual, pendiente de visita y validación técnica.`;
  function choose(id:Model){setModel(id);setW(id==="modular"?6:4);setD(3);}
