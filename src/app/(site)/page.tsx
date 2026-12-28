@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import heroImage from "../../../public/images/wo-master/wood-origen-portada.webp";
+import heroImage from "../../../public/images/v7/WO-HOME-001.webp";
 import { getCatalog, metadataFrom } from "@/lib/public";
 import { visualLibrary } from "@/core/application/public/visual-library";
 import { FALLBACK_COMPANY } from "@/features/site/fallback-company";
@@ -20,27 +20,27 @@ const solutions = [
   {
     title: "Pérgolas",
     href: "/pergolas",
-    image: visualLibrary.find((item) => item.family === "Pérgolas" && item.id !== "WO-INS-PER-001")?.src ?? "/images/wo-master/pergola.webp",
+    image: visualLibrary.find((item) => item.id === "WO-MAT-PER-001")?.src ?? "/images/wo-master/pergola.webp",
   },
   {
     title: "Tarimas",
     href: "/tarimas",
-    image: visualLibrary.find((item) => item.family === "Tarimas")?.src ?? "/images/wo-master/deck.webp",
+    image: visualLibrary.find((item) => item.id === "WO-TAR-001")?.src ?? "/images/wo-master/deck.webp",
   },
   {
     title: "Vallas y celosías",
     href: "/vallas",
-    image: visualLibrary.find((item) => item.family === "Vallas")?.src ?? "/images/wo-studios/fence.webp",
+    image: visualLibrary.find((item) => item.id === "WO-VAC-001")?.src ?? "/images/wo-studios/fence.webp",
   },
   {
     title: "Revestimientos",
     href: "/revestimientos",
-    image: visualLibrary.find((item) => item.family === "Revestimientos")?.src ?? "/images/wo-master/cladding.webp",
+    image: visualLibrary.find((item) => item.id === "WO-MAT-REV-001")?.src ?? "/images/wo-master/cladding.webp",
   },
   {
     title: "Mantenimiento",
     href: "/mantenimiento",
-    image: visualLibrary.find((item) => item.family === "Mantenimiento")?.src ?? "/images/wo-master/maintenance.webp",
+    image: visualLibrary.find((item) => item.id === "WO-MAT-MAN-001")?.src ?? "/images/wo-master/maintenance.webp",
   },
 ];
 
@@ -68,7 +68,7 @@ export default async function HomePage() {
       <section className={homeStyles.hero}>
         <Image
           src={heroImage}
-          alt="Recreación IA de una vivienda mediterránea con pérgola y tarima de madera"
+          alt="Visualización conceptual de una pérgola mediterránea con madera clara"
           fill
           priority
           sizes="100vw"
@@ -88,7 +88,7 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <span className={homeStyles.imageCaption}>Recreación IA</span>
+        <span className={homeStyles.imageCaption}>Visualización conceptual</span>
       </section>
 
       <section id="soluciones" className={homeStyles.solutions}>
@@ -161,23 +161,23 @@ export default async function HomePage() {
         </div>
         <div className={homeStyles.inspirationGrid}>
           <Link href="/pergolas" className={`${homeStyles.inspirationCard} ${homeStyles.inspirationMain}`}>
-            <Image src={visualLibrary.find((item) => item.family === "Pérgolas" && item.id !== "WO-INS-PER-001")?.src ?? "/images/wo-studios/solid.webp"} alt="Referencia visual de un espacio exterior" fill sizes="(max-width:700px) 100vw, 58vw" />
+            <Image src="/images/v7/WO-MAT-PER-001.webp" alt="Visualización conceptual de un espacio exterior con pérgola" fill sizes="(max-width:700px) 100vw, 58vw" />
             <div className={homeStyles.inspirationLabel}>
-              <span>Referencia visual</span>
+              <span>Visualización conceptual</span>
               <h3>Pérgolas y sombra</h3>
             </div>
           </Link>
           <Link href="/revestimientos" className={homeStyles.inspirationCard}>
-            <Image src={visualLibrary.find((item) => item.family === "Revestimientos")?.src ?? "/images/wo-studios/cladding.webp"} alt="Referencia visual de revestimiento exterior" fill sizes="(max-width:700px) 50vw, 25vw" />
+            <Image src="/images/v7/WO-MAT-REV-001.webp" alt="Visualización conceptual de revestimiento exterior" fill sizes="(max-width:700px) 50vw, 25vw" />
             <div className={homeStyles.inspirationLabel}>
-              <span>Referencia visual</span>
+              <span>Visualización conceptual</span>
               <h3>Revestimientos</h3>
             </div>
           </Link>
           <Link href="/vallas" className={homeStyles.inspirationCard}>
-            <Image src={visualLibrary.find((item) => item.family === "Vallas")?.src ?? "/images/wo-studios/fence.webp"} alt="Referencia visual de cerramiento exterior" fill sizes="(max-width:700px) 50vw, 25vw" />
+            <Image src="/images/v7/WO-VAC-001.webp" alt="Visualización conceptual de cerramiento exterior" fill sizes="(max-width:700px) 50vw, 25vw" />
             <div className={homeStyles.inspirationLabel}>
-              <span>Referencia visual</span>
+              <span>Visualización conceptual</span>
               <h3>Privacidad</h3>
             </div>
           </Link>
@@ -187,8 +187,8 @@ export default async function HomePage() {
       <section className={homeStyles.craft}>
         <div className={homeStyles.craftMedia}>
           <Image
-            src={visualLibrary.find((item) => item.family === "Mantenimiento")?.src ?? "/images/wo-master/replace.webp"}
-            alt="Visualización de mantenimiento y sustitución de elementos exteriores"
+            src="/images/v7/WO-MAT-MAN-001.webp"
+            alt="Visualización conceptual de mantenimiento de una tarima exterior"
             fill
             sizes="(max-width:700px) 100vw, 55vw"
           />
