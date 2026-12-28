@@ -40,7 +40,7 @@ export const visualFamilies: VisualFamily[] = [
   "Mantenimiento",
 ];
 
-export const visualLibrary: VisualResource[] = [
+const visualLibraryEntries: VisualResource[] = [
   {
     id: "WO-HOME-001",
     name: "Pérgola mediterránea",
@@ -261,5 +261,9 @@ export const visualLibrary: VisualResource[] = [
     kind: "referencia-interna",
     serviceHref: "/productos",
   },
-  ...visualCollection as VisualResource[],
+  ...(visualCollection as VisualResource[]),
+];
+
+export const visualLibrary: VisualResource[] = [
+  ...new Map(visualLibraryEntries.map((resource) => [resource.id, resource])).values(),
 ];

@@ -13,10 +13,35 @@ export function ProductCard({ product, returnTo }: { product: PublicProductSumma
   const href = returnTo
     ? `/productos/${product.slug}?returnTo=${encodeURIComponent(returnTo)}`
     : `/productos/${product.slug}`;
+  const fallbackMap: Record<string, string> = {
+    "prd-pino": "/images/v8/realismo/tarimas/WO-ED-04-01.webp",
+    "prd_iroko": "/images/v8/realismo/tarimas/WO-ED-04-02.webp",
+    "prd_ipe": "/images/v82/WO-ED-03-04.webp",
+    "prd_cumaru": "/images/v8/realismo/tarimas/WO-ED-04-05.webp",
+    "prd_garapa": "/images/v8/realismo/tarimas/WO-ED-04-06.webp",
+    "prd_castano": "/images/v8/realismo/tarimas/WO-ED-04-01.webp",
+    "prd-bambu": "/images/v8/realismo/tarimas/WO-ED-04-03.webp",
+    "prd-composite": "/images/v8/realismo/tarimas/WO-ED-04-04.webp",
+    "prd_pino_termotratado": "/images/v8/realismo/tarimas/WO-ED-04-06.webp",
+  };
+  const fallbackImage = fallbackMap[product.id] ?? (
+    /iroko/i.test(`${product.id} ${product.slug} ${product.name}`)
+      ? "/images/v8/realismo/tarimas/WO-ED-04-02.webp"
+      : /bamb[uú]/i.test(`${product.id} ${product.slug} ${product.name}`)
+        ? "/images/v8/realismo/tarimas/WO-ED-04-03.webp"
+        : /composite/i.test(`${product.id} ${product.slug} ${product.name}`)
+          ? "/images/v8/realismo/tarimas/WO-ED-04-04.webp"
+          : /ipé|ipe/i.test(`${product.id} ${product.slug} ${product.name}`)
+            ? "/images/v82/WO-ED-03-04.webp"
+            : /pino/i.test(`${product.id} ${product.slug} ${product.name}`)
+              ? "/images/v8/realismo/tarimas/WO-ED-04-01.webp"
+              : null
+  );
+  const cardImage = product.image ?? (fallbackImage ? { url: fallbackImage, alt: `Visualización conceptual de ${product.name}` } : null);
   return (
     <Card href={href} className={styles.productCard} mediaRatio="4 / 3">
       <Card.Media>
-        {product.image ? <Media image={{ ...product.image, alt: publicImageAlt(product.image.alt, product.name) }} label={product.name} /> : <div className={styles.missing}>Material disponible<br/><small>Consultar formatos y acabado</small></div>}
+        {cardImage ? <Media image={{ ...cardImage, alt: publicImageAlt(cardImage.alt, product.name) }} label={product.name} /> : <div className={styles.missing}>Material disponible<br/><small>Consultar formatos y acabado</small></div>}
       </Card.Media>
       <Card.Body>
         {product.category?.name && <span className={styles.familyName}>{product.category.name}</span>}

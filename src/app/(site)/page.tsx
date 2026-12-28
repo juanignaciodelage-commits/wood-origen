@@ -46,20 +46,27 @@ const solutions = [
 
 const materials = [
   {
-    title: "Maderas naturales",
+    title: "Tarimas de madera",
     href: "/productos",
-    image: "/images/wo-studios/horizontal.webp",
+    image: "/images/v82/WO-ED-03-04.webp",
   },
   {
     title: "Revestimientos",
     href: "/revestimientos",
-    image: "/images/wo-studios/cladding.webp",
+    image: "/images/v82/WO-ED-04-08.webp",
   },
   {
     title: "Celosías",
     href: "/celosias",
-    image: "/images/wo-studios/lattice.webp",
+    image: "/images/v82/WO-ED-03-06.webp",
   },
+];
+
+const materialSelection = [
+  { title: "Pino tratado", href: "/tarimas", image: "/images/v82/WO-ED-04-01.webp" },
+  { title: "Iroko", href: "/tarimas", image: "/images/v82/WO-ED-04-02.webp" },
+  { title: "Bambú", href: "/tarimas", image: "/images/v82/WO-ED-04-03.webp" },
+  { title: "Composite", href: "/tarimas", image: "/images/v82/WO-ED-04-04.webp" },
 ];
 
 export default async function HomePage() {
@@ -141,6 +148,19 @@ export default async function HomePage() {
                 />
               </div>
               <div className={homeStyles.materialTitle}>
+                <h3>{material.title}</h3>
+                <span aria-hidden="true">→</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className={homeStyles.materialSelection}>
+          {materialSelection.map((material) => (
+            <Link key={material.title} href={material.href} className={homeStyles.materialSelectionCard}>
+              <div className={homeStyles.materialSelectionMedia}>
+                <Image src={material.image} alt={`Visualización conceptual de ${material.title}`} fill sizes="(max-width:700px) 50vw, 25vw" />
+              </div>
+              <div className={homeStyles.materialSelectionTitle}>
                 <h3>{material.title}</h3>
                 <span aria-hidden="true">→</span>
               </div>

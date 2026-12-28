@@ -45,7 +45,7 @@ export default async function TarimasPage({ searchParams }: { searchParams: Prom
         <section style={{ paddingBlock: "clamp(48px, 6vw, 88px) 24px" }}>
           <div className={styles.sectionHeading}>
             <div>
-              <span className={styles.kicker}>Aplicaciones reales</span>
+              <span className={styles.kicker}>Visualizaciones de aplicación</span>
               <h2>La tarima en su contexto.</h2>
             </div>
           </div>

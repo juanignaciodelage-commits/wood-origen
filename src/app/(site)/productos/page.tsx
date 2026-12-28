@@ -24,8 +24,15 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       totalPages: items.length > 0 ? 1 : 0,
     },
   };
-  const categories = catalog.listCategories();
-  const families = catalog.listFamilies();
+  const categories = catalog.listCategories().map((category) => ({
+    ...category,
+    productCount: items.filter((product) => product.category?.id === category.id).length,
+  }));
+  const families = [...new Map(
+    catalog.listFamilies()
+      .filter((family) => raw.items.some((product) => product.category?.id === family.categoryId))
+      .map((family) => [family.name.trim().toLocaleLowerCase("es"), family]),
+  ).values()];
   return (
     <>
       <PageHeader

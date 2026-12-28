@@ -22,7 +22,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(20, 24, 16, 0.62) 0%, rgba(20, 24, 16, 0.28) 43%, rgba(20, 24, 16, 0.02) 70%);
+  background: linear-gradient(90deg, rgba(20, 24, 16, 0.68) 0%, rgba(20, 24, 16, 0.36) 43%, rgba(20, 24, 16, 0.06) 72%);
 }
 
 .heroCopy {
@@ -54,6 +54,8 @@
   line-height: 0.96;
   letter-spacing: -0.045em;
   text-wrap: balance;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(20, 24, 16, 0.42);
 }
 
 .heroCopy p {
@@ -291,6 +293,51 @@
   font-weight: 400;
 }
 
+.materialSelection {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.materialSelectionCard {
+  min-width: 0;
+  color: #24271f;
+  text-decoration: none;
+}
+
+.materialSelectionMedia {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eee9df;
+}
+
+.materialSelectionMedia img {
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+.materialSelectionCard:hover .materialSelectionMedia img {
+  transform: scale(1.012);
+}
+
+.materialSelectionTitle {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #d9d7cc;
+}
+
+.materialSelectionTitle h3 {
+  margin: 0;
+  font-family: var(--font-heading-loaded, "Newsreader"), Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
 .inspirationGrid {
   display: grid;
   grid-template-columns: 7fr 3fr;
@@ -471,6 +518,10 @@
   .materialGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .materialSelection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 700px) {
@@ -579,6 +630,15 @@
 
   .materialGrid {
     grid-template-columns: 1fr;
+  }
+
+  .materialSelection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .materialSelectionTitle h3 {
+    font-size: 17px;
   }
 
   .materialMedia {

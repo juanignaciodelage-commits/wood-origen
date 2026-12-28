@@ -9,5 +9,5 @@
 .categoryCard h3 { font-size: var(--font-size-lg); }
 .wide { --card-media-ratio: 16 / 9; }
 
-.productCard{width:100%;height:100%;border:0;border-bottom:1px solid #d9d7cc;border-radius:0;box-shadow:none;background:transparent}.productCard h3{font-family:var(--font-heading-loaded,"Newsreader"),Georgia,serif;font-size:clamp(18px,1.45vw,22px);font-weight:400}.missing{height:100%;min-height:112px;background:#eee9df;display:grid;place-content:center;text-align:center;color:#62665c;font-size:13px;gap:4px}.missing small{font-size:11px}.productCard .cta{white-space:normal}.productCard .titleRow{align-items:flex-start}
+.productCard{width:100%;height:100%;border:0;border-bottom:1px solid #d9d7cc;border-radius:0;box-shadow:none;background:transparent}.productCard h3{font-family:var(--font-heading-loaded,"Newsreader"),Georgia,serif;font-size:clamp(17px,1.25vw,20px);font-weight:400;overflow-wrap:anywhere}.missing{height:100%;min-height:112px;background:#eee9df;display:grid;place-content:center;text-align:center;color:#62665c;font-size:13px;gap:4px}.missing small{font-size:11px}.productCard .cta{white-space:normal;text-align:right;min-width:max-content}.productCard .titleRow{align-items:flex-start}.productCard>div{min-width:0}.productCard p{overflow-wrap:anywhere}
 .familyName{display:block;color:#62665c;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
