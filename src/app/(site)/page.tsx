@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import heroImage from "../../../public/images/wo-master/wood-origen-portada.webp";
 import { getCatalog, metadataFrom } from "@/lib/public";
+import { visualLibrary } from "@/core/application/public/visual-library";
 import { FALLBACK_COMPANY } from "@/features/site/fallback-company";
 import styles from "@/features/site/Master.module.css";
 import homeStyles from "@/features/site/HomePage.module.css";
@@ -19,27 +20,27 @@ const solutions = [
   {
     title: "Pérgolas",
     href: "/pergolas",
-    image: "/images/wo-master/pergola.webp",
+    image: visualLibrary.find((item) => item.family === "Pérgolas" && item.id !== "WO-INS-PER-001")?.src ?? "/images/wo-master/pergola.webp",
   },
   {
     title: "Tarimas",
     href: "/tarimas",
-    image: "/images/wo-master/deck.webp",
+    image: visualLibrary.find((item) => item.family === "Tarimas")?.src ?? "/images/wo-master/deck.webp",
   },
   {
     title: "Vallas y celosías",
     href: "/vallas",
-    image: "/images/wo-studios/fence.webp",
+    image: visualLibrary.find((item) => item.family === "Vallas")?.src ?? "/images/wo-studios/fence.webp",
   },
   {
     title: "Revestimientos",
     href: "/revestimientos",
-    image: "/images/wo-master/cladding.webp",
+    image: visualLibrary.find((item) => item.family === "Revestimientos")?.src ?? "/images/wo-master/cladding.webp",
   },
   {
     title: "Mantenimiento",
     href: "/mantenimiento",
-    image: "/images/wo-master/maintenance.webp",
+    image: visualLibrary.find((item) => item.family === "Mantenimiento")?.src ?? "/images/wo-master/maintenance.webp",
   },
 ];
 
@@ -160,21 +161,21 @@ export default async function HomePage() {
         </div>
         <div className={homeStyles.inspirationGrid}>
           <Link href="/pergolas" className={`${homeStyles.inspirationCard} ${homeStyles.inspirationMain}`}>
-            <Image src="/images/wo-studios/solid.webp" alt="Referencia visual de un espacio exterior" fill sizes="(max-width:700px) 100vw, 58vw" />
+            <Image src={visualLibrary.find((item) => item.family === "Pérgolas" && item.id !== "WO-INS-PER-001")?.src ?? "/images/wo-studios/solid.webp"} alt="Referencia visual de un espacio exterior" fill sizes="(max-width:700px) 100vw, 58vw" />
             <div className={homeStyles.inspirationLabel}>
               <span>Referencia visual</span>
               <h3>Pérgolas y sombra</h3>
             </div>
           </Link>
           <Link href="/revestimientos" className={homeStyles.inspirationCard}>
-            <Image src="/images/wo-studios/cladding.webp" alt="Referencia visual de revestimiento exterior" fill sizes="(max-width:700px) 50vw, 25vw" />
+            <Image src={visualLibrary.find((item) => item.family === "Revestimientos")?.src ?? "/images/wo-studios/cladding.webp"} alt="Referencia visual de revestimiento exterior" fill sizes="(max-width:700px) 50vw, 25vw" />
             <div className={homeStyles.inspirationLabel}>
               <span>Referencia visual</span>
               <h3>Revestimientos</h3>
             </div>
           </Link>
           <Link href="/vallas" className={homeStyles.inspirationCard}>
-            <Image src="/images/wo-studios/fence.webp" alt="Referencia visual de cerramiento exterior" fill sizes="(max-width:700px) 50vw, 25vw" />
+            <Image src={visualLibrary.find((item) => item.family === "Vallas")?.src ?? "/images/wo-studios/fence.webp"} alt="Referencia visual de cerramiento exterior" fill sizes="(max-width:700px) 50vw, 25vw" />
             <div className={homeStyles.inspirationLabel}>
               <span>Referencia visual</span>
               <h3>Privacidad</h3>
@@ -186,7 +187,7 @@ export default async function HomePage() {
       <section className={homeStyles.craft}>
         <div className={homeStyles.craftMedia}>
           <Image
-            src="/images/wo-master/replace.webp"
+            src={visualLibrary.find((item) => item.family === "Mantenimiento")?.src ?? "/images/wo-master/replace.webp"}
             alt="Visualización de mantenimiento y sustitución de elementos exteriores"
             fill
             sizes="(max-width:700px) 100vw, 55vw"

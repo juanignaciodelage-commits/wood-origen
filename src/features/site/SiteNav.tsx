@@ -3,15 +3,16 @@ import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {usePathname} from "next/navigation";
 import type { PublicCategory } from "@/core/application/public/dto";
+import { visualLibrary } from "@/core/application/public/visual-library";
 import styles from "./SiteChrome.module.css";
 
 const solutionLinks = [
-  { label: "Pérgolas", description: "Sombra y arquitectura exterior.", href: "/pergolas", image: "/images/wo-master/pergola.webp" },
-  { label: "Tarimas", description: "Terrazas, jardines y piscinas.", href: "/tarimas", image: "/images/wo-master/deck.webp" },
-  { label: "Vallas", description: "Privacidad y límites naturales.", href: "/vallas", image: "/images/wo-studios/fence.webp" },
-  { label: "Celosías", description: "Luz, sombra y separación.", href: "/celosias", image: "/images/wo-studios/lattice.webp" },
-  { label: "Revestimientos", description: "Fachadas y superficies exteriores.", href: "/revestimientos", image: "/images/wo-master/cladding.webp" },
-  { label: "Mantenimiento", description: "Recuperar y proteger la madera.", href: "/mantenimiento", image: "/images/wo-master/restore.webp" },
+  { label: "Pérgolas", description: "Sombra y arquitectura exterior.", href: "/pergolas", image: visualLibrary.find((item)=>item.family==="Pérgolas" && item.id !== "WO-INS-PER-001")?.src ?? "/images/wo-master/pergola.webp" },
+  { label: "Tarimas", description: "Terrazas, jardines y piscinas.", href: "/tarimas", image: visualLibrary.find((item)=>item.family==="Tarimas")?.src ?? "/images/wo-master/deck.webp" },
+  { label: "Vallas", description: "Privacidad y límites naturales.", href: "/vallas", image: visualLibrary.find((item)=>item.family==="Vallas")?.src ?? "/images/wo-studios/fence.webp" },
+  { label: "Celosías", description: "Luz, sombra y separación.", href: "/celosias", image: visualLibrary.find((item)=>item.family==="Celosías")?.src ?? "/images/wo-studios/lattice.webp" },
+  { label: "Revestimientos", description: "Fachadas y superficies exteriores.", href: "/revestimientos", image: visualLibrary.find((item)=>item.family==="Revestimientos")?.src ?? "/images/wo-master/cladding.webp" },
+  { label: "Mantenimiento", description: "Recuperar y proteger la madera.", href: "/mantenimiento", image: visualLibrary.find((item)=>item.family==="Mantenimiento")?.src ?? "/images/wo-master/restore.webp" },
 ] as const;
 
 export function SiteNav({categories}:{categories:PublicCategory[]}){

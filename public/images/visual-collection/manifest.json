@@ -1,0 +1,479 @@
+﻿[
+    {
+        "id":  "WO-INS-TAR-001",
+        "name":  "Composite encapsulado",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-001.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Composite encapsulado",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-DET-002",
+        "name":  "Castaño",
+        "src":  "/images/visual-collection/detalles/WO-INS-DET-002.webp",
+        "family":  "Detalles constructivos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Castaño",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/servicios"
+    },
+    {
+        "id":  "WO-INS-TAR-003",
+        "name":  "Tarima de Douglas natural",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-003.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Tarima de Douglas natural",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-DET-004",
+        "name":  "Cumarú",
+        "src":  "/images/visual-collection/detalles/WO-INS-DET-004.webp",
+        "family":  "Detalles constructivos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Cumarú",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/servicios"
+    },
+    {
+        "id":  "WO-INS-TAR-005",
+        "name":  "Tarima de pino rojo autoclave",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-005.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Tarima de pino rojo autoclave",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-DET-006",
+        "name":  "Ipé",
+        "src":  "/images/visual-collection/detalles/WO-INS-DET-006.webp",
+        "family":  "Detalles constructivos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Ipé",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/servicios"
+    },
+    {
+        "id":  "WO-INS-TAR-007",
+        "name":  "Pino termotratado",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-007.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Pino termotratado",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-TAR-008",
+        "name":  "Tarima de iroko",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-008.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Tarima de iroko",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-TAR-009",
+        "name":  "Composite encapsulado",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-009.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Composite encapsulado",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-DET-010",
+        "name":  "Castaño",
+        "src":  "/images/visual-collection/detalles/WO-INS-DET-010.webp",
+        "family":  "Detalles constructivos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Castaño",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/servicios"
+    },
+    {
+        "id":  "WO-INS-TAR-011",
+        "name":  "Tarima de Douglas impregnada",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-011.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Tarima de Douglas impregnada",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-DET-012",
+        "name":  "Ipé",
+        "src":  "/images/visual-collection/detalles/WO-INS-DET-012.webp",
+        "family":  "Detalles constructivos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Ipé",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/servicios"
+    },
+    {
+        "id":  "WO-INS-TAR-013",
+        "name":  "Pino termotratado",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-013.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Pino termotratado",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-TAR-014",
+        "name":  "Tarima de pino rojo autoclave",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-014.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Tarima de pino rojo autoclave",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-DET-015",
+        "name":  "Cumarú",
+        "src":  "/images/visual-collection/detalles/WO-INS-DET-015.webp",
+        "family":  "Detalles constructivos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Cumarú",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/servicios"
+    },
+    {
+        "id":  "WO-INS-TAR-016",
+        "name":  "bambu-tecnico",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-016.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: bambu-tecnico",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-TAR-017",
+        "name":  "garapa",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-017.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: garapa",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-TAR-018",
+        "name":  "pino-rojo-autoclave-verde",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-018.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: pino-rojo-autoclave-verde",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-REV-019",
+        "name":  "wo-clad-mat-flandes",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-019.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: wo-clad-mat-flandes",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-REV-020",
+        "name":  "wo-clad-mat-flandes",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-020.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: wo-clad-mat-flandes",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-REV-021",
+        "name":  "wo-clad-autoclave-machi",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-021.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: wo-clad-autoclave-machi",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-REV-022",
+        "name":  "wo-clad-autoclave-machi",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-022.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: wo-clad-autoclave-machi",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-REV-023",
+        "name":  "wo-clad-mat-pino-termo",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-023.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: wo-clad-mat-pino-termo",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-REV-024",
+        "name":  "wo-clad-mat-pino-termo, wo-clad-termo-trio",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-024.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: wo-clad-mat-pino-termo, wo-clad-termo-trio",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-REV-025",
+        "name":  "wo-clad-termo-trio",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-025.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: wo-clad-termo-trio",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-REV-026",
+        "name":  "wo-clad-termo-panel",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-026.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: wo-clad-termo-panel",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-REV-027",
+        "name":  "wo-clad-termo-panel",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-027.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: wo-clad-termo-panel",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-VAC-028",
+        "name":  "celosia-cuad, valla-horizontal, wo-valla-inclinada, wo-valla-ritmo",
+        "src":  "/images/visual-collection/vallas/WO-INS-VAC-028.webp",
+        "family":  "Vallas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: celosia-cuad, valla-horizontal, wo-valla-inclinada, wo-valla-ritmo",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/vallas"
+    },
+    {
+        "id":  "WO-INS-VAC-029",
+        "name":  "valla-vertical",
+        "src":  "/images/visual-collection/vallas/WO-INS-VAC-029.webp",
+        "family":  "Vallas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: valla-vertical",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/vallas"
+    },
+    {
+        "id":  "WO-INS-VAC-030",
+        "name":  "valla-ciega",
+        "src":  "/images/visual-collection/vallas/WO-INS-VAC-030.webp",
+        "family":  "Vallas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: valla-ciega",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/vallas"
+    },
+    {
+        "id":  "WO-INS-VAC-031",
+        "name":  "celosia.webp",
+        "src":  "/images/visual-collection/celosias/WO-INS-VAC-031.webp",
+        "family":  "Celosías",
+        "alt":  "Visualización propia o recreación conceptual recuperada: celosia.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/celosias"
+    },
+    {
+        "id":  "WO-INS-REV-032",
+        "name":  "cladding.webp",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-032.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: cladding.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-TAR-033",
+        "name":  "deck.webp",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-033.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: deck.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-PER-034",
+        "name":  "hero.webp",
+        "src":  "/images/visual-collection/pergolas/WO-INS-PER-034.webp",
+        "family":  "Pérgolas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: hero.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/pergolas"
+    },
+    {
+        "id":  "WO-INS-MAN-035",
+        "name":  "maintenance.webp",
+        "src":  "/images/visual-collection/mantenimiento/WO-INS-MAN-035.webp",
+        "family":  "Mantenimiento",
+        "alt":  "Visualización propia o recreación conceptual recuperada: maintenance.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/mantenimiento"
+    },
+    {
+        "id":  "WO-INS-PER-036",
+        "name":  "pergola.webp",
+        "src":  "/images/visual-collection/pergolas/WO-INS-PER-036.webp",
+        "family":  "Pérgolas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: pergola.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/pergolas"
+    },
+    {
+        "id":  "WO-INS-MAN-037",
+        "name":  "replace.webp",
+        "src":  "/images/visual-collection/mantenimiento/WO-INS-MAN-037.webp",
+        "family":  "Mantenimiento",
+        "alt":  "Visualización propia o recreación conceptual recuperada: replace.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/mantenimiento"
+    },
+    {
+        "id":  "WO-INS-MAN-038",
+        "name":  "restore.webp",
+        "src":  "/images/visual-collection/mantenimiento/WO-INS-MAN-038.webp",
+        "family":  "Mantenimiento",
+        "alt":  "Visualización propia o recreación conceptual recuperada: restore.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/mantenimiento"
+    },
+    {
+        "id":  "WO-INS-VAC-039",
+        "name":  "valla.webp",
+        "src":  "/images/visual-collection/vallas/WO-INS-VAC-039.webp",
+        "family":  "Vallas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: valla.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/vallas"
+    },
+    {
+        "id":  "WO-INS-PER-040",
+        "name":  "concept.webp",
+        "src":  "/images/visual-collection/pergolas/WO-INS-PER-040.webp",
+        "family":  "Pérgolas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: concept.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/pergolas"
+    },
+    {
+        "id":  "WO-INS-REV-041",
+        "name":  "cladding.webp",
+        "src":  "/images/visual-collection/revestimientos/WO-INS-REV-041.webp",
+        "family":  "Revestimientos",
+        "alt":  "Visualización propia o recreación conceptual recuperada: cladding.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/revestimientos"
+    },
+    {
+        "id":  "WO-INS-TAR-042",
+        "name":  "deck.webp",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-042.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: deck.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-VAC-043",
+        "name":  "fence.webp",
+        "src":  "/images/visual-collection/vallas/WO-INS-VAC-043.webp",
+        "family":  "Vallas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: fence.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/vallas"
+    },
+    {
+        "id":  "WO-INS-EST-044",
+        "name":  "grid.webp",
+        "src":  "/images/visual-collection/estructuras/WO-INS-EST-044.webp",
+        "family":  "Estructuras",
+        "alt":  "Visualización propia o recreación conceptual recuperada: grid.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/pergolas"
+    },
+    {
+        "id":  "WO-INS-INT-045",
+        "name":  "horizontal.webp",
+        "src":  "/images/visual-collection/interiores/WO-INS-INT-045.webp",
+        "family":  "Interiores",
+        "alt":  "Visualización propia o recreación conceptual recuperada: horizontal.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/productos"
+    },
+    {
+        "id":  "WO-INS-VAC-046",
+        "name":  "lattice.webp",
+        "src":  "/images/visual-collection/celosias/WO-INS-VAC-046.webp",
+        "family":  "Celosías",
+        "alt":  "Visualización propia o recreación conceptual recuperada: lattice.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/celosias"
+    },
+    {
+        "id":  "WO-INS-EST-047",
+        "name":  "solid.webp",
+        "src":  "/images/visual-collection/estructuras/WO-INS-EST-047.webp",
+        "family":  "Estructuras",
+        "alt":  "Visualización propia o recreación conceptual recuperada: solid.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/pergolas"
+    },
+    {
+        "id":  "WO-INS-EST-048",
+        "name":  "vertical.webp",
+        "src":  "/images/visual-collection/estructuras/WO-INS-EST-048.webp",
+        "family":  "Estructuras",
+        "alt":  "Visualización propia o recreación conceptual recuperada: vertical.webp",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/pergolas"
+    },
+    {
+        "id":  "WO-INS-PER-049",
+        "name":  "Piscina Â· P001",
+        "src":  "/images/visual-collection/pergolas/WO-INS-PER-049.webp",
+        "family":  "Pérgolas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Piscina Â· P001",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/pergolas"
+    },
+    {
+        "id":  "WO-INS-PER-050",
+        "name":  "Piscina Â· P001",
+        "src":  "/images/visual-collection/pergolas/WO-INS-PER-050.webp",
+        "family":  "Pérgolas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: Piscina Â· P001",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/pergolas"
+    },
+    {
+        "id":  "WO-INS-PER-051",
+        "name":  "01-portada",
+        "src":  "/images/visual-collection/pergolas/WO-INS-PER-051.webp",
+        "family":  "Pérgolas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: 01-portada",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/pergolas"
+    },
+    {
+        "id":  "WO-INS-TAR-052",
+        "name":  "pino-autoclave-marron-porche",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-052.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: pino-autoclave-marron-porche",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    },
+    {
+        "id":  "WO-INS-TAR-053",
+        "name":  "pino-autoclave-marron-piscina",
+        "src":  "/images/visual-collection/tarimas/WO-INS-TAR-053.webp",
+        "family":  "Tarimas",
+        "alt":  "Visualización propia o recreación conceptual recuperada: pino-autoclave-marron-piscina",
+        "kind":  "referencia-interna",
+        "serviceHref":  "/tarimas"
+    }
+]

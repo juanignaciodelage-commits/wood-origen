@@ -2,12 +2,17 @@ export type VisualFamily =
   | "Todas"
   | "Pérgolas"
   | "Tarimas"
-  | "Vallas y celosías"
+  | "Vallas"
+  | "Celosías"
   | "Revestimientos"
   | "Estructuras"
-  | "Interiores";
+  | "Interiores"
+  | "Detalles constructivos"
+  | "Mantenimiento";
 
 export type VisualKind = "recreacion-ia" | "referencia-interna";
+
+import visualCollection from "./data/visual-library.json";
 
 export type VisualResource = {
   id: string;
@@ -26,10 +31,13 @@ export const visualFamilies: VisualFamily[] = [
   "Todas",
   "Pérgolas",
   "Tarimas",
-  "Vallas y celosías",
+  "Vallas",
+  "Celosías",
   "Revestimientos",
   "Estructuras",
   "Interiores",
+  "Detalles constructivos",
+  "Mantenimiento",
 ];
 
 export const visualLibrary: VisualResource[] = [
@@ -87,7 +95,7 @@ export const visualLibrary: VisualResource[] = [
     id: "WO-INS-VAC-001",
     name: "Cerramiento con privacidad",
     src: "/images/wo-master/valla.webp",
-    family: "Vallas y celosías",
+    family: "Vallas",
     subfamily: "Valla",
     alt: "Referencia visual de un cerramiento exterior",
     kind: "referencia-interna",
@@ -97,7 +105,7 @@ export const visualLibrary: VisualResource[] = [
     id: "WO-INS-VAC-002",
     name: "Celosía arquitectónica",
     src: "/images/wo-master/celosia.webp",
-    family: "Vallas y celosías",
+    family: "Celosías",
     subfamily: "Celosía",
     alt: "Referencia visual de celosía exterior",
     kind: "referencia-interna",
@@ -107,7 +115,7 @@ export const visualLibrary: VisualResource[] = [
     id: "WO-INS-VAC-003",
     name: "Lamas y separación",
     src: "/images/wo-studios/lattice.webp",
-    family: "Vallas y celosías",
+    family: "Celosías",
     subfamily: "Celosía",
     alt: "Visualización de lamas exteriores",
     kind: "referencia-interna",
@@ -163,4 +171,5 @@ export const visualLibrary: VisualResource[] = [
     kind: "referencia-interna",
     serviceHref: "/productos",
   },
+  ...visualCollection as VisualResource[],
 ];
